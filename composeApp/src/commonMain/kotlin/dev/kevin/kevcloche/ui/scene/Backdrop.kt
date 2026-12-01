@@ -1,173 +1,174 @@
 package dev.kevin.kevcloche.ui.scene
 
 import androidx.compose.ui.graphics.Color
+import dev.kevin.kevcloche.domain.generator.Layout
 import dev.kevin.kevcloche.domain.model.Quarter
-import dev.kevin.kevcloche.domain.model.Sky
+import dev.kevin.kevcloche.domain.model.Scene
+import dev.kevin.kevcloche.domain.model.Village
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
-/** Couleurs du décor et des objets de la photo (le décor reste pâle, les détails à lire sont francs). */
+/**
+ * Couleurs du tableau : un village peint en aplats chauds, façon peinture de devanture. Le décor
+ * reste doux ; les éléments à examiner ont un trait brun franc.
+ */
 internal object SceneColors {
-    val SkyDay = Color(0xFF9ED6F2)
-    val SkyDayLow = Color(0xFFD7EEF8)
-    val SkyNight = Color(0xFF1C2550)
-    val SkyNightLow = Color(0xFF34407A)
-    val SkyRain = Color(0xFF9AA4B0)
-    val SkyRainNight = Color(0xFF2B3142)
-    val Sun = Color(0xFFFFC83D)
-    val Moon = Color(0xFFFFF2C8)
-    val Star = Color(0xFFFFF7DD)
-    val Cloud = Color(0xFFE6EAEE)
-    val CloudDark = Color(0xFF6F7884)
-    val Rain = Color(0xFF5B8FC9)
-    val Outline = Color(0xFF3B2414)
-    val Metal = Color(0xFFB8BEC4)
-    val MetalDark = Color(0xFF6F767D)
+    val Outline = Color(0xFF3A2414)
+    val Sun = Color(0xFFFFC23A)
+    val SunRay = Color(0xFFFFD976)
+    val Cloud = Color(0xFFFFFDF6)
+    val CloudShade = Color(0xFFDCE6EC)
+    val Rain = Color(0xFF4F86C6)
+    val Banco = Color(0xFFD9A066)
+    val BancoDark = Color(0xFFB97A45)
+    val Roof = Color(0xFF8C5A2B)
+    val Tin = Color(0xFFB8BEC4)
+    val TinDark = Color(0xFF7D858C)
     val Wood = Color(0xFF9A6236)
     val WoodDark = Color(0xFF6B3F1F)
-    val Glass = Color(0xFFA9DDF2)
-    val GlassDark = Color(0xFF2E3B4E)
+    val Leaf = Color(0xFF3F8F46)
+    val LeafDark = Color(0xFF2C6B34)
+    val Mango = Color(0xFFF2A93B)
+    val Coco = Color(0xFF8A5A2E)
+    val Fish = Color(0xFF7FA7C9)
+    val FishDark = Color(0xFF4E7697)
     val Paper = Color(0xFFFFFCF5)
-    val Gold = Color(0xFFF2B33D)
     val Red = Color(0xFFC8432C)
-    val Green = Color(0xFF3D8B4A)
-    val Tea = Color(0xFFB5651D)
+    val Tomato = Color(0xFFD9452F)
+    val Water = Color(0xFF5DA9D6)
+    val WaterDeep = Color(0xFF3B83B5)
+    val Metal = Color(0xFF5E6870)
+    val Lamp = Color(0xFFFFE9A8)
+    val Feather = Color(0xFF6E7B86)
+    val Goat = Color(0xFFF1E6D2)
+    val GoatDark = Color(0xFFB59C7A)
+    val Hen = Color(0xFFF7F3EA)
+    val Comb = Color(0xFFD23C2C)
+    val Beak = Color(0xFFF2B33D)
+    val Clay = Color(0xFFB8643A)
+    val ClayDark = Color(0xFF8E4625)
+    val Shadow = Color(0x4D2A1606)
+    val Skins = listOf(Color(0xFF8D5524), Color(0xFF6B4226), Color(0xFFA86B3C), Color(0xFF4E2F1C))
+    val Pagnes = listOf(Color(0xFF2F6FA8), Color(0xFFE0822E), Color(0xFF8F2D56), Color(0xFF2A9D8F))
+    val Walls = listOf(Color(0xFFE9B97A), Color(0xFFF0D3A3), Color(0xFFD98F5B), Color(0xFFEBDDC4))
+    val Flags = listOf(Color(0xFFE0822E), Color(0xFF2A9D8F), Color(0xFFF2B33D), Color(0xFF8F2D56))
 }
 
-/** Le décor d'un quartier : façades, sol et leurs détails, sans rien qui compte pour l'enquête. */
+/** Les couleurs de fond d'un coin du village. */
 private class QuarterLook(
-    val walls: List<Color>,
-    val trim: Color,
+    val sky: Color,
+    val skyLow: Color,
+    val hills: Color,
     val ground: Color,
-    val groundLine: Color,
+    val groundLow: Color,
 )
 
 private fun look(quarter: Quarter): QuarterLook =
     when (quarter) {
-        Quarter.MARCHE ->
-            QuarterLook(
-                walls = listOf(Color(0xFFE9B97A), Color(0xFFD98F5B), Color(0xFFEFD2A0)),
-                trim = Color(0xFFB5602F),
-                ground = Color(0xFFD9A066),
-                groundLine = Color(0xFFC48650),
-            )
-        Quarter.CARREFOUR ->
-            QuarterLook(
-                walls = listOf(Color(0xFFE5DCCB), Color(0xFFB9D3CF), Color(0xFFF0C987)),
-                trim = Color(0xFF7D8A8C),
-                ground = Color(0xFF9A9A96),
-                groundLine = Color(0xFFF4F1E8),
-            )
-        Quarter.MARIAGE ->
-            QuarterLook(
-                walls = listOf(Color(0xFFF5D6DC), Color(0xFFF7E7C4), Color(0xFFE6C9E8)),
-                trim = Color(0xFFC0587A),
-                ground = Color(0xFFEBD9BE),
-                groundLine = Color(0xFFD7BF99),
-            )
-        Quarter.ECOLE ->
-            QuarterLook(
-                walls = listOf(Color(0xFFF3D46B), Color(0xFFF3D46B), Color(0xFFE7C24E)),
-                trim = Color(0xFF3D7A3A),
-                ground = Color(0xFFE2BE85),
-                groundLine = Color(0xFFCCA46A),
-            )
-        Quarter.PORT ->
-            QuarterLook(
-                walls = listOf(Color(0xFFD5E8F2), Color(0xFFF2F2EC), Color(0xFF9CC7DD)),
-                trim = Color(0xFF2F6FA8),
-                ground = Color(0xFFE8D3A8),
-                groundLine = Color(0xFF7FB3D5),
-            )
-        Quarter.NUIT ->
-            QuarterLook(
-                walls = listOf(Color(0xFFD9A87A), Color(0xFFB88A9E), Color(0xFFC9B48A)),
-                trim = Color(0xFF8C4A2F),
-                ground = Color(0xFFC79866),
-                groundLine = Color(0xFFAF7F55),
-            )
+        Quarter.MARCHE -> QuarterLook(Color(0xFF8FD0EE), Color(0xFFD5EEF7), Color(0xFFB9C98A), Color(0xFFE2B27A), Color(0xFFD49A5E))
+        Quarter.COUR -> QuarterLook(Color(0xFF9BD5F0), Color(0xFFDFF1F7), Color(0xFFA8C57E), Color(0xFFE8C18F), Color(0xFFD9A46B))
+        Quarter.FLEUVE -> QuarterLook(Color(0xFF86CBEA), Color(0xFFD1ECF6), Color(0xFF8FBF7A), Color(0xFFEBD3A0), Color(0xFFDDBD84))
+        Quarter.ECOLE -> QuarterLook(Color(0xFF94D2EF), Color(0xFFDAEFF7), Color(0xFFB3CB86), Color(0xFFEACB8C), Color(0xFFDDB26C))
+        Quarter.FETE -> QuarterLook(Color(0xFF8ECDEB), Color(0xFFE3F2F8), Color(0xFFC2CF8E), Color(0xFFE6BB84), Color(0xFFD7A167))
+        Quarter.SOIR -> QuarterLook(Color(0xFFF2A65A), Color(0xFFFBD9A8), Color(0xFFB7915E), Color(0xFFD99A62), Color(0xFFC07F4A))
     }
 
-/** Le ciel : il dit à la fois le moment (jour, nuit) et le temps (sec, pluie). */
-internal fun Pen.drawSky(sky: Sky) {
-    val top =
-        when {
-            sky.rain && sky.night -> SceneColors.SkyRainNight
-            sky.rain -> SceneColors.SkyRain
-            sky.night -> SceneColors.SkyNight
-            else -> SceneColors.SkyDay
+/** Le fond du tableau : ciel, soleil, collines, sol, et le détail propre à chaque coin. */
+internal fun Pen.drawBackdrop(village: Village) {
+    val q = look(village.quarter)
+    rect(q.sky, 0f, 0f, Scene.WIDTH, SKY_SPLIT)
+    rect(q.skyLow, 0f, SKY_SPLIT, Scene.WIDTH, Scene.HORIZON - SKY_SPLIT)
+    sun(village)
+    // Collines lointaines, deux bosses douces.
+    oval(q.hills, 20f, Scene.HORIZON - 2f, 70f, 16f)
+    oval(q.hills, 78f, Scene.HORIZON - 1f, 64f, 12f)
+    rect(q.ground, 0f, Scene.HORIZON - 1f, Scene.WIDTH, Scene.HEIGHT - Scene.HORIZON + 1f)
+    rect(q.groundLow, 0f, GROUND_LOW, Scene.WIDTH, Scene.HEIGHT - GROUND_LOW)
+    when (village.quarter) {
+        Quarter.FLEUVE -> river()
+        Quarter.COUR -> {
+            // Le mur de la concession, bas, derrière tout.
+            rect(SceneColors.BancoDark, 0f, Scene.HORIZON - 7f, Scene.WIDTH, 6f)
+            for (x in 0..100 step 10) line(SceneColors.Banco, x.toFloat(), Scene.HORIZON - 7f, x.toFloat(), Scene.HORIZON - 1f, 0.5f)
         }
-    val low =
-        if (sky.night) {
-            SceneColors.SkyNightLow
-        } else if (sky.rain) {
-            SceneColors.Cloud
-        } else {
-            SceneColors.SkyDayLow
+        Quarter.ECOLE -> {
+            // Les lignes peintes du terrain de la cour.
+            line(SceneColors.Paper.copy(alpha = 0.7f), 4f, 96f, 96f, 96f, 0.6f)
+            arc(SceneColors.Paper.copy(alpha = 0.7f), 50f, 96f, 10f, 0f, 180f, 0.6f)
         }
-    rect(top, 0f, 0f, 100f, 12f)
-    rect(low, 0f, 12f, 100f, 8f)
-    if (sky.night) {
-        listOf(8f to 4f, 22f to 9f, 37f to 3f, 55f to 7f, 64f to 2.5f, 92f to 10f).forEach { (x, y) ->
-            if (!sky.rain || x < 30f) circle(SceneColors.Star, x, y, 0.7f)
-        }
-        circle(SceneColors.Moon, 80f, 7f, 4.5f)
-        circle(if (sky.rain) SceneColors.SkyRainNight else SceneColors.SkyNight, 82.2f, 5.6f, 3.8f)
-    } else if (!sky.rain) {
-        for (i in 0 until RAYS) {
-            val a = i * 2 * kotlin.math.PI.toFloat() / RAYS
-            val dx = kotlin.math.cos(a)
-            val dy = kotlin.math.sin(a)
-            line(SceneColors.Sun, 82f + 6f * dx, 8f + 6f * dy, 82f + 8f * dx, 8f + 8f * dy, 0.9f)
-        }
-        circle(SceneColors.Sun, 82f, 8f, 4.5f)
-        cloud(SceneColors.Cloud, 24f, 7f, 1f)
-    }
-    if (sky.rain) {
-        cloud(SceneColors.CloudDark, 20f, 6f, 1.2f)
-        cloud(SceneColors.CloudDark, 58f, 5f, 1.4f)
-        for (x in 6..96 step 7) line(SceneColors.Rain, x.toFloat(), 11f, x - 1.5f, 16f, 0.7f)
+        Quarter.FETE -> garland()
+        Quarter.MARCHE, Quarter.SOIR -> paths(q)
     }
 }
 
-private fun Pen.cloud(
-    c: Color,
+private fun Pen.sun(village: Village) {
+    val s = village.sun
+    val r = s.w * SUN_SHARE
+    for (i in 0 until RAYS) {
+        val a = i * 2 * PI.toFloat() / RAYS
+        line(SceneColors.SunRay, s.x + (r + 1.5f) * cos(a), s.y + (r + 1.5f) * sin(a), s.x + (r + 4f) * cos(a), s.y + (r + 4f) * sin(a), 1f)
+    }
+    circle(SceneColors.Sun, s.x, s.y, r)
+    circle(SceneColors.SunRay, s.x - r / 3, s.y - r / 3, r / 3)
+}
+
+private fun Pen.river() {
+    val top = Scene.HORIZON + 1f
+    val bottom = Layout.RIVER_BANK - 1f
+    rect(SceneColors.Water, 0f, top, Scene.WIDTH, bottom - top)
+    rect(SceneColors.WaterDeep, 0f, top + (bottom - top) * 0.6f, Scene.WIDTH, (bottom - top) * 0.4f)
+    for (x in 0..100 step 12) {
+        curve(SceneColors.Paper.copy(alpha = 0.6f), x.toFloat(), top + 4f, x + 3f, top + 2.5f, x + 6f, top + 4f, 0.4f)
+        curve(SceneColors.Paper.copy(alpha = 0.5f), x + 5f, top + 11f, x + 8f, top + 9.5f, x + 11f, top + 11f, 0.4f)
+    }
+}
+
+private fun Pen.garland() {
+    val y = Scene.SKY_BOTTOM + 1.5f
+    line(SceneColors.Outline, 0f, y, Scene.WIDTH, y, 0.3f)
+    for (i in 0 until PENNANTS) {
+        val x = i * Scene.WIDTH / PENNANTS
+        poly(SceneColors.Flags[i % SceneColors.Flags.size], x + 1f, y, x + 6f, y, x + 3.5f, y + 4f)
+    }
+}
+
+private fun Pen.paths(q: QuarterLook) {
+    for (x in 0..100 step 11) {
+        val y = Scene.HORIZON + 8f + (x % 3) * 16f
+        line(q.groundLow, x.toFloat(), y, x + 4f, y + 0.6f, 0.7f)
+    }
+}
+
+/**
+ * L'ombre posée au pied d'un élément, du côté [side] (-1 à gauche, 1 à droite) ; le soir, les ombres
+ * s'allongent. Une anomalie d'ombre la retourne vers le soleil.
+ */
+internal fun Pen.drawShadow(
     x: Float,
-    y: Float,
-    s: Float,
+    bottom: Float,
+    width: Float,
+    side: Int,
+    long: Boolean,
 ) {
-    oval(c, x, y + 1f * s, 16f * s, 5f * s)
-    circle(c, x - 3f * s, y, 3f * s)
-    circle(c, x + 2.5f * s, y - 1f * s, 3.8f * s)
+    val reach = width * if (long) LONG_SHADOW else SHADOW
+    poly(
+        SceneColors.Shadow,
+        x - width * 0.35f,
+        bottom,
+        x + width * 0.35f,
+        bottom,
+        x + width * 0.3f + side * reach,
+        bottom + 2.2f,
+        x - width * 0.3f + side * reach,
+        bottom + 2.2f,
+    )
 }
 
-/** Façades (bande du milieu) et sol (bas de la photo) du quartier. Ce [Pen] assombrit la nuit. */
-internal fun Pen.drawBackdrop(quarter: Quarter) {
-    val q = look(quarter)
-    // Façades : quatre maisons côte à côte, de hauteurs un peu différentes.
-    val heights = listOf(21f, 19f, 22f, 20f)
-    for (i in 0 until FACADES) {
-        val left = i * 25f
-        val top = 48f - heights[i]
-        rect(q.walls[i % q.walls.size], left, top, 25f, heights[i])
-        rect(q.trim, left, top, 25f, 1.6f)
-        line(q.trim.copy(alpha = 0.35f), left, top, left, 48f, 0.5f)
-    }
-    rect(q.trim, 0f, 46.5f, 100f, 1.5f)
-    // Sol.
-    rect(q.ground, 0f, 48f, 100f, 52f)
-    when (quarter) {
-        Quarter.CARREFOUR -> for (x in 4..96 step 12) rect(q.groundLine, x.toFloat(), 74.5f, 6f, 2f)
-        Quarter.PORT -> {
-            rect(q.groundLine, 0f, 48f, 100f, 2.5f)
-            for (x in 0..100 step 10) curve(SceneColors.Paper, x.toFloat(), 49f, x + 2.5f, 48f, x + 5f, 49f, 0.4f)
-        }
-        Quarter.MARIAGE -> {
-            for (x in 0..100 step 8) poly(if (x % 16 == 0) q.trim else SceneColors.Gold, x.toFloat(), 26f, x + 4f, 30f, x + 8f, 26f)
-            line(q.trim, 0f, 26f, 100f, 26f, 0.4f)
-        }
-        Quarter.ECOLE -> rect(q.trim, 0f, 43f, 100f, 1.2f)
-        else -> for (x in 0..100 step 9) line(q.groundLine, x.toFloat(), 50f + (x % 3) * 9f, x + 3f, 51f + (x % 3) * 9f, 0.6f)
-    }
-}
-
-private const val FACADES = 4
-private const val RAYS = 8
+private const val SKY_SPLIT = 24f
+private const val GROUND_LOW = 100f
+private const val SUN_SHARE = 0.3f
+private const val RAYS = 10
+private const val PENNANTS = 12
+private const val SHADOW = 0.55f
+private const val LONG_SHADOW = 1.1f

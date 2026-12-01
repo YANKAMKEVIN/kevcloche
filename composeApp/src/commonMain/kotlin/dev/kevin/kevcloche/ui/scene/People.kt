@@ -1,191 +1,98 @@
 package dev.kevin.kevcloche.ui.scene
 
 import androidx.compose.ui.graphics.Color
-import dev.kevin.kevcloche.domain.model.Held
-import dev.kevin.kevcloche.domain.model.Person
-import dev.kevin.kevcloche.scene.BadgeShape
-import dev.kevin.kevcloche.scene.badgeShape
-import dev.kevin.kevcloche.ui.theme.ClocheColors
+import dev.kevin.kevcloche.domain.model.Oddity
+import dev.kevin.kevcloche.domain.model.Prop
+import dev.kevin.kevcloche.domain.model.Quirk
 
-private val SKINS = listOf(Color(0xFF8D5524), Color(0xFF6B3E1E), Color(0xFFA8693A), Color(0xFF4E2C17))
-private val OUTFITS =
-    listOf(Color(0xFFD9542B), Color(0xFF3D7A3A), Color(0xFFE0A526), Color(0xFF7B3F8C), Color(0xFF2F6FA8), Color(0xFFC2185B))
-private val HATS = listOf(Color(0xFFE8C77E), Color(0xFFF7F3EA), Color(0xFF3B2A4A))
-private val HAIR = Color(0xFF1E1410)
-private val WATER = Color(0xFF3F86D1)
-
-/**
- * Une personne en pagne, de face. Ce que disent les phrases se voit franchement : chapeau, lunettes,
- * ce qu'elle tient à la main droite, pansement à la main gauche, gouttes et flaque si elle est trempée.
- */
-internal fun Pen.drawPerson(p: Person) {
+/** Un habitant en pagne ; trois bras s'il cloche, une pile de bassines sur la tête s'il est curieux. */
+internal fun Pen.villager(p: Prop) {
     val b = p.box
-    val cx = b.x
-    val t = b.top
-    val skin = SKINS[p.look.skin.mod(SKINS.size)]
-    val cloth = OUTFITS[p.look.outfit.mod(OUTFITS.size)]
-    oval(SceneColors.Outline.copy(alpha = 0.18f), cx, b.bottom - 1f, 11f, 2.2f)
-    if (p.wet) oval(WATER.copy(alpha = 0.45f), cx, b.bottom - 1f, 14f, 2.6f)
-    // Pieds, pagne et bras.
-    oval(HAIR, cx - 2f, b.bottom - 1.6f, 2.8f, 1.4f)
-    oval(HAIR, cx + 2f, b.bottom - 1.6f, 2.8f, 1.4f)
-    poly(cloth, cx - 4.2f, t + 10f, cx + 4.2f, t + 10f, cx + 5.6f, b.bottom - 2f, cx - 5.6f, b.bottom - 2f)
-    pattern(p.look.pattern, cx, t + 10f, b.bottom - 2f)
-    line(cloth, cx - 4.4f, t + 10.8f, cx - 5.6f, t + 17.6f, 2f)
-    line(cloth, cx + 4.4f, t + 10.8f, cx + 5.6f, t + 17.6f, 2f)
-    circle(skin, cx - 5.8f, t + 18.8f, 1.3f)
-    circle(skin, cx + 5.8f, t + 18.8f, 1.3f)
-    if (p.bandage) {
-        rect(SceneColors.Paper, cx - 7.6f, t + 17.4f, 3.6f, 2.8f, 0.6f)
-        line(SceneColors.Red, cx - 6.4f, t + 18.8f, cx - 5.2f, t + 18.8f, 0.35f)
-        line(SceneColors.Red, cx - 5.8f, t + 18.2f, cx - 5.8f, t + 19.4f, 0.35f)
+    val skin = SceneColors.Skins[p.look % SceneColors.Skins.size]
+    val cloth = SceneColors.Pagnes[(p.look + 1) % SceneColors.Pagnes.size]
+    val headY = b.top + 4.2f
+    val shoulder = b.top + 9.5f
+    val hip = b.bottom - 7f
+    // Jambes.
+    for (dx in listOf(-1.6f, 1.6f)) {
+        line(SceneColors.Outline, b.x + dx, hip, b.x + dx, b.bottom - 0.5f, 1.6f)
+        line(skin, b.x + dx, hip, b.x + dx, b.bottom - 0.7f, 1f)
     }
-    held(p.held, cx + 5.8f, t + 18.8f)
-    // Cou et tête.
-    rect(skin, cx - 1f, t + 8.6f, 2f, 2f)
-    circle(skin, cx, t + 6.2f, 4.2f)
-    circle(HAIR, cx - 1.5f, t + 6.2f, 0.45f)
-    circle(HAIR, cx + 1.5f, t + 6.2f, 0.45f)
-    curve(HAIR, cx - 1.2f, t + 8f, cx, t + 8.8f, cx + 1.2f, t + 8f, 0.35f)
-    if (p.hat) hat(p.look.style, cx, t + 6.2f) else hair(p.look.style, cx, t + 6.2f)
-    if (p.glasses) {
-        ring(SceneColors.Outline, cx - 1.6f, t + 6.2f, 1.3f, 0.45f)
-        ring(SceneColors.Outline, cx + 1.6f, t + 6.2f, 1.3f, 0.45f)
-        line(SceneColors.Outline, cx - 0.3f, t + 6.1f, cx + 0.3f, t + 6.1f, 0.4f)
+    // Le pagne, du cou aux genoux, avec son motif.
+    poly(SceneColors.Outline, b.x - 3.6f, shoulder - 0.5f, b.x + 3.6f, shoulder - 0.5f, b.x + 5f, hip + 1.5f, b.x - 5f, hip + 1.5f)
+    poly(cloth, b.x - 3f, shoulder, b.x + 3f, shoulder, b.x + 4.4f, hip + 1f, b.x - 4.4f, hip + 1f)
+    for (k in 0..2) {
+        val y = shoulder + 3f + k * 3.5f
+        line(SceneColors.Paper.copy(alpha = 0.7f), b.x - 3.4f - k * 0.3f, y, b.x + 3.4f + k * 0.3f, y, 0.45f)
     }
-    if (p.wet) {
-        for ((dx, dy) in listOf(-6.4f to 3f, 6.6f to 5f, -7f to 11f)) drop(cx + dx, t + dy)
+    arm(b.x - 3.2f, shoulder + 0.5f, b.x - 5f, shoulder + 7f, skin)
+    arm(b.x + 3.2f, shoulder + 0.5f, b.x + 5f, shoulder + 7f, skin)
+    if (p.oddity == Oddity.VILLAGEOIS_TROIS_BRAS) {
+        // Le troisième bras sort du ventre et salue.
+        arm(b.x + p.facing * 1f, shoulder + 4f, b.x + p.facing * 6.4f, shoulder + 1f, skin)
     }
+    circle(SceneColors.Outline, b.x, headY, 3.4f)
+    circle(skin, b.x, headY, 2.8f)
+    // Foulard noué ou cheveux courts.
+    if (p.look % 2 == 0) {
+        oval(cloth, b.x, headY - 2.2f, 6.4f, 2.8f)
+        circle(cloth, b.x - p.facing * 3f, headY - 2f, 1f)
+    } else {
+        oval(SceneColors.Outline, b.x, headY - 2f, 5.6f, 2.2f)
+    }
+    circle(SceneColors.Outline, b.x + p.facing * 1.1f, headY - 0.2f, 0.4f)
+    if (p.quirk == Quirk.VILLAGEOIS_PILE_SUR_LA_TETE) stack(b.x, headY - 3.4f)
 }
 
-private fun Pen.pattern(
-    kind: Int,
-    cx: Float,
+private fun Pen.arm(
+    x0: Float,
+    y0: Float,
+    x1: Float,
+    y1: Float,
+    skin: Color,
+) {
+    line(SceneColors.Outline, x0, y0, x1, y1, 1.5f)
+    line(skin, x0, y0, x1, y1, 0.9f)
+}
+
+/** Une pile de bassines en équilibre, posée sur la tête. */
+private fun Pen.stack(
+    x: Float,
     top: Float,
-    bottom: Float,
 ) {
-    val light = SceneColors.Paper.copy(alpha = 0.7f)
-    var y = top + 2f
-    while (y < bottom - 1f) {
-        when (kind.mod(PATTERNS)) {
-            0 -> line(light, cx - 3.6f, y, cx + 3.6f, y, 0.4f)
-            1 -> for (dx in listOf(-2.4f, 0f, 2.4f)) circle(light, cx + dx, y, 0.45f)
-            2 -> {
-                line(light, cx - 3.6f, y, cx - 1.2f, y - 1f, 0.35f)
-                line(light, cx - 1.2f, y - 1f, cx + 1.2f, y, 0.35f)
-                line(light, cx + 1.2f, y, cx + 3.6f, y - 1f, 0.35f)
-            }
-            else -> poly(light, cx, y - 1f, cx + 1f, y, cx, y + 1f, cx - 1f, y)
-        }
-        y += 2.8f
+    for (k in 0 until STACK) {
+        val y = top - k * 2.6f
+        val w = 9f - k * 0.8f
+        poly(SceneColors.Outline, x - w / 2 - 0.4f, y - 2.6f, x + w / 2 + 0.4f, y - 2.6f, x + w / 2 - 1.2f, y + 0.3f, x - w / 2 + 1.2f, y + 0.3f)
+        poly(SceneColors.Pagnes[k % SceneColors.Pagnes.size], x - w / 2, y - 2.2f, x + w / 2, y - 2.2f, x + w / 2 - 1.4f, y, x - w / 2 + 1.4f, y)
     }
 }
 
-private fun Pen.held(
-    held: Held,
-    x: Float,
-    y: Float,
-) {
-    when (held) {
-        Held.RIEN -> Unit
-        Held.PANIER -> {
-            arc(SceneColors.WoodDark, x + 0.4f, y + 1.6f, 2.2f, 180f, 180f, 0.45f)
-            poly(SceneColors.Wood, x - 2.4f, y + 1.4f, x + 3.2f, y + 1.4f, x + 2.4f, y + 4.6f, x - 1.6f, y + 4.6f)
-            line(SceneColors.WoodDark, x - 1.8f, y + 2.8f, x + 2.8f, y + 2.8f, 0.3f)
-        }
-        Held.SAC -> {
-            line(SceneColors.Outline, x, y, x, y + 1.6f, 0.4f)
-            rect(Color(0xFF7B3F8C), x - 1.8f, y + 1.4f, 3.8f, 3.6f, 0.6f)
-            rect(SceneColors.Gold, x - 0.4f, y + 2.2f, 1f, 0.8f)
-        }
-        Held.TELEPHONE -> {
-            rect(SceneColors.Outline, x - 0.9f, y - 3.6f, 2f, 3.6f, 0.4f)
-            rect(SceneColors.Glass, x - 0.6f, y - 3.2f, 1.4f, 2.6f, 0.2f)
-        }
+/** Un piroguier sur l'eau ; la pirogue vole, ou la pagaie est une fourchette, s'il cloche. */
+internal fun Pen.canoe(p: Prop) {
+    val b = p.box
+    val water = b.bottom - 2.5f
+    val lift = if (p.oddity == Oddity.PIROGUE_VOLANTE) 5f else 0f
+    val hull = water - lift
+    if (lift > 0f) oval(SceneColors.WaterDeep, b.x, water + 0.6f, b.w * 0.8f, 1.6f)
+    poly(SceneColors.Outline, b.left, hull - 4.2f, b.right, hull - 4.2f, b.right - 4f, hull + 0.5f, b.left + 4f, hull + 0.5f)
+    poly(SceneColors.Wood, b.left + 1f, hull - 3.6f, b.right - 1f, hull - 3.6f, b.right - 4.4f, hull, b.left + 4.4f, hull)
+    line(SceneColors.WoodDark, b.left + 3f, hull - 2f, b.right - 3f, hull - 2f, 0.4f)
+    // Le piroguier, assis, et sa pagaie plongée dans l'eau.
+    val skin = SceneColors.Skins[p.look % SceneColors.Skins.size]
+    val sx = b.x - p.facing * 3f
+    rect(SceneColors.Pagnes[p.look % SceneColors.Pagnes.size], sx - 1.8f, hull - 8.5f, 3.6f, 5f, 0.8f)
+    circle(SceneColors.Outline, sx, hull - 10f, 1.9f)
+    circle(skin, sx, hull - 10f, 1.4f)
+    val tipX = sx + p.facing * 7f
+    val tipY = water + 1f
+    line(SceneColors.Outline, sx + p.facing * 1f, hull - 9.5f, tipX, tipY, 0.8f)
+    if (p.oddity == Oddity.PIROGUE_PAGAIE_FOURCHETTE) {
+        for (k in -1..1) line(SceneColors.Metal, tipX + k * 1f, tipY - 1f, tipX + k * 1.2f, tipY + 2.2f, 0.45f)
+        line(SceneColors.Metal, tipX - 1.2f, tipY - 1f, tipX + 1.2f, tipY - 1f, 0.6f)
+    } else {
+        oval(SceneColors.WoodDark, tipX, tipY + 0.6f, 1.8f, 3.6f)
     }
 }
 
-private fun Pen.hat(
-    style: Int,
-    cx: Float,
-    cy: Float,
-) {
-    val c = HATS[style.mod(HATS.size)]
-    when (style.mod(HATS.size)) {
-        // Grand chapeau de paille.
-        0 -> {
-            oval(c, cx, cy - 3.2f, 12.4f, 2.6f)
-            rect(c, cx - 3.2f, cy - 6.6f, 6.4f, 3.8f, 1.6f)
-            rect(SceneColors.Red, cx - 3.2f, cy - 4.4f, 6.4f, 0.9f)
-        }
-        // Calotte brodée.
-        1 -> {
-            rect(c, cx - 4f, cy - 6.8f, 8f, 4.2f, 2f)
-            for (dx in listOf(-2.4f, 0f, 2.4f)) circle(SceneColors.Gold, cx + dx, cy - 4.8f, 0.5f)
-            line(SceneColors.Gold, cx - 3.8f, cy - 3f, cx + 3.8f, cy - 3f, 0.4f)
-        }
-        // Chapeau à bord, sombre.
-        else -> {
-            oval(c, cx, cy - 3.4f, 10.4f, 2f)
-            rect(c, cx - 3f, cy - 7.6f, 6f, 4.6f, 1f)
-            rect(SceneColors.Gold, cx - 3f, cy - 4.6f, 6f, 0.8f)
-        }
-    }
-}
-
-private fun Pen.hair(
-    style: Int,
-    cx: Float,
-    cy: Float,
-) {
-    when (style.mod(STYLES)) {
-        0 -> arc(HAIR, cx, cy, 3.9f, 190f, 160f, 1.4f)
-        1 -> {
-            arc(HAIR, cx, cy, 3.9f, 200f, 140f, 1f)
-            circle(HAIR, cx - 3.2f, cy - 3.6f, 1.6f)
-            circle(HAIR, cx + 3.2f, cy - 3.6f, 1.6f)
-        }
-        else -> {
-            arc(HAIR, cx, cy, 3.9f, 190f, 160f, 1.2f)
-            circle(HAIR, cx, cy - 5f, 1.8f)
-        }
-    }
-}
-
-private fun Pen.drop(
-    x: Float,
-    y: Float,
-) {
-    poly(WATER, x, y - 1.6f, x + 0.8f, y, x - 0.8f, y)
-    circle(WATER, x, y, 0.8f)
-}
-
-/** Badge du témoin [w] (forme et couleur ; l'initiale est posée par-dessus). */
-internal fun Pen.drawBadge(
-    w: Int,
-    cx: Float,
-    cy: Float,
-    r: Float,
-) {
-    val c = ClocheColors.badge(w)
-    val edge = ClocheColors.Ink
-    when (badgeShape(w)) {
-        BadgeShape.CIRCLE -> {
-            circle(edge, cx, cy, r + 0.5f)
-            circle(c, cx, cy, r)
-        }
-        BadgeShape.SQUARE -> {
-            rect(edge, cx - r - 0.5f, cy - r - 0.5f, 2 * r + 1f, 2 * r + 1f, 1f)
-            rect(c, cx - r, cy - r, 2 * r, 2 * r, 0.8f)
-        }
-        BadgeShape.DIAMOND -> {
-            val d = r * DIAMOND
-            poly(edge, cx, cy - d - 0.7f, cx + d + 0.7f, cy, cx, cy + d + 0.7f, cx - d - 0.7f, cy)
-            poly(c, cx, cy - d, cx + d, cy, cx, cy + d, cx - d, cy)
-        }
-    }
-}
-
-private const val PATTERNS = 4
-private const val STYLES = 3
-private const val DIAMOND = 1.3f
+private const val STACK = 4
