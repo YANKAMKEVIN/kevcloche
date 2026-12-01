@@ -77,7 +77,13 @@ class TextTest {
     @Test
     fun `le cabinet range chaque anomalie vue sous un petit nom - par famille`() {
         Oddity.entries.forEach { assertTrue(Cabinet.title(it).isNotBlank()) }
-        assertEquals(Oddity.entries.size, Oddity.entries.map { Cabinet.title(it) }.toSet().size)
+        assertEquals(
+            Oddity.entries.size,
+            Oddity.entries
+                .map { Cabinet.title(it) }
+                .toSet()
+                .size,
+        )
         val shelves = Cabinet.shelves(setOf(Oddity.ARBRE_POISSON, Oddity.MOTO_ROUES_CARREES, Oddity.BALLON_CARRE))
         assertEquals(Family.entries, shelves.map { it.family })
         assertEquals(Oddity.entries.size, shelves.sumOf { it.total })
