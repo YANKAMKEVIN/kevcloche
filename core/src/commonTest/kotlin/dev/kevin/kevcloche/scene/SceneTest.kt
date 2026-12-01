@@ -22,7 +22,7 @@ class SceneTest {
     private val start = Rules.initial(SAMPLE)
 
     @Test
-    fun `les elements apparaissent en file, avec un rebond`() {
+    fun `les elements apparaissent en file - avec un rebond`() {
         val scene = VillageScene(SAMPLE, timing)
         scene.reset(start, appearFrom = 1000)
         assertEquals(0f, scene.propPose(0, 999).scale)
@@ -37,7 +37,7 @@ class SceneTest {
     }
 
     @Test
-    fun `trouver trace le cercle, puis la cloche vole et sonne au compteur`() {
+    fun `trouver trace le cercle - puis la cloche vole et sonne au compteur`() {
         val scene = VillageScene(SAMPLE, timing)
         scene.reset(start)
         val found = Rules.inspect(start, TREE)
@@ -64,7 +64,7 @@ class SceneTest {
     }
 
     @Test
-    fun `une fausse alerte pose une croix qui s'efface, la derniere aussi`() {
+    fun `une fausse alerte pose une croix qui s'efface - la derniere aussi`() {
         val scene = VillageScene(SAMPLE, timing)
         scene.reset(start)
         val missed = Rules.inspect(start, HOUSE)
@@ -95,7 +95,7 @@ class SceneTest {
     }
 
     @Test
-    fun `le tableau est centre, le toucher retrouve l'element, le vide ne compte pas`() {
+    fun `le tableau est centre - le toucher retrouve l'element - le vide ne compte pas`() {
         val g = SceneGeometry(400f, 600f)
         assertEquals(4f, g.unit)
         assertEquals(0f, g.left)
@@ -130,7 +130,7 @@ class SceneTest {
     }
 
     @Test
-    fun `la palette se lit, y compris en daltonisme`() {
+    fun `la palette se lit - y compris en daltonisme`() {
         val grounds = listOf(Palette.CREAM, Palette.CREAM_DEEP, Palette.PAPER)
         for (bg in grounds) {
             assertTrue(ColorMath.contrast(Palette.INK, bg) >= 7.0, "encre")

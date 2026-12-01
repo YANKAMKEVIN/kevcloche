@@ -25,13 +25,13 @@ class GeneratorTest {
     private val params = GenParams(Quarter.MARCHE, props = 12)
 
     @Test
-    fun `meme graine meme scene, autre graine autre scene`() {
+    fun `meme graine meme scene - autre graine autre scene`() {
         assertEquals(VillageGenerator.generate(params, 7), VillageGenerator.generate(params, 7))
         assertNotEquals(VillageGenerator.generate(params, 7), VillageGenerator.generate(params, 8))
     }
 
     @Test
-    fun `chaque coin du village donne des scenes justes, cinq anomalies sans chevauchement`() {
+    fun `chaque coin du village donne des scenes justes - cinq anomalies sans chevauchement`() {
         for (quarter in Quarter.entries) {
             for (seed in 0L until 15L) {
                 val p = GenParams(quarter, props = if (quarter == Quarter.FLEUVE) 13 else 15, quirks = 2, bias = 1.5)
@@ -54,7 +54,7 @@ class GeneratorTest {
     }
 
     @Test
-    fun `les familles et la discretion sont respectees, la nouveaute est imposee`() {
+    fun `les familles et la discretion sont respectees - la nouveaute est imposee`() {
         repeat(20) { seed ->
             val p =
                 GenParams(

@@ -29,7 +29,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `le tutoriel monte d'une anomalie a la fois, le premier niveau se gagne en un geste`() {
+    fun `le tutoriel monte d'une anomalie a la fois - le premier niveau se gagne en un geste`() {
         assertEquals(listOf(1, 2, 3, 4), levels.take(4).map { it.anomalies.size })
         assertEquals(0, levels[0].alerts)
         assertEquals(0, levels[1].alerts)
@@ -72,7 +72,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres la campagne, les scenes continuent sans fin`() {
+    fun `apres la campagne - les scenes continuent sans fin`() {
         (61..75).forEach { assertTrue(Checker.valid(Campaign.level(it)), "scène $it") }
         assertEquals(Campaign.STAGES - 1, Campaign.stage(200))
         assertFailsWith<IllegalArgumentException> { Campaign.level(0) }

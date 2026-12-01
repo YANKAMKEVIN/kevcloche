@@ -17,16 +17,16 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class HomeUiState(
-    /** Prochaine affaire de la campagne. */
+    /** Prochaine scène de la campagne. */
     val level: Int = 1,
-    /** Quartier (0..5) de cette affaire. */
+    /** Coin du village (0..5) de cette scène. */
     val stage: Int = 0,
-    /** Une enquête est en cours sur cette affaire. */
+    /** Une partie est en cours sur cette scène. */
     val inProgress: Boolean = false,
     val stars: Int = 0,
-    /** Affaires restantes avant le prochain coffre. */
+    /** Scènes restantes avant le prochain coffre. */
     val toChest: Int = Campaign.STAGE,
-    /** L’affaire du jour s’ouvre une fois les règles apprises. */
+    /** La scène du jour s’ouvre une fois les règles apprises. */
     val dailyOpen: Boolean = false,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
@@ -81,7 +81,7 @@ class HomeViewModel(
     }
 
     companion object {
-        /** L’affaire du jour s’ouvre après cette affaire. */
+        /** La scène du jour s’ouvre après cette scène. */
         const val DAILY_FROM = 5
     }
 }

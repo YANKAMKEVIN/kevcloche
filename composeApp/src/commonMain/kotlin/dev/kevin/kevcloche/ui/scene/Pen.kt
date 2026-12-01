@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.lerp
 import dev.kevin.kevcloche.scene.SceneGeometry
 
 /**
- * Crayon de la photo : dessine en unités de scène (0..100 sur chaque axe), converties en pixels par
+ * Crayon de la scène : dessine en unités de scène (0..100 sur chaque axe), converties en pixels par
  * [SceneGeometry]. [dim] assombrit les couleurs du décor la nuit (jamais celles des détails à lire).
  */
 class Pen(

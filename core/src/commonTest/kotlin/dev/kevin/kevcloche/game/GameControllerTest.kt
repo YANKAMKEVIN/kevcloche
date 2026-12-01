@@ -123,7 +123,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `une fausse alerte s'explique, un element deja vu ne compte pas`() =
+    fun `une fausse alerte s'explique - un element deja vu ne compte pas`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
             val c = controller(GameMode.Route(3), repo)
@@ -166,7 +166,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `trop de fausses alertes arretent la partie, qui se reprend en un toucher`() =
+    fun `trop de fausses alertes arretent la partie - qui se reprend en un toucher`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
@@ -193,7 +193,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `la loupe se pose puis se resserre, recommencer efface tout`() =
+    fun `la loupe se pose puis se resserre - recommencer efface tout`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
@@ -259,7 +259,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `le coffre s'ouvre a la dixieme scene, la nouveaute s'annonce`() =
+    fun `le coffre s'ouvre a la dixieme scene - la nouveaute s'annonce`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 10, stars = List(9) { 3 }))
             val c = controller(GameMode.Route(10), repo)
@@ -272,7 +272,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `la scene du jour se sauvegarde a part, fait la serie et montre sa graine`() =
+    fun `la scene du jour se sauvegarde a part - fait la serie et montre sa graine`() =
         runTest {
             val day = 20_500L
             val repo = FakeProgressRepository(Progress(daily = DailyProgress(lastWin = day - 1, streak = 4)))

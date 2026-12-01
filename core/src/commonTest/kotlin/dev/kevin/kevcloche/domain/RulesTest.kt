@@ -41,7 +41,7 @@ class RulesTest {
     }
 
     @Test
-    fun `une fausse alerte compte, la curiosite aussi, et la derniere arrete la partie`() {
+    fun `une fausse alerte compte - la curiosite aussi - et la derniere arrete la partie`() {
         val missed = assertIs<MoveResult.Missed>(Rules.inspect(start, HOUSE))
         assertEquals(1, missed.state.alarms)
         assertEquals(listOf(HOUSE), missed.state.cleared)
@@ -56,7 +56,7 @@ class RulesTest {
     }
 
     @Test
-    fun `sans limite d'alertes, on ne perd jamais`() {
+    fun `sans limite d'alertes - on ne perd jamais`() {
         var s = Rules.initial(SAMPLE.copy(alerts = 0))
         for (p in listOf(CLOUD, HOUSE, VILLAGER)) s = checkNotNull(Rules.stateOf(Rules.inspect(s, p)))
         assertEquals(Status.PLAYING, s.status)
@@ -64,7 +64,7 @@ class RulesTest {
     }
 
     @Test
-    fun `les gestes se rejouent, les autres sont sans effet`() {
+    fun `les gestes se rejouent - les autres sont sans effet`() {
         assertEquals(MoveResult.Ignored, Rules.inspect(start, 42))
         assertEquals(MoveResult.Known(TREE), Rules.inspect(Rules.stateOf(Rules.inspect(start, TREE))!!, TREE))
         assertNull(Rules.replay(start, -3))
@@ -74,7 +74,7 @@ class RulesTest {
     }
 
     @Test
-    fun `boites, cercles et ombres`() {
+    fun `boites - cercles et ombres`() {
         val b = Box(10f, 10f, 4f, 6f)
         assertTrue(b.contains(12f, 13f))
         assertFalse(b.contains(12.1f, 13f))

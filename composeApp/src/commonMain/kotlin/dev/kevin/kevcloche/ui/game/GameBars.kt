@@ -51,7 +51,7 @@ import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, l'affaire et son quartier au centre, les étoiles encore possibles à droite. */
+/** Barre du haut : pause à gauche, la scène et son coin du village au centre, les étoiles encore possibles à droite. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -104,7 +104,7 @@ fun GameTopBar(
     }
 }
 
-/** Les deux outils, gratuits et sans limite : l'indice et rejouer l'affaire depuis le début. */
+/** Les deux outils, gratuits et sans limite : la loupe d'indice et rejouer la scène depuis le début. */
 @Composable
 fun GameToolBar(
     state: GameUiState,

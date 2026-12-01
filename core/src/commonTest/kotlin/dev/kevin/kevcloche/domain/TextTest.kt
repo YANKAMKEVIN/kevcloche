@@ -14,6 +14,7 @@ import dev.kevin.kevcloche.domain.model.PropKind
 import dev.kevin.kevcloche.domain.model.Quarter
 import dev.kevin.kevcloche.domain.model.Quirk
 import dev.kevin.kevcloche.domain.model.Village
+import dev.kevin.kevcloche.domain.text.Cabinet
 import dev.kevin.kevcloche.domain.text.Explain
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,7 +26,7 @@ class TextTest {
     private fun single(prop: Prop) = Village(Quarter.MARCHE, true, listOf(prop))
 
     @Test
-    fun `chaque anomalie a deux blagues et un indice, chaque element sa phrase`() {
+    fun `chaque anomalie a deux blagues et un indice - chaque element sa phrase`() {
         Oddity.entries.forEach { o ->
             val box = Box(50f, 50f, o.kind.w, o.kind.h)
             val a = Explain.found(single(Prop(o.kind, box, o, look = 0)), 0)
@@ -71,5 +72,17 @@ class TextTest {
         assertEquals("2 sur 2 sans indice, avec 2 fausses alertes.", Explain.verdict(clean.copy(cleared = listOf(HOUSE, VILLAGER)), 0))
         assertEquals("2 sur 2, avec 3 coups de loupe.", Explain.verdict(clean, 3))
         assertEquals("2 sur 2, avec 1 coup de loupe.", Explain.verdict(clean, 1))
+    }
+
+    @Test
+    fun `le cabinet range chaque anomalie vue sous un petit nom - par famille`() {
+        Oddity.entries.forEach { assertTrue(Cabinet.title(it).isNotBlank()) }
+        assertEquals(Oddity.entries.size, Oddity.entries.map { Cabinet.title(it) }.toSet().size)
+        val shelves = Cabinet.shelves(setOf(Oddity.ARBRE_POISSON, Oddity.MOTO_ROUES_CARREES, Oddity.BALLON_CARRE))
+        assertEquals(Family.entries, shelves.map { it.family })
+        assertEquals(Oddity.entries.size, shelves.sumOf { it.total })
+        assertEquals(listOf(Oddity.ARBRE_POISSON), shelves.first { it.family == Family.PLACE }.seen)
+        assertEquals(listOf(Oddity.MOTO_ROUES_CARREES, Oddity.BALLON_CARRE), shelves.first { it.family == Family.FORME }.seen)
+        assertTrue(Cabinet.shelves(emptySet()).all { it.seen.isEmpty() })
     }
 }

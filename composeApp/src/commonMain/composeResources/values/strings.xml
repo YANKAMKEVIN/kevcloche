@@ -1,111 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Qui\nment ?</string>
+    <string name="app_title">Ça\ncloche</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre l’affaire %1$d</string>
-    <string name="home_daily_locked">Affaire du jour dès l’affaire %1$d</string>
-    <string name="home_daily_done">Affaire du jour résolue</string>
-    <string name="home_daily_pitch">Une enquête par jour, la même pour tous</string>
+    <string name="home_resume">Reprendre la scène %1$d</string>
+    <string name="home_daily_locked">Scène du jour dès la scène %1$d</string>
+    <string name="home_daily_done">Scène du jour réussie</string>
+    <string name="home_daily_pitch">Un village par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d affaire</item>
-        <item quantity="other">Coffre dans %1$d affaires</item>
+        <item quantity="one">Coffre dans %1$d scène</item>
+        <item quantity="other">Coffre dans %1$d scènes</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Quartiers de la campagne -->
-    <string name="stage_0">Le Grand Marché</string>
-    <string name="stage_1">Le Carrefour</string>
-    <string name="stage_2">La Cour du mariage</string>
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">Le Marché</string>
+    <string name="stage_1">La Cour</string>
+    <string name="stage_2">Le Bord du fleuve</string>
     <string name="stage_3">L’École</string>
-    <string name="stage_4">Le Port de pêche</string>
-    <string name="stage_5">Le Quartier la nuit</string>
+    <string name="stage_4">La Fête</string>
+    <string name="stage_5">Le Soir</string>
 
     <!-- Partie -->
-    <string name="game_level">Affaire %1$d</string>
-    <string name="game_daily">Affaire du jour</string>
-    <string name="game_hard">Affaire corsée</string>
+    <string name="game_level">Scène %1$d</string>
+    <string name="game_daily">Scène du jour</string>
+    <string name="game_hard">Scène corsée</string>
     <string name="game_beyond">Hors campagne</string>
     <string name="game_pause">Pause</string>
-    <string name="game_photo">La photo de la scène</string>
+    <string name="game_scene">Le village. Touche ce qui cloche.</string>
     <plurals name="game_stars_left">
         <item quantity="one">Encore %1$d étoile possible</item>
         <item quantity="other">Encore %1$d étoiles possibles</item>
     </plurals>
-    <string name="tool_hint">Indice</string>
+    <string name="tool_hint">Loupe</string>
     <string name="tool_restart">Rejouer</string>
 
-    <!-- Témoins -->
-    <string name="witness_says">%1$s dit : %2$s</string>
-    <string name="witness_accuse">Accuser</string>
-    <string name="witness_liar">MENTEUR</string>
-    <string name="witness_cleared">Disait vrai</string>
-    <string name="witness_state_liar">démasqué, a menti</string>
-    <string name="witness_state_cleared">accusé à tort</string>
-    <string name="witness_state_ready">touche pour accuser</string>
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d cloches sur %2$d</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">%1$d fausse alerte encore permise</item>
+        <item quantity="other">%1$d fausses alertes encore permises</item>
+    </plurals>
 
-    <!-- Détails de la photo (lecteurs d’écran) -->
-    <string name="item_sky">Le ciel</string>
-    <string name="item_clock">L’horloge</string>
-    <string name="item_shop">La boutique</string>
-    <string name="item_window">La vitre</string>
-    <string name="item_lamp">La lampe</string>
-    <string name="item_balloons">Les ballons</string>
-    <string name="item_tea">Le plateau de thé</string>
-    <string name="item_cage">La cage à poulets</string>
-    <string name="item_fish">La bassine de poissons</string>
-    <string name="item_moto">La moto</string>
-    <string name="item_goat">La chèvre</string>
-    <string name="item_passerby">Un passant</string>
-    <string name="item_found">le détail qui cloche</string>
-    <string name="item_hinted">dans la loupe</string>
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">Un nuage</string>
+    <string name="prop_oiseaux">Des oiseaux</string>
+    <string name="prop_maison">Une case</string>
+    <string name="prop_arbre">Un manguier</string>
+    <string name="prop_palmier">Un palmier</string>
+    <string name="prop_horloge">L’horloge</string>
+    <string name="prop_lampadaire">Un lampadaire</string>
+    <string name="prop_drapeau">Un drapeau</string>
+    <string name="prop_villageois">Un habitant</string>
+    <string name="prop_chevre">Une chèvre</string>
+    <string name="prop_poule">Une poule</string>
+    <string name="prop_moto">Un moto-taxi</string>
+    <string name="prop_jarre">Une jarre</string>
+    <string name="prop_etal">Un étal de tomates</string>
+    <string name="prop_ballon">Un ballon</string>
+    <string name="prop_pirogue">Une pirogue</string>
+    <string name="prop_found">ça cloche, trouvé</string>
+    <string name="prop_cleared">normal, déjà touché</string>
+    <string name="prop_hinted">dans la loupe</string>
 
     <!-- Bandeau -->
-    <string name="lesson_tap">Une phrase ne colle pas avec la photo. Touche le détail qui la dément.</string>
-    <string name="lesson_accuse">Le détail entouré dément une phrase. Touche le témoin qui ment.</string>
-    <string name="lesson_find">Trouve d’abord le détail qui cloche, puis touche le témoin qui ment.</string>
-    <string name="lesson_hint">Coincé ? L’indice t’explique comment chercher, sans jouer à ta place.</string>
-    <string name="upcoming">Affaire %1$d : %2$s</string>
-    <string name="feature_counting">les quantités à compter</string>
-    <string name="feature_people">les témoins qui parlent d’eux-mêmes</string>
-    <string name="feature_hearsay">les témoins qui parlent des autres</string>
-    <string name="feature_passerby">les passants qui brouillent les pistes</string>
+    <string name="lesson_tap">Un détail est impossible. Touche-le !</string>
+    <string name="lesson_several">Deux choses clochent cette fois. Les cloches en bas comptent tes trouvailles.</string>
+    <string name="lesson_alerts">Attention : toucher une chose normale, c’est une fausse alerte. Au bout de trois, on reprend.</string>
+    <string name="lesson_hint">Coincé ? La loupe montre où chercher, puis quoi chercher. Sans limite, contre une étoile.</string>
+    <string name="upcoming">Scène %1$d : %2$s</string>
+    <string name="feature_pesanteur">la pesanteur à l’envers</string>
+    <string name="feature_nombre">les comptes qui ne tombent pas juste</string>
+    <string name="feature_ombre">les ombres qui regardent le soleil</string>
+    <string name="feature_curiosites">les curiosités : bizarres, mais vraies</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ton enquête est gardée, geste par geste.</string>
+    <string name="pause_saved">Ta scène est gardée, toucher par toucher.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Démasqué !</string>
-    <string name="win_title_1">Affaire classée !</string>
+    <string name="win_title_0">Ça sonne !</string>
+    <string name="win_title_1">Tout trouvé !</string>
     <string name="win_title_2">Bien vu !</string>
-    <string name="win_title_3">Œil de lynx !</string>
-    <string name="win_title_4">Pris sur le fait !</string>
-    <string name="win_title_5">Enquête bouclée !</string>
-    <string name="win_title_6">La vérité éclate !</string>
-    <string name="win_title_7">Quel flair !</string>
-    <string name="win_praise_3">Sans aide ni erreur : du travail d’inspectrice.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Affaire résolue, avec un coup de pouce.</string>
+    <string name="win_title_3">Œil de perroquet !</string>
+    <string name="win_title_4">Rien ne t’échappe !</string>
+    <string name="win_title_5">Village démasqué !</string>
+    <string name="win_title_6">Carillon complet !</string>
+    <string name="win_title_7">Quel coup d’œil !</string>
+    <string name="win_praise_3">Sans loupe ni reprise : même Jaco est bluffé.</string>
+    <string name="win_praise_2">Presque sans aide : bien joué.</string>
+    <string name="win_praise_1">Scène réussie, avec un coup de pouce.</string>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">À l’affaire suivante : %1$s.</string>
+    <string name="win_unlock">À la scène suivante : %1$s.</string>
+    <string name="win_seed">Graine du jour : %1$d</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_title">Ce n’était pas le menteur !</string>
-    <string name="lost_retry">Accuser quelqu’un d’autre</string>
-    <string name="lost_restart">Recommencer l’affaire</string>
+    <string name="lost_title">Trop de fausses alertes !</string>
+    <string name="lost_retry">Reprendre (tes cloches restent)</string>
+    <string name="lost_restart">Recommencer la scène</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -113,19 +117,19 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Lis les témoignages : un seul témoin ment, et la photo le prouve.</string>
-    <string name="how_2">Touche sur la photo le détail qui dément une phrase : il s’entoure d’or.</string>
-    <string name="how_3">Touche ensuite le témoin qui ment. Une erreur coûte une étoile, jamais la partie.</string>
-    <string name="how_4">L’indice explique comment chercher. Il est gratuit et sans limite.</string>
+    <string name="how_1">Dans chaque village, cinq choses sont impossibles : un poisson dans un arbre, des roues carrées…</string>
+    <string name="how_2">Touche-les : chacune s’entoure d’or et fait sonner une cloche. Jaco t’explique pourquoi ça cloche.</string>
+    <string name="how_3">Une chose bizarre mais possible n’est pas une anomalie. Trop de fausses alertes, et on reprend, sans rien perdre.</string>
+    <string name="how_4">La loupe montre où chercher, puis quoi chercher. Toujours là, sans limite : elle coûte juste une étoile.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet d’enquêtes -->
-    <string name="album_title">Carnet d’enquêtes</string>
-    <string name="album_progress">%1$d / %2$d affaires</string>
-    <string name="album_locked">S’ouvre à l’affaire %1$d</string>
+    <!-- Carnet de tournée -->
+    <string name="album_title">Carnet de tournée</string>
+    <string name="album_progress">%1$d / %2$d scènes</string>
+    <string name="album_locked">S’ouvre à la scène %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
     <plurals name="album_best_streak">
@@ -133,7 +137,18 @@
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d affaire résolue au-delà de la campagne.</item>
-        <item quantity="other">Et %1$d affaires résolues au-delà de la campagne.</item>
+        <item quantity="one">Et %1$d scène réussie au-delà de la campagne.</item>
+        <item quantity="other">Et %1$d scènes réussies au-delà de la campagne.</item>
     </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Cabinet des bizarreries</string>
+    <string name="cabinet_pitch">Chaque anomalie trouvée y entre avec son étiquette.</string>
+    <string name="cabinet_shelf">%1$s : %2$d / %3$d</string>
+    <string name="cabinet_empty">Rien encore sur cette étagère.</string>
+    <string name="family_place">Pas à sa place</string>
+    <string name="family_forme">Formes impossibles</string>
+    <string name="family_pesanteur">Pesanteur à l’envers</string>
+    <string name="family_nombre">Comptes faux</string>
+    <string name="family_ombre">Ombres menteuses</string>
 </resources>

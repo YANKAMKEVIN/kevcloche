@@ -42,7 +42,7 @@ import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : la photo reste visible dessous, à sa place. */
+/** Voile sombre qui arrête les touchers : la scène reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -104,13 +104,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Fausse accusation : court, expliqué, sans punition. L'inspectrice dit pourquoi ce témoin disait
- * vrai ; un toucher reprend juste avant l'accusation, le détail toujours entouré.
+ * Trop de fausses alertes : court, expliqué, sans punition. Jaco rappelle la règle (ce qui est
+ * bizarre n'est pas forcément impossible) ; « reprendre » garde les cloches déjà trouvées et remet
+ * les alertes à zéro, « recommencer » repart de la scène vierge.
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
-    canRetry: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
     Scrim(Modifier.testTag("echec")) {
@@ -122,7 +122,7 @@ fun LostOverlay(
                 .widthIn(max = Dimens.contentMaxWidth),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
+            Mascot(Mood.MOCK, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
                     stringResource(Res.string.lost_title),
@@ -137,20 +137,18 @@ fun LostOverlay(
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),
                 )
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canRetry) {
-                        AppButton(
-                            stringResource(Res.string.lost_retry),
-                            { onEvent(GameEvent.RetryClicked) },
-                            Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
-                        )
-                    }
+                    AppButton(
+                        stringResource(Res.string.lost_retry),
+                        { onEvent(GameEvent.RetryClicked) },
+                        Modifier.fillMaxWidth().testTag("reprendre-partie"),
+                        ButtonStyle.PRIMARY,
+                    )
                     AppButton(
                         stringResource(Res.string.lost_restart),
                         { onEvent(GameEvent.RestartClicked) },
                         Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canRetry) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
-                        small = canRetry,
+                        ButtonStyle.SECONDARY,
+                        small = true,
                     )
                 }
             }

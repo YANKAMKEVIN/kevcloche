@@ -44,9 +44,12 @@ object Dimens {
     val logoOutline = 8.dp
     val chip = 36.dp
 
-    /** Carte de témoin : une cible franche, au-delà des 44 dp. */
-    val witnessCard = 56.dp
-    val badge = 38.dp
+    /** Cloches du compteur, sous la scène (les cloches volantes visent ces cases). */
+    val bell = 30.dp
+    val bellGap = 6.dp
+    val alert = 16.dp
+    val alertGap = 2.dp
+    val avatar = 52.dp
     val messageStrip = 72.dp
     val starSmall = 16.dp
 }

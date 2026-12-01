@@ -5,8 +5,8 @@ import dev.kevin.kevcloche.scene.Palette
 
 /**
  * Palette de l'interface, tirée de [Palette] (vérifiée par les tests du moteur) : fond crème, encre
- * brune, une seule couleur d'action (l'indigo), l'or pour ce qui est trouvé, le rouge pour ce qui
- * tombe à côté. Chaque témoin a sa couleur, mais aussi sa forme et son initiale.
+ * brune, une seule couleur d'action (le vert perroquet), l'or pour ce qui est trouvé (cercle, cloche), le
+ * rouge pour les fausses alertes (croix) : la forme double toujours la couleur.
  */
 object ClocheColors {
     val Cream = Color(Palette.CREAM)
@@ -26,8 +26,4 @@ object ClocheColors {
     val Shadow = Color(Palette.SHADOW)
     val Scrim = Color(Palette.SCRIM)
 
-    /** Badge du témoin [w] et couleur de son initiale. */
-    fun badge(w: Int): Color = Color(Palette.BADGES[w.mod(Palette.BADGES.size)])
-
-    fun badgeGlyph(w: Int): Color = Color(Palette.BADGE_GLYPHS[w.mod(Palette.BADGE_GLYPHS.size)])
 }

@@ -54,13 +54,12 @@ class AppControllerTest {
     }
 
     @Test
-    fun `chaque geste de l'enquete a son bruit, et sa vibration sauf l'apparition`() {
+    fun `chaque geste de la partie a son bruit - et sa vibration sauf l'apparition`() {
         feedback.appear()
         feedback.found()
+        feedback.bell()
         feedback.miss()
-        feedback.needDetail()
-        feedback.stamp()
-        feedback.wrong()
+        feedback.known()
         feedback.retry()
         feedback.hint()
         feedback.win()
@@ -72,10 +71,9 @@ class AppControllerTest {
             listOf(
                 Sounds.APPEAR,
                 Sounds.FOUND,
+                Sounds.BELL,
                 Sounds.MISS,
-                Sounds.MISS,
-                Sounds.STAMP,
-                Sounds.WRONG,
+                Sounds.KNOWN,
                 Sounds.RETRY,
                 Sounds.HINT,
                 Sounds.VICTORY,

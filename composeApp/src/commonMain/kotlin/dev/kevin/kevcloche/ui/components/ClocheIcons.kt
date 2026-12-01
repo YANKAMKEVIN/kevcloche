@@ -44,6 +44,9 @@ object ClocheIcons {
     /** Une fausse alerte : une croix dans un rond. */
     val Alert: ImageVector by lazy { stroke("alerte", "M12 3a9 9 0 100 18 9 9 0 000-18z", "M9 9l6 6", "M15 9l-6 6") }
 
+    /** Une fausse alerte encore permise : un rond vide. */
+    val Slot: ImageVector by lazy { stroke("alerte-libre", "M12 3a9 9 0 100 18 9 9 0 000-18z") }
+
     val Star: ImageVector by lazy {
         fill("etoile", "M12 2.500l2.900 6.100 6.600.800-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600-4.900-4.600 6.600-.800z")
     }

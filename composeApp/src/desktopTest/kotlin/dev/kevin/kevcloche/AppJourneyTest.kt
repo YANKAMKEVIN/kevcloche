@@ -21,11 +21,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.kevin.kevcloche.di.appModules
 import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.campaign.Daily
-import dev.kevin.kevcloche.domain.model.Case
 import dev.kevin.kevcloche.domain.model.Progress
+import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
-import dev.kevin.kevcloche.domain.solver.Verdict
-import dev.kevin.kevcloche.domain.solver.Verifier
 import dev.kevin.kevcloche.domain.usecase.TodayUseCase
 import dev.kevin.kevcloche.presentation.AppConfig
 import dev.kevin.kit.save.MemoryStore
@@ -40,14 +38,13 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
 /**
  * Parcours de l'interface complète (bureau, écran de téléphone en portrait) : du premier lancement au
- * premier coffre, avec accusation sans preuve, fausse accusation reprise, pause, reprise, indice,
- * affaire du jour, carnet et réglages.
+ * premier coffre, avec fausse alerte expliquée, trop de fausses alertes puis reprise, pause, reprise,
+ * loupe d'indice, scène du jour, carnet (cabinet des bizarreries) et réglages.
  * Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place du
  * bouton principal, aucun toucher sans effet.
  */
@@ -88,79 +85,81 @@ class AppJourneyTest {
         waitForIdle()
     }
 
-    private fun answer(case: Case): Verdict.Unique = checkNotNull(Verifier.solve(case))
+    /** Les éléments normaux (ou seulement curieux) : les toucher est une fausse alerte. */
+    private fun normals(village: Village): List<Int> = village.props.indices - village.anomalies.toSet()
 
-    /** Un témoin qui disait vrai. */
-    private fun innocent(case: Case): Int = (answer(case).liar + 1) % case.witnesses.size
-
-    /** Résout l'affaire : le détail qui cloche (s'il n'est pas déjà entouré), puis le menteur. */
-    private fun ComposeUiTest.win(case: Case) {
-        val a = answer(case)
-        if (!case.given) tap("detail-${a.key}")
-        if (case.witnesses.size > 1) tap("cloche-${a.liar}")
+    /** Gagne la scène : touche chaque anomalie pas encore trouvée. */
+    private fun ComposeUiTest.win(
+        village: Village,
+        found: Set<Int> = emptySet(),
+    ) {
+        village.anomalies.filter { it !in found }.forEach { tap("element-$it") }
         waitTag("victoire")
     }
 
     @Test
-    fun `du premier lancement au premier coffre, puis affaire du jour, carnet et reglages`() =
+    fun `du premier lancement au premier coffre - puis scene du jour - carnet et reglages`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
-            firstCases()
-            wrongThenRetry()
+            firstScenes()
+            tooManyAlerts()
             pauseThenResume()
             reachFirstChest()
             dailyRun()
             albumAndSettings()
         }
 
-    /** Un écran, un bouton : la première affaire se gagne en un geste. Puis accuser sans preuve le dit. */
-    private fun ComposeUiTest.firstCases() {
+    /** Un écran, un bouton : la première scène se gagne en un geste. Puis une fausse alerte s'explique. */
+    private fun ComposeUiTest.firstScenes() {
         waitTag("ecran-accueil")
         assertFalse(exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         assertTrue(exists("conseil"))
-        tap("detail-${answer(Campaign.level(1)).key}")
+        assertTrue(exists("compteur"))
+        tap("element-${Campaign.level(1).anomalies.single()}")
         waitTag("victoire")
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
+        assertEquals(1, progress.seen.size)
         next()
 
-        // Affaire 2 : le détail est déjà entouré, il suffit de désigner le menteur.
+        // Scène 2 : deux anomalies, deux cloches.
         win(Campaign.level(2))
         next()
-        // Affaire 3 : accuser sans preuve ne coûte rien, le carnet dit d'abord chercher le détail.
+        // Scène 3 : une fausse alerte est expliquée par Jaco, gardée, et ne coûte pas encore d'étoile.
         val three = Campaign.level(3)
-        tap("cloche-${answer(three).liar}")
+        tap("element-${normals(three).first()}")
         assertTrue(exists("conseil"))
-        assertNull(progress.run)
-        for (n in 3..LAST_LESSON) {
-            win(Campaign.level(n))
-            next()
-        }
-    }
-
-    /** Affaire 5 : une fausse accusation s'explique et se reprend d'un toucher, le détail toujours entouré. */
-    private fun ComposeUiTest.wrongThenRetry() {
-        val five = Campaign.level(LAST_LESSON + 1)
-        tap("detail-${answer(five).key}")
-        tap("cloche-${innocent(five)}")
-        waitTag("echec")
-        assertTrue(exists("echec-raison"))
-        tap("annuler-dernier")
-        waitGone("echec")
-        assertEquals(1, progress.run?.retries)
-        tap("cloche-${answer(five).liar}")
-        waitTag("victoire")
-        assertEquals(2, progress.stars.last())
+        assertEquals(listOf(normals(three).first()), progress.run?.moves)
+        win(three)
+        assertEquals(3, progress.stars.last())
+        next()
+        win(Campaign.level(LAST_LESSON))
         next()
     }
 
-    /** Affaire 6 : le détail trouvé, pause, accueil ; l'enquête est gardée et reprend là où elle en était. */
+    /** Scène 5 : trop de fausses alertes, Jaco rappelle la règle ; on reprend en gardant ses cloches. */
+    private fun ComposeUiTest.tooManyAlerts() {
+        val five = Campaign.level(LAST_LESSON + 1)
+        val first = five.anomalies.first()
+        tap("element-$first")
+        normals(five).take(five.alerts).forEach { tap("element-$it") }
+        waitTag("echec")
+        assertTrue(exists("echec-raison"))
+        tap("reprendre-partie")
+        waitGone("echec")
+        assertEquals(1, progress.run?.retries)
+        win(five, setOf(first))
+        assertEquals(1, progress.stars.last())
+        next()
+    }
+
+    /** Scène 6 : une anomalie trouvée, pause, accueil ; la partie est gardée et reprend là où elle en était. */
     private fun ComposeUiTest.pauseThenResume() {
         val six = Campaign.level(LAST_LESSON + 2)
-        val a = answer(six)
-        tap("detail-${a.key}")
+        val first = six.anomalies.first()
+        tap("element-$first")
         tap("pause")
         waitTag("pause-fenetre")
         tap("reprendre")
@@ -168,19 +167,18 @@ class AppJourneyTest {
         tap("pause")
         tap("accueil")
         waitTag("ecran-accueil")
-        assertEquals(listOf(a.key), progress.run?.moves)
+        assertEquals(listOf(first), progress.run?.moves)
         assertTrue(exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         tap("indice")
         waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
-        tap("cloche-${a.liar}")
-        waitTag("victoire")
-        assertEquals(1, progress.stars.last())
+        win(six, setOf(first))
+        assertEquals(2, progress.stars.last())
         next()
     }
 
-    /** Jusqu'à l'affaire 10 : le coffre du premier quartier s'ouvre. */
+    /** Jusqu'à la scène 10 : le coffre du premier coin du village s'ouvre. */
     private fun ComposeUiTest.reachFirstChest() {
         for (n in LAST_LESSON + 3..Campaign.STAGE) {
             win(Campaign.level(n))
@@ -193,12 +191,13 @@ class AppJourneyTest {
         waitTag("ecran-accueil")
     }
 
-    /** Affaire du jour : une victoire fait naître la série, puis elle se ferme jusqu'à demain. */
+    /** Scène du jour : une victoire fait naître la série et montre la graine, puis elle se ferme jusqu'à demain. */
     private fun ComposeUiTest.dailyRun() {
         val day = GlobalContext.get().get<TodayUseCase>()()
         tap("jour")
         waitTag("ecran-partie")
         win(Daily.level(day))
+        assertTrue(exists("graine"))
         assertEquals(1, progress.daily.streak)
         tap("suivant")
         waitTag("ecran-accueil")
@@ -209,7 +208,8 @@ class AppJourneyTest {
     private fun ComposeUiTest.albumAndSettings() {
         tap("carnet")
         waitTag("ecran-carnet")
-        assertTrue(exists("quartier-0"))
+        assertTrue(exists("coin-0"))
+        assertTrue(exists("cabinet"))
         tap("retour")
         waitTag("ecran-accueil")
         tap("reglages")
@@ -226,7 +226,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -238,23 +238,23 @@ class AppJourneyTest {
             assertTrue(center in MAIN_FROM..MAIN_TO, "bouton principal à ${center * PERCENT} % de la hauteur")
             assertTargets("accueil")
 
-            // Un toucher, et on enquête : la photo est le deuxième écran.
+            // Un toucher, et on joue : la scène est le deuxième écran.
             tap("jouer")
             waitTag("ecran-partie")
-            val key = answer(Campaign.level(1)).key
-            assertTrue(exists("detail-$key"))
-            assertTargets("affaire 1")
+            val key = Campaign.level(1).anomalies.single()
+            assertTrue(exists("element-$key"))
+            assertTargets("scène 1")
             tap("pause")
             waitTag("pause-fenetre")
             assertTargets("pause")
             tap("reprendre")
-            tap("detail-$key")
+            tap("element-$key")
             waitTag("victoire")
             assertTargets("victoire")
         }
 
     @Test
-    fun `ergonomie - les cibles restent assez grandes sur les photos les plus chargees`() =
+    fun `ergonomie - les cibles restent assez grandes sur les scenes les plus chargees`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -263,12 +263,11 @@ class AppJourneyTest {
                 waitForIdle()
                 tap("jouer")
                 waitTag("ecran-partie")
-                assertTargets("affaire $level")
-                val case = Campaign.level(level)
-                tap("detail-${answer(case).key}")
-                tap("cloche-${innocent(case)}")
+                assertTargets("scène $level")
+                val village = Campaign.level(level)
+                normals(village).take(village.alerts).forEach { tap("element-$it") }
                 waitTag("echec")
-                assertTargets("échec de l'affaire $level")
+                assertTargets("échec de la scène $level")
                 tap("rejouer")
                 waitGone("echec")
                 tap("pause")

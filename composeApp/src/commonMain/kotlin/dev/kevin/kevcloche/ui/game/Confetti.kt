@@ -27,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs des témoins et de l'or : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis aux couleurs du perroquet et des cloches : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -76,7 +76,7 @@ fun Confetti(modifier: Modifier = Modifier) {
     }
 }
 
-private val CONFETTI = Palette.BADGES + listOf(Palette.GOLD, Palette.ACTION_LIGHT, Palette.WHITE)
+private val CONFETTI = listOf(Palette.GOLD, Palette.GOLD_DEEP, Palette.ACTION_LIGHT, Palette.ACTION, Palette.DANGER, Palette.WHITE)
 private const val SEED = 2026
 private const val PIECES = 70
 private const val DURATION_S = 2f

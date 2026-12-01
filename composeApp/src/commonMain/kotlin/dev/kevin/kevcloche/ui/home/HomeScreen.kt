@@ -74,8 +74,8 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance la prochaine affaire. Autour : le titre,
- * Zaïna, le quartier en cours et le prochain coffre ; l’affaire du jour vient en second.
+ * L'accueil : un seul gros bouton, sous le pouce, qui lance la prochaine scène. Autour : le titre,
+ * Jaco, le coin du village en cours et le prochain coffre ; la scène du jour vient en second.
  */
 @Composable
 fun HomeScreenContent(
@@ -129,7 +129,7 @@ fun HomeScreenContent(
     }
 }
 
-/** Étoiles à gauche ; carnet d’enquêtes et réglages à droite. */
+/** Étoiles à gauche ; carnet de tournée et réglages à droite. */
 @Composable
 private fun TopRow(
     state: HomeUiState,
@@ -170,7 +170,7 @@ private fun TopRow(
     }
 }
 
-/** Où en est la campagne : le quartier en cours et le chemin jusqu’au prochain coffre. */
+/** Où en est la campagne : le coin du village en cours et le chemin jusqu’au prochain coffre. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
@@ -191,7 +191,7 @@ private fun Journey(state: HomeUiState) {
     }
 }
 
-/** L’affaire du jour : une enquête par jour, qui fait grandir une série. Fermée tant que les règles s’apprennent. */
+/** La scène du jour : un village par jour, qui fait grandir une série. Fermée tant que les règles s’apprennent. */
 @Composable
 private fun Daily(
     state: HomeUiState,

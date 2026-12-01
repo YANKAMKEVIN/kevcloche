@@ -23,20 +23,16 @@ class PaletteTest {
         assertEquals(Palette.ACTION, argb(ClocheColors.Action))
         assertEquals(Palette.GOLD, argb(ClocheColors.Gold))
         assertEquals(Palette.DANGER, argb(ClocheColors.Danger))
-        Palette.BADGES.indices.forEach { w ->
-            assertEquals(Palette.BADGES[w], argb(ClocheColors.badge(w)))
-            assertEquals(Palette.BADGE_GLYPHS[w], argb(ClocheColors.badgeGlyph(w)))
-        }
-        assertEquals(argb(ClocheColors.badge(0)), argb(ClocheColors.badge(Palette.BADGES.size)))
+        assertEquals(Palette.GOLD_DEEP, argb(ClocheColors.GoldDeep))
     }
 
     @Test
-    fun `textes de l'ecran - encre sur papier, blanc sur l'action, tampon rouge sur papier`() {
+    fun `textes de l'ecran - encre sur papier - blanc sur l'action - tampon rouge sur papier`() {
         val pairs =
             listOf(
                 "encre sur jaune" to (ClocheColors.Ink to ClocheColors.Gold),
                 "blanc sur le contour du bouton" to (ClocheColors.White to ClocheColors.ActionDeep),
-                "tampon MENTEUR" to (ClocheColors.Danger to ClocheColors.Paper),
+                "fausse alerte sur papier" to (ClocheColors.Danger to ClocheColors.Paper),
                 "encre sur crème foncée" to (ClocheColors.Ink to ClocheColors.CreamDeep),
             )
         pairs.forEach { (name, colors) ->

@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 
 class SessionTest {
     @Test
-    fun `trois etoiles sans aide, deux avec un indice, une au-dela`() {
+    fun `trois etoiles sans aide - deux avec un indice - une au-dela`() {
         val s = GameSession(SAMPLE)
         assertEquals(3, s.stars())
         s.inspect(HOUSE)
@@ -46,7 +46,7 @@ class SessionTest {
     }
 
     @Test
-    fun `l'indice pose une grande loupe puis la resserre, puis passe a l'anomalie suivante`() {
+    fun `l'indice pose une grande loupe puis la resserre - puis passe a l'anomalie suivante`() {
         val s = GameSession(SAMPLE)
         val wide = checkNotNull(s.hint())
         assertEquals(HintStep.WIDE, wide.step)
@@ -79,7 +79,7 @@ class SessionTest {
     }
 
     @Test
-    fun `une partie sauvegardee se rejoue, une sauvegarde abimee s'arrete au premier geste sans effet`() {
+    fun `une partie sauvegardee se rejoue - une sauvegarde abimee s'arrete au premier geste sans effet`() {
         val s = GameSession(SAMPLE)
         s.inspect(HOUSE)
         s.inspect(VILLAGER)

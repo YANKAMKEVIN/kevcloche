@@ -2,12 +2,14 @@ package dev.kevin.kevcloche.presentation
 
 import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.model.DailyProgress
+import dev.kevin.kevcloche.domain.model.Family
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.repository.Calendar
-import dev.kevin.kevcloche.domain.rules.Rules
 import dev.kevin.kevcloche.domain.session.SavedRun
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
@@ -40,8 +42,8 @@ class ViewModelsTest {
     private val navigator = AppNavigator()
     private val config = AppConfig(fast = true, version = "1.2.3")
 
-    /** Le détail qui cloche dans la première affaire : un seul geste la résout. */
-    private val firstKey = Rules.contradictions(Campaign.level(1)).single().first
+    /** L'unique anomalie de la première scène : un seul geste la gagne. */
+    private val firstKey = Campaign.level(1).anomalies.single()
 
     private fun home(repo: FakeProgressRepository) = HomeViewModel(ObserveProgressUseCase(repo), TodayUseCase(calendar), navigator, config)
 
@@ -59,6 +61,7 @@ class ViewModelsTest {
                 saveDailyRun = SaveDailyRunUseCase(repo),
                 recordWin = RecordWinUseCase(repo),
                 recordDailyWin = RecordDailyWinUseCase(repo),
+                recordSeen = RecordSeenUseCase(repo),
                 feedback = feedback,
                 timing = Timing.INSTANT,
                 clock = clock::now,
@@ -67,7 +70,7 @@ class ViewModelsTest {
     }
 
     @Test
-    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme l'affaire du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme la scene du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -116,7 +119,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `une serie interrompue retombe a zero et l'affaire du jour gagne se ferme`() =
+    fun `une serie interrompue retombe a zero et la scene du jour gagne se ferme`() =
         withMain {
             val broken = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day - 3, streak = 5))))
             assertEquals(0, broken.state.value.streak)
@@ -150,9 +153,11 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les quartiers finis et montre le quartier en cours`() =
+    fun `le carnet tamponne les coins finis - montre le coin en cours et le cabinet`() =
         withMain {
-            val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
+            val repo = FakeProgressRepository(
+                    Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6), seen = setOf(Oddity.BALLON_CARRE)),
+                )
             navigator.open(Route.Album)
             val vm = AlbumViewModel(ObserveProgressUseCase(repo), navigator)
             val s = vm.state.value
@@ -166,6 +171,8 @@ class ViewModelsTest {
             assertEquals(39, s.stars)
             assertEquals(6, s.bestStreak)
             assertEquals(0, s.beyond)
+            assertEquals(listOf(Oddity.BALLON_CARRE), s.cabinet.single { it.family == Family.FORME }.seen)
+            assertEquals(1, s.cabinet.sumOf { it.seen.size })
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
@@ -187,10 +194,11 @@ class ViewModelsTest {
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.ItemTapped(firstKey))
+            vm.onEvent(GameEvent.PropTapped(firstKey))
             val won = assertIs<Overlay.Won>(vm.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
+            assertTrue(Campaign.level(1).props[firstKey].oddity in repo.progress.value.seen)
             vm.starShown(0)
             vm.chestShown()
             assertEquals(listOf(Sounds.star(0), Sounds.CHEST), sounds.played.takeLast(2))
@@ -208,13 +216,13 @@ class ViewModelsTest {
             assertEquals(Overlay.Pause, vm.state.value.overlay)
             vm.onBack()
             assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.ItemTapped(firstKey))
+            vm.onEvent(GameEvent.PropTapped(firstKey))
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite de l'affaire du jour ramenent a l'accueil`() =
+    fun `accueil depuis la pause et suite de la scene du jour ramenent a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 9))
             navigator.open(Route.Game(GameMode.Daily(day)))

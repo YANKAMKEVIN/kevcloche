@@ -48,6 +48,7 @@ import dev.kevin.kevcloche.resources.win_continue
 import dev.kevin.kevcloche.resources.win_praise_1
 import dev.kevin.kevcloche.resources.win_praise_2
 import dev.kevin.kevcloche.resources.win_praise_3
+import dev.kevin.kevcloche.resources.win_seed
 import dev.kevin.kevcloche.resources.win_unlock
 import dev.kevin.kevcloche.ui.components.AppButton
 import dev.kevin.kevcloche.ui.components.ButtonStyle
@@ -71,9 +72,9 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « affaire suivante » est là tout de suite, sous le pouce : la fête (titre,
- * Zaïna, étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre. Le
- * verdict rappelle qui a menti et ce que montrait la photo.
+ * Victoire. Le bouton « scène suivante » est là tout de suite, sous le pouce : la fête (titre, Jaco,
+ * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre. Le verdict
+ * nomme la performance ; la scène du jour affiche sa graine, pour la rejouer à l'identique.
  */
 @Composable
 fun WinOverlay(
@@ -229,6 +230,14 @@ private fun Rewards(overlay: Overlay.Won) {
             style = ClocheTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    if (overlay.seed >= 0) {
+        Text(
+            stringResource(Res.string.win_seed, overlay.seed),
+            style = ClocheTheme.type.label,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().testTag("graine"),
         )
     }
     if (overlay.streak > 0) {

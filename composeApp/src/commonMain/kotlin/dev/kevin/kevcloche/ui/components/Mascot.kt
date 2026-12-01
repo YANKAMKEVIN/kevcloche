@@ -3,7 +3,6 @@ package dev.kevin.kevcloche.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -14,23 +13,23 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 
-/** Humeurs de Zaïna, l'inspectrice mangouste. */
-enum class Mood { HAPPY, CHEER, PROUD, SAD, THINK }
+/** Humeurs de Jaco, le perroquet gris moqueur. */
+enum class Mood { HAPPY, CHEER, PROUD, SAD, THINK, MOCK }
 
 /**
- * Zaïna, l'inspectrice mangouste : museau pointu, masque sombre autour des yeux, chapeau à bord et
- * loupe à la patte. Dessinée en code, elle reste nette à toutes les tailles et change de pose selon
- * l'humeur : contente, ravie, fière, déçue ou pensive (la loupe devant l'œil).
+ * Jaco, le perroquet gris du Gabon : plumage gris en écailles, masque blanc autour de l'œil, gros bec
+ * noir crochu et queue rouge vif. Dessiné en code, il reste net à toutes les tailles et change de pose
+ * selon l'humeur : content, ravi (ailes levées), fier, déçu, pensif, ou moqueur (bec ouvert, œil plissé).
  */
 @Composable
 fun Mascot(
     mood: Mood,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.clearAndSetSemantics {}) { MascotPainter(this, mood).draw() }
+    Canvas(modifier.clearAndSetSemantics {}) { ParrotPainter(this, mood).draw() }
 }
 
-private class MascotPainter(
+private class ParrotPainter(
     private val scope: DrawScope,
     private val mood: Mood,
 ) {
@@ -53,12 +52,25 @@ private class MascotPainter(
 
     private fun line(
         color: Color,
-        a: Offset,
-        b: Offset,
+        x0: Float,
+        y0: Float,
+        x1: Float,
+        y1: Float,
         width: Float,
-    ) = scope.drawLine(color, a, b, width * u, StrokeCap.Round)
+    ) = scope.drawLine(color, at(x0, y0), at(x1, y1), width * u, StrokeCap.Round)
 
-    private fun curve(
+    private fun shape(
+        color: Color,
+        vararg xy: Float,
+    ) {
+        val path = Path()
+        path.moveTo(left + xy[0] * u, top + xy[1] * u)
+        for (k in 2 until xy.size step 2) path.lineTo(left + xy[k] * u, top + xy[k + 1] * u)
+        path.close()
+        scope.drawPath(path, color)
+    }
+
+    private fun arcPath(
         x0: Float,
         y0: Float,
         cx: Float,
@@ -71,132 +83,147 @@ private class MascotPainter(
             quadraticTo(left + cx * u, top + cy * u, left + x1 * u, top + y1 * u)
         }
 
+    /** Penche la tête : pensif à gauche, moqueur à droite. */
+    private val tilt =
+        when (mood) {
+            Mood.THINK -> -3f
+            Mood.MOCK -> 3f
+            else -> 0f
+        }
+
     fun draw() {
-        oval(ClocheColors.Shadow, 50f, 93f, 64f, 8f)
+        oval(ClocheColors.Shadow, 50f, 95f, 52f, 6f)
+        perch()
         tail()
-        coat()
-        ears()
+        body()
+        wings()
         head()
-        eyes()
-        mouth()
-        hat()
-        loupe()
+        eye()
+        beak()
+    }
+
+    private fun perch() {
+        line(Colors.WoodDark, 18f, 88f, 82f, 88f, 5.4f)
+        line(Colors.Wood, 18f, 87.4f, 82f, 87.4f, 3.4f)
+        for (x in listOf(43f, 57f)) {
+            line(ClocheColors.Ink, x, 82f, x - 2.4f, 88f, 2f)
+            line(ClocheColors.Ink, x, 82f, x + 2.4f, 88f, 2f)
+        }
     }
 
     private fun tail() {
-        val path = curve(66f, 86f, 92f, 82f, 88f, 52f)
-        scope.drawPath(path, MascotColors.Fur, style = Stroke(9f * u, cap = StrokeCap.Round))
-        oval(MascotColors.FurDark, 88f, 51f, 9f, 10f)
+        shape(ClocheColors.Ink, 40f, 76f, 60f, 76f, 58f, 97f, 42f, 97f)
+        shape(Colors.Tail, 42f, 77f, 58f, 77f, 56.4f, 95.6f, 43.6f, 95.6f)
+        line(Colors.TailDark, 50f, 80f, 50f, 94f, 1f)
     }
 
-    private fun coat() {
-        scope.drawRoundRect(MascotColors.CoatDark, at(26f, 60f), Size(48 * u, 33 * u), CornerRadius(14 * u))
-        scope.drawRoundRect(MascotColors.Coat, at(28f, 62f), Size(44 * u, 29 * u), CornerRadius(12 * u))
-        // Revers du manteau et col de fourrure.
-        line(MascotColors.CoatDark, at(50f, 63f), at(42f, 78f), 2.2f)
-        line(MascotColors.CoatDark, at(50f, 63f), at(58f, 78f), 2.2f)
-        oval(MascotColors.Muzzle, 50f, 63f, 16f, 7f)
-        oval(MascotColors.Button, 50f, 82f, 3.4f, 3.4f)
+    private fun body() {
+        oval(ClocheColors.Ink, 50f, 62f, 39f, 44f)
+        oval(Colors.Grey, 50f, 62f, 36f, 41f)
+        oval(Colors.Belly, 50f, 67f, 22f, 28f)
+        // Les écailles du plumage, en petits arcs.
+        for (row in 0..2) {
+            val y = 58f + row * 7f
+            for (k in -1..1) {
+                val x = 50f + k * 6f + (row % 2) * 3f
+                scope.drawPath(arcPath(x - 3f, y, x, y + 3f, x + 3f, y), Colors.GreyDark, style = stroke(0.9f))
+            }
+        }
     }
 
-    private fun ears() {
-        val drop = if (mood == Mood.SAD) 6f else 0f
-        for (x in listOf(27f, 73f)) {
-            val side = if (x < 50f) -drop / 2 else drop / 2
-            oval(MascotColors.FurDark, x + side, 35f + drop, 13f, 11f)
-            oval(MascotColors.EarInside, x + side, 35.5f + drop, 6.5f, 5.5f)
+    private fun wings() {
+        val lift =
+            when (mood) {
+                Mood.CHEER -> 1
+                Mood.PROUD -> 0
+                else -> -1
+            }
+        for (side in listOf(-1f, 1f)) {
+            val x = 50f + side * 17f
+            if (lift > 0) {
+                // Ailes levées de joie.
+                shape(ClocheColors.Ink, x - side * 3f, 58f, x + side * 15f, 36f, x + side * 12f, 62f)
+                shape(Colors.GreyDark, x - side * 1.6f, 58f, x + side * 13f, 39.4f, x + side * 10.6f, 60.6f)
+            } else {
+                val drop = if (mood == Mood.SAD) 4f else 0f
+                oval(ClocheColors.Ink, x, 64f + drop, 13f, 28f)
+                oval(Colors.GreyDark, x, 64f + drop, 10.6f, 25.6f)
+                line(Colors.Grey, x, 55f + drop, x, 74f + drop, 1f)
+            }
+        }
+        if (mood == Mood.PROUD) {
+            // Fier : une aile sur le ventre, comme une révérence.
+            oval(ClocheColors.Ink, 50f, 66f, 18f, 9f)
+            oval(Colors.GreyDark, 50f, 66f, 15.6f, 6.6f)
         }
     }
 
     private fun head() {
-        oval(MascotColors.FurDark, 50f, 43f, 48f, 40f)
-        oval(MascotColors.Fur, 50f, 43f, 45f, 37f)
-        oval(MascotColors.Muzzle, 50f, 52f, 26f, 17f)
-        // Le masque sombre de la mangouste autour des yeux.
-        oval(MascotColors.FurDark, 39f, 40f, 15f, 12f)
-        oval(MascotColors.FurDark, 61f, 40f, 15f, 12f)
-        oval(ClocheColors.Ink, 50f, 47.5f, 8f, 5.5f)
-        oval(ClocheColors.White.copy(alpha = 0.5f), 48.6f, 46.6f, 2.4f, 1.4f)
+        val cx = 50f + tilt
+        oval(ClocheColors.Ink, cx, 31f, 36f, 34f)
+        oval(Colors.Grey, cx, 31f, 33f, 31f)
+        oval(Colors.GreyLight, cx, 24f, 22f, 11f)
+        // Le masque blanc autour de l'œil, signature du gris du Gabon.
+        oval(Colors.Mask, cx + 4f, 31f, 17f, 15f)
     }
 
-    private fun eyes() {
-        for ((i, x) in listOf(39f, 61f).withIndex()) {
-            when {
-                mood == Mood.CHEER -> scope.drawPath(curve(x - 4f, 41f, x, 35f, x + 4f, 41f), ClocheColors.Ink, style = stroke(2.4f))
-                else -> {
-                    val big = mood == Mood.THINK && i == 1
-                    val r = if (big) 6.5f else 5f
-                    oval(ClocheColors.White, x, 40f, r * 2, r * 2)
-                    val look = if (mood == Mood.SAD) 1.2f else 0f
-                    oval(ClocheColors.Ink, x, 40.5f + look, r * 1.1f, r * 1.1f)
-                    oval(ClocheColors.White, x - 1.2f, 39f + look, 1.6f, 1.6f)
-                    // Paupières mi-closes de la fierté.
-                    if (mood == Mood.PROUD) scope.drawRect(MascotColors.FurDark, at(x - r, 40f - r - 0.5f), Size(r * 2 * u, r * u))
-                }
-            }
-        }
+    private fun eye() {
+        val x = 54f + tilt
+        val y = 30.5f
         when (mood) {
-            Mood.SAD -> {
-                line(ClocheColors.Ink, at(33f, 33f), at(43f, 31f), 1.8f)
-                line(ClocheColors.Ink, at(67f, 33f), at(57f, 31f), 1.8f)
+            Mood.CHEER -> scope.drawPath(arcPath(x - 3.4f, y + 1.4f, x, y - 3.6f, x + 3.4f, y + 1.4f), ClocheColors.Ink, style = stroke(2.2f))
+            Mood.MOCK -> {
+                // Œil plissé, sourcil haussé : il se moque gentiment.
+                line(ClocheColors.Ink, x - 3.4f, y, x + 3.4f, y + 0.6f, 2.2f)
+                line(ClocheColors.Ink, x - 3.6f, y - 5.4f, x + 3.2f, y - 7.4f, 1.8f)
             }
-            Mood.THINK -> line(ClocheColors.Ink, at(33f, 32f), at(43f, 33.5f), 1.8f)
-            else -> Unit
+            else -> {
+                oval(ClocheColors.Ink, x, y, 8.4f, 8.4f)
+                oval(Colors.Iris, x, y, 6.6f, 6.6f)
+                val look = if (mood == Mood.THINK) -1f else if (mood == Mood.SAD) 0.8f else 0f
+                oval(ClocheColors.Ink, x + look * 0.6f, y + look, 3.4f, 3.4f)
+                oval(ClocheColors.White, x - 0.8f, y - 1.2f, 1.4f, 1.4f)
+                if (mood == Mood.PROUD) scope.drawRect(Colors.Mask, at(x - 4.4f, y - 4.6f), Size(8.8f * u, 4f * u))
+                if (mood == Mood.SAD) line(ClocheColors.Ink, x - 4f, y - 6.4f, x + 3.4f, y - 4.6f, 1.6f)
+                if (mood == Mood.THINK) line(ClocheColors.Ink, x - 3.6f, y - 5.4f, x + 3.6f, y - 5.4f, 1.6f)
+            }
         }
     }
 
-    private fun mouth() {
-        val ink = ClocheColors.Ink
-        when (mood) {
-            Mood.HAPPY -> scope.drawPath(curve(45f, 53f, 50f, 58f, 55f, 53f), ink, style = stroke(1.8f))
-            Mood.CHEER -> {
-                val open = curve(44f, 52.5f, 50f, 62f, 56f, 52.5f).apply { close() }
-                scope.drawPath(open, ink)
-                oval(MascotColors.Tongue, 50f, 57f, 5.5f, 3f)
-            }
-            Mood.PROUD -> scope.drawPath(curve(45f, 54f, 51f, 57f, 56f, 52f), ink, style = stroke(1.8f))
-            Mood.SAD -> scope.drawPath(curve(45f, 57f, 50f, 52.5f, 55f, 57f), ink, style = stroke(1.8f))
-            Mood.THINK -> line(ink, at(46f, 55f), at(53f, 54f), 1.8f)
-        }
-    }
-
-    private fun hat() {
-        oval(MascotColors.HatDark, 50f, 25f, 50f, 9f)
-        scope.drawRoundRect(MascotColors.Hat, at(35f, 9f), Size(30 * u, 17 * u), CornerRadius(7 * u))
-        scope.drawRect(MascotColors.Band, at(35f, 19f), Size(30 * u, 4 * u))
-        oval(MascotColors.Hat, 50f, 24f, 46f, 6f)
-    }
-
-    private fun loupe() {
-        val (cx, cy, r) =
+    private fun beak() {
+        val x = 62f + tilt
+        val open =
             when (mood) {
-                Mood.THINK -> Triple(61f, 40f, 9.5f)
-                Mood.CHEER -> Triple(82f, 30f, 8f)
-                Mood.PROUD -> Triple(80f, 48f, 8f)
-                Mood.HAPPY, Mood.SAD -> Triple(78f, 70f, 7f)
+                Mood.CHEER, Mood.MOCK -> 4f
+                Mood.HAPPY -> 1.2f
+                else -> 0f
             }
-        val handle = at(cx - r * 0.75f, cy + r * 1.9f)
-        line(MascotColors.HatDark, at(cx - r * 0.6f, cy + r * 0.8f), handle, 3.4f)
-        oval(MascotColors.Fur, (handle.x - left) / u, (handle.y - top) / u + 1f, 7f, 6f)
-        if (mood != Mood.THINK) oval(ClocheColors.White.copy(alpha = 0.45f), cx, cy, r * 2, r * 2)
-        scope.drawCircle(ClocheColors.GoldDeep, r * u, at(cx, cy), style = stroke(2.6f))
+        // Bec supérieur crochu, bec inférieur qui s'ouvre selon l'humeur.
+        shape(ClocheColors.Ink, x - 3f, 30f, x + 6f, 31f, x + 9f, 37f, x + 6.4f, 41f + open, x + 4f, 37.4f, x - 2f, 38f)
+        shape(Colors.Beak, x - 1.6f, 31.4f, x + 5.4f, 32.4f, x + 7.6f, 37f, x + 6f, 39f + open, x + 3.4f, 36.4f, x - 1f, 36.6f)
+        if (open > 0f) {
+            shape(ClocheColors.Ink, x - 1.6f, 38f, x + 4.6f, 38f + open * 0.4f, x + 2f, 42f + open, x - 1.2f, 41.6f + open)
+            oval(Colors.Tongue, x + 1.4f, 39.4f + open * 0.5f, 3.6f, 1.8f + open * 0.3f)
+        }
+        oval(Colors.GreyLight, x - 2.4f, 31f, 2.6f, 2.2f)
     }
 
     private fun stroke(width: Float) = Stroke(width * u, cap = StrokeCap.Round)
 }
 
-private object MascotColors {
-    val Fur = Color(0xFFB98F5F)
-    val FurDark = Color(0xFF7D5A39)
-    val Muzzle = Color(0xFFF0DDBC)
-    val EarInside = Color(0xFFD9A08A)
-    val Coat = Color(0xFFD9B77A)
-    val CoatDark = Color(0xFFA9864B)
-    val Button = Color(0xFF6B4A2B)
-    val Hat = Color(0xFF8C3B2E)
-    val HatDark = Color(0xFF5E241B)
-    val Band = Color(0xFFF2B33D)
-    val Tongue = Color(0xFFE57B6B)
+private object Colors {
+    val Grey = Color(0xFF9FA3A6)
+    val GreyDark = Color(0xFF73787C)
+    val GreyLight = Color(0xFFC4C7C9)
+    val Belly = Color(0xFFB3B6B8)
+    val Mask = Color(0xFFF2F0EA)
+    val Iris = Color(0xFFF3E9A8)
+    val Beak = Color(0xFF2E2A28)
+    val Tongue = Color(0xFF8A4D4A)
+    val Tail = Color(0xFFD2322B)
+    val TailDark = Color(0xFF9C1F1A)
+    val Wood = Color(0xFFA9773F)
+    val WoodDark = Color(0xFF6F4A24)
 }
 
 private const val UNITS = 100f

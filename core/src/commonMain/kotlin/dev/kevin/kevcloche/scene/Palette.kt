@@ -4,7 +4,7 @@ package dev.kevin.kevcloche.scene
  * Palette du jeu (ARGB), partagée par l'interface et vérifiée par les tests du moteur : fond crème,
  * encre brune, une seule couleur d'action (le vert du perroquet), l'or des cloches pour ce qui est
  * trouvé, le rouge brique pour les fausses alertes. Trouvé et raté ont aussi leur forme : un cercle
- * et une cloche pleine d'un côté, une croix et une plume barrée de l'autre.
+ * et une cloche pleine d'un côté, une croix et un rond barré de l'autre.
  */
 object Palette {
     const val CREAM = 0xFFFCF3DF

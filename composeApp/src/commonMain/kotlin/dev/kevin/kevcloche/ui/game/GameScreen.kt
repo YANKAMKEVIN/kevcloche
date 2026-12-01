@@ -21,7 +21,7 @@ import dev.kevin.kevcloche.game.GameMode
 import dev.kevin.kevcloche.game.GameUiState
 import dev.kevin.kevcloche.game.Overlay
 import dev.kevin.kevcloche.presentation.game.GameViewModel
-import dev.kevin.kevcloche.scene.CaseScene
+import dev.kevin.kevcloche.scene.VillageScene
 import dev.kevin.kevcloche.ui.components.LocalAnimated
 import dev.kevin.kevcloche.ui.components.ScreenBackground
 import dev.kevin.kevcloche.ui.theme.Dimens
@@ -43,14 +43,14 @@ fun GameScreen(
 }
 
 /**
- * L'écran d'enquête. De haut en bas, toujours au même endroit : la barre de l'affaire, le carnet de
- * l'inspectrice (hauteur fixe : la photo ne bouge jamais), la photo, les témoins, puis les outils
- * sous le pouce. L'horloge des images ne tourne que pendant une animation.
+ * L'écran de jeu. De haut en bas, toujours au même endroit : la barre de la scène, le bandeau de Jaco
+ * (hauteur fixe : la scène ne bouge jamais), la scène du village, le compteur de cloches, puis les
+ * outils sous le pouce. L'horloge des images ne tourne que pendant une animation.
  */
 @Composable
 fun GameScreenContent(
     state: GameUiState,
-    scene: CaseScene,
+    scene: VillageScene,
     now: () -> Long,
     onEvent: (GameEvent) -> Unit,
     onStar: (Int) -> Unit = {},
@@ -59,7 +59,7 @@ fun GameScreenContent(
     val animated = LocalAnimated.current
     var frame by remember { mutableLongStateOf(now()) }
     val pointing = animated && state.pointAt != null
-    LaunchedEffect(state.game, state.liar, pointing) {
+    LaunchedEffect(state.game, pointing) {
         do {
             withFrameNanos { }
             val t = now()
@@ -74,15 +74,14 @@ fun GameScreenContent(
                 state = state,
                 scene = scene,
                 frame = frame,
-                onTap = { onEvent(GameEvent.ItemTapped(it)) },
+                onTap = { onEvent(GameEvent.PropTapped(it)) },
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.m),
             )
-            WitnessPanel(
+            BellPanel(
                 state = state,
                 scene = scene,
                 frame = frame,
-                onAccuse = { onEvent(GameEvent.WitnessTapped(it)) },
-                modifier = Modifier.widthIn(max = Dimens.contentMaxWidth).padding(horizontal = Spacing.m, vertical = Spacing.xs),
+                modifier = Modifier.widthIn(max = Dimens.contentMaxWidth).padding(horizontal = Spacing.m),
             )
             GameToolBar(state, onEvent)
         }
@@ -90,7 +89,7 @@ fun GameScreenContent(
             Overlay.None -> Unit
             Overlay.Pause -> PauseSheet(onEvent)
             is Overlay.Won -> WinOverlay(overlay, state.mode, onEvent, onStar, onChest)
-            is Overlay.Lost -> LostOverlay(overlay, state.canRetry, onEvent)
+            is Overlay.Lost -> LostOverlay(overlay, onEvent)
         }
     }
 }

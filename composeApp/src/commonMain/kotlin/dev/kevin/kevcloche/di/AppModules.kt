@@ -6,6 +6,7 @@ import dev.kevin.kevcloche.domain.repository.Calendar
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
@@ -55,6 +56,7 @@ val domainModule: Module =
         factory { SaveDailyRunUseCase(get()) }
         factory { RecordWinUseCase(get()) }
         factory { RecordDailyWinUseCase(get()) }
+        factory { RecordSeenUseCase(get()) }
         factory { UpdateSettingsUseCase(get()) }
         factory { ResetProgressUseCase(get()) }
         factory { TodayUseCase(get()) }
@@ -77,6 +79,7 @@ val presentationModule: Module =
                 saveDailyRun = get(),
                 recordWin = get(),
                 recordDailyWin = get(),
+                recordSeen = get(),
                 feedback = get<GameFeedback>(),
                 timing = if (get<AppConfig>().fast) Timing.INSTANT else Timing(),
                 clock = clock::now,

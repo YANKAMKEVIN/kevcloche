@@ -31,6 +31,8 @@ import dev.kevin.kevcloche.game.Tone
 import dev.kevin.kevcloche.resources.Res
 import dev.kevin.kevcloche.resources.upcoming
 import dev.kevin.kevcloche.ui.components.ClocheIcons
+import dev.kevin.kevcloche.ui.components.Mascot
+import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.text
 import dev.kevin.kevcloche.ui.theme.Dimens
@@ -43,14 +45,16 @@ private class Message(
     val text: String,
     val border: Color,
     val icon: ImageVector?,
+    val mood: Mood,
     /** Toucher le bandeau d'un indice le referme. */
     val dismiss: Boolean = false,
 )
 
 /**
- * Le carnet de l'inspectrice, de hauteur fixe pour que la photo ne bouge jamais : une seule phrase à
- * la fois, la plus utile sur le moment (l'indice demandé, ce que montre le détail touché, la leçon de
- * l'affaire, la nouveauté qui approche). Le bord dit le ton, l'icône aussi : jamais la couleur seule.
+ * Le bandeau de Jaco, de hauteur fixe pour que la scène ne bouge jamais : une seule phrase à la fois,
+ * la plus utile sur le moment (l'indice demandé, l'explication de ce qu'on vient de toucher, la leçon
+ * de la scène, la nouveauté qui approche). Jaco change de tête selon le ton ; le bord et l'icône le
+ * disent aussi : jamais la couleur seule.
  */
 @Composable
 fun MessageStrip(
@@ -72,12 +76,13 @@ fun MessageStrip(
                     .background(ClocheColors.Paper)
                     .border(Dimens.border, message.border, shape)
                     .then(if (message.dismiss) Modifier.clickable { onEvent(GameEvent.HintDismissed) } else Modifier)
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xs)
+                    .padding(start = Spacing.xs, end = Spacing.m, top = Spacing.xxs, bottom = Spacing.xxs)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Mascot(message.mood, Modifier.size(Dimens.avatar))
                 if (message.icon != null) {
                     Icon(message.icon, contentDescription = null, tint = ClocheColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
@@ -99,19 +104,20 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        hint != null -> Message(hint.text, ClocheColors.Gold, ClocheIcons.Hint, dismiss = true)
+        hint != null -> Message(hint.text, ClocheColors.Gold, ClocheIcons.Hint, Mood.THINK, dismiss = true)
         note != null ->
             when (note.tone) {
-                Tone.GOOD -> Message(note.text, ClocheColors.Gold, ClocheIcons.Check)
-                Tone.WARN -> Message(note.text, ClocheColors.Danger, null)
-                Tone.INFO -> Message(note.text, ClocheColors.Line, null)
+                Tone.GOOD -> Message(note.text, ClocheColors.Gold, ClocheIcons.BellFull, Mood.CHEER)
+                Tone.WARN -> Message(note.text, ClocheColors.Danger, ClocheIcons.Alert, Mood.MOCK)
+                Tone.INFO -> Message(note.text, ClocheColors.Line, null, Mood.HAPPY)
             }
-        lesson != null -> Message(stringResource(lesson.text), ClocheColors.Gold, null)
+        lesson != null -> Message(stringResource(lesson.text), ClocheColors.Gold, null, Mood.HAPPY)
         upcoming != null ->
             Message(
                 stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)),
                 ClocheColors.Line,
                 ClocheIcons.Lock,
+                Mood.THINK,
             )
         else -> null
     }

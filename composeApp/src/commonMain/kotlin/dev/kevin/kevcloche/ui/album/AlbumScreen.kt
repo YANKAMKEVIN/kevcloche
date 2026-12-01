@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -61,7 +62,10 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet d’enquêtes : une page par quartier, tamponnée quand ses dix affaires sont résolues. */
+/**
+ * Le carnet de tournée : une page par coin du village, tamponnée quand ses dix scènes sont gagnées,
+ * puis le cabinet des bizarreries, où chaque anomalie déjà trouvée garde son étiquette.
+ */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -81,6 +85,7 @@ fun AlbumScreenContent(
             if (state.beyond > 0) {
                 Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = ClocheTheme.type.body)
             }
+            CabinetSection(state.cabinet)
         }
     }
 }
@@ -96,7 +101,7 @@ private fun Stage(card: StageCard) {
             .background(if (reached) ClocheColors.Paper else ClocheColors.CreamDeep)
             .border(Dimens.border, if (card.current) ClocheColors.Action else ClocheColors.Line, shape)
             .padding(Spacing.m)
-            .testTag("quartier-${card.index}"),
+            .testTag("coin-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -117,7 +122,7 @@ private fun Stage(card: StageCard) {
     }
 }
 
-/** Le tampon du quartier : une loupe à l'encre de sa couleur une fois gagné, un cadenas sinon. */
+/** Le tampon du coin du village : une cloche à l'encre de sa couleur une fois gagné, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
     val ink = Color(STAMP_INKS[card.index % STAMP_INKS.size])
@@ -129,11 +134,14 @@ private fun Stamp(card: StageCard) {
                 val c = Offset(size.width / 2, size.height / 2)
                 drawCircle(ink, r * OUTER, c, style = Stroke(r * RING))
                 drawCircle(ink, r * INNER, c, style = Stroke(r * THIN))
-                // La loupe de l'inspectrice.
-                val lens = Offset(c.x - r * LENS_SHIFT, c.y - r * LENS_SHIFT)
-                drawCircle(ink, r * LENS, lens, style = Stroke(r * RING))
-                val from = Offset(lens.x + r * LENS * DIAG, lens.y + r * LENS * DIAG)
-                drawLine(ink, from, Offset(c.x + r * HANDLE, c.y + r * HANDLE), r * RING * HANDLE_WIDTH)
+                // La cloche du village, au milieu du tampon.
+                val bell = Path()
+                bell.moveTo(c.x - r * BELL_W, c.y + r * BELL_FOOT)
+                bell.quadraticTo(c.x - r * BELL_W, c.y - r * BELL_TOP, c.x, c.y - r * BELL_TOP)
+                bell.quadraticTo(c.x + r * BELL_W, c.y - r * BELL_TOP, c.x + r * BELL_W, c.y + r * BELL_FOOT)
+                bell.close()
+                drawPath(bell, ink, style = Stroke(r * RING))
+                drawCircle(ink, r * CLAPPER, Offset(c.x, c.y + r * BELL_FOOT + r * CLAPPER))
             }
         } else {
             Icon(ClocheIcons.Lock, contentDescription = null, tint = ClocheColors.InkFaint, modifier = Modifier.size(Dimens.icon))
@@ -143,11 +151,10 @@ private fun Stamp(card: StageCard) {
 
 private val STAMP_INKS = listOf(0xFFB5602F, 0xFF4F6B70, 0xFFC0587A, 0xFF3D7A3A, 0xFF2F6FA8, 0xFF5A3D8C)
 private const val STAMP_TILT = -12f
-private const val LENS = 0.26f
-private const val LENS_SHIFT = 0.1f
-private const val DIAG = 0.7071f
-private const val HANDLE = 0.42f
-private const val HANDLE_WIDTH = 1.4f
+private const val BELL_W = 0.34f
+private const val BELL_TOP = 0.42f
+private const val BELL_FOOT = 0.22f
+private const val CLAPPER = 0.09f
 private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
