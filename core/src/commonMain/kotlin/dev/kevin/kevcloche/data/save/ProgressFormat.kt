@@ -2,8 +2,8 @@ package dev.kevin.kevcloche.data.save
 
 import dev.kevin.kevcloche.domain.model.DailyProgress
 import dev.kevin.kevcloche.domain.model.GameSettings
-import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.model.Oddity
+import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.rules.Rules
 import dev.kevin.kevcloche.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient

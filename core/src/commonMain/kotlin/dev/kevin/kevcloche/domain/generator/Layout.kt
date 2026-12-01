@@ -96,45 +96,101 @@ object Layout {
 
 /** Les éléments de chaque coin du village, avec le nombre d'exemplaires permis. */
 object Pools {
-    fun of(quarter: Quarter): Map<PropKind, Int> =
-        when (quarter) {
-            Quarter.MARCHE ->
+    fun of(quarter: Quarter): Map<PropKind, Int> = TABLE.getValue(quarter)
+
+    private val TABLE: Map<Quarter, Map<PropKind, Int>> =
+        mapOf(
+            Quarter.MARCHE to
                 mapOf(
-                    PropKind.NUAGE to 2, PropKind.OISEAUX to 1, PropKind.MAISON to 2, PropKind.ARBRE to 1,
-                    PropKind.HORLOGE to 1, PropKind.LAMPADAIRE to 1, PropKind.VILLAGEOIS to 3, PropKind.CHEVRE to 1,
-                    PropKind.POULE to 2, PropKind.MOTO to 1, PropKind.JARRE to 1, PropKind.ETAL to 2,
-                )
-            Quarter.COUR ->
+                    PropKind.NUAGE to 2,
+                    PropKind.OISEAUX to 1,
+                    PropKind.MAISON to 2,
+                    PropKind.ARBRE to 1,
+                    PropKind.HORLOGE to 1,
+                    PropKind.LAMPADAIRE to 1,
+                    PropKind.VILLAGEOIS to 3,
+                    PropKind.CHEVRE to 1,
+                    PropKind.POULE to 2,
+                    PropKind.MOTO to 1,
+                    PropKind.JARRE to 1,
+                    PropKind.ETAL to 2,
+                ),
+            Quarter.COUR to
                 mapOf(
-                    PropKind.NUAGE to 2, PropKind.OISEAUX to 1, PropKind.MAISON to 2, PropKind.ARBRE to 1,
-                    PropKind.PALMIER to 1, PropKind.VILLAGEOIS to 2, PropKind.CHEVRE to 2, PropKind.POULE to 3,
-                    PropKind.JARRE to 2, PropKind.BALLON to 1, PropKind.MOTO to 1,
-                )
-            Quarter.FLEUVE ->
+                    PropKind.NUAGE to 2,
+                    PropKind.OISEAUX to 1,
+                    PropKind.MAISON to 2,
+                    PropKind.ARBRE to 1,
+                    PropKind.PALMIER to 1,
+                    PropKind.VILLAGEOIS to 2,
+                    PropKind.CHEVRE to 2,
+                    PropKind.POULE to 3,
+                    PropKind.JARRE to 2,
+                    PropKind.BALLON to 1,
+                    PropKind.MOTO to 1,
+                ),
+            Quarter.FLEUVE to
                 mapOf(
-                    PropKind.NUAGE to 2, PropKind.OISEAUX to 2, PropKind.MAISON to 1, PropKind.PALMIER to 2,
-                    PropKind.ARBRE to 1, PropKind.PIROGUE to 2, PropKind.VILLAGEOIS to 2, PropKind.CHEVRE to 1,
-                    PropKind.JARRE to 2, PropKind.POULE to 1, PropKind.ETAL to 1,
-                )
-            Quarter.ECOLE ->
+                    PropKind.NUAGE to 2,
+                    PropKind.OISEAUX to 2,
+                    PropKind.MAISON to 1,
+                    PropKind.PALMIER to 2,
+                    PropKind.ARBRE to 1,
+                    PropKind.PIROGUE to 2,
+                    PropKind.VILLAGEOIS to 2,
+                    PropKind.CHEVRE to 1,
+                    PropKind.JARRE to 2,
+                    PropKind.POULE to 1,
+                    PropKind.ETAL to 1,
+                ),
+            Quarter.ECOLE to
                 mapOf(
-                    PropKind.NUAGE to 2, PropKind.OISEAUX to 1, PropKind.MAISON to 1, PropKind.ARBRE to 1,
-                    PropKind.HORLOGE to 1, PropKind.DRAPEAU to 1, PropKind.LAMPADAIRE to 1, PropKind.VILLAGEOIS to 3,
-                    PropKind.BALLON to 2, PropKind.MOTO to 1, PropKind.POULE to 1, PropKind.CHEVRE to 1,
-                )
-            Quarter.FETE ->
+                    PropKind.NUAGE to 2,
+                    PropKind.OISEAUX to 1,
+                    PropKind.MAISON to 1,
+                    PropKind.ARBRE to 1,
+                    PropKind.HORLOGE to 1,
+                    PropKind.DRAPEAU to 1,
+                    PropKind.LAMPADAIRE to 1,
+                    PropKind.VILLAGEOIS to 3,
+                    PropKind.BALLON to 2,
+                    PropKind.MOTO to 1,
+                    PropKind.POULE to 1,
+                    PropKind.CHEVRE to 1,
+                ),
+            Quarter.FETE to
                 mapOf(
-                    PropKind.NUAGE to 1, PropKind.OISEAUX to 1, PropKind.MAISON to 2, PropKind.PALMIER to 1,
-                    PropKind.DRAPEAU to 2, PropKind.LAMPADAIRE to 1, PropKind.VILLAGEOIS to 3, PropKind.ETAL to 1,
-                    PropKind.MOTO to 1, PropKind.CHEVRE to 1, PropKind.POULE to 1, PropKind.JARRE to 1, PropKind.BALLON to 1,
-                )
-            Quarter.SOIR ->
+                    PropKind.NUAGE to 1,
+                    PropKind.OISEAUX to 1,
+                    PropKind.MAISON to 2,
+                    PropKind.PALMIER to 1,
+                    PropKind.DRAPEAU to 2,
+                    PropKind.LAMPADAIRE to 1,
+                    PropKind.VILLAGEOIS to 3,
+                    PropKind.ETAL to 1,
+                    PropKind.MOTO to 1,
+                    PropKind.CHEVRE to 1,
+                    PropKind.POULE to 1,
+                    PropKind.JARRE to 1,
+                    PropKind.BALLON to 1,
+                ),
+            Quarter.SOIR to
                 mapOf(
-                    PropKind.NUAGE to 2, PropKind.OISEAUX to 1, PropKind.MAISON to 2, PropKind.ARBRE to 1,
-                    PropKind.PALMIER to 1, PropKind.LAMPADAIRE to 2, PropKind.HORLOGE to 1, PropKind.VILLAGEOIS to 2,
-                    PropKind.CHEVRE to 1, PropKind.POULE to 1, PropKind.MOTO to 1, PropKind.JARRE to 1, PropKind.ETAL to 1,
-                )
-        }
+                    PropKind.NUAGE to 2,
+                    PropKind.OISEAUX to 1,
+                    PropKind.MAISON to 2,
+                    PropKind.ARBRE to 1,
+                    PropKind.PALMIER to 1,
+                    PropKind.LAMPADAIRE to 2,
+                    PropKind.HORLOGE to 1,
+                    PropKind.VILLAGEOIS to 2,
+                    PropKind.CHEVRE to 1,
+                    PropKind.POULE to 1,
+                    PropKind.MOTO to 1,
+                    PropKind.JARRE to 1,
+                    PropKind.ETAL to 1,
+                ),
+        )
 }
 
 /** Mélange de Fisher-Yates, reproductible. */

@@ -38,7 +38,14 @@ class GeneratorTest {
                 val v = VillageGenerator.generate(p, seed)
                 assertEquals(emptyList(), Checker.problems(v), "$quarter $seed")
                 assertEquals(5, v.anomalies.size)
-                assertEquals(5, v.props.mapNotNull { it.oddity?.kind }.toSet().size, "une anomalie par sorte d'élément")
+                assertEquals(
+                    5,
+                    v.props
+                        .mapNotNull { it.oddity?.kind }
+                        .toSet()
+                        .size,
+                    "une anomalie par sorte d'élément",
+                )
                 assertEquals(2, v.props.count { it.quirk != null })
                 assertTrue(v.props.all { it.kind in Pools.of(quarter) })
                 assertTrue(v.props.all { it.box.w >= Scene.MIN_TARGET && it.box.h >= Scene.MIN_TARGET })
@@ -49,7 +56,14 @@ class GeneratorTest {
     @Test
     fun `les familles et la discretion sont respectees, la nouveaute est imposee`() {
         repeat(20) { seed ->
-            val p = GenParams(Quarter.ECOLE, props = 11, families = setOf(Family.PLACE, Family.FORME, Family.OMBRE), must = Family.OMBRE, maxSubtle = 3)
+            val p =
+                GenParams(
+                    Quarter.ECOLE,
+                    props = 11,
+                    families = setOf(Family.PLACE, Family.FORME, Family.OMBRE),
+                    must = Family.OMBRE,
+                    maxSubtle = 3,
+                )
             val odd = VillageGenerator.generate(p, seed.toLong()).props.mapNotNull { it.oddity }
             assertTrue(odd.all { it.family in p.families })
             assertTrue(odd.any { it.family == Family.OMBRE })
@@ -87,7 +101,11 @@ class GeneratorTest {
         assertTrue(Checker.problems(sunny).any { "soleil" in it })
         val none = SAMPLE.copy(props = SAMPLE.props.map { it.copy(oddity = null) })
         assertTrue(Checker.problems(none).any { "anomalies" in it })
-        val twice = SAMPLE.copy(props = SAMPLE.props + Prop(PropKind.ARBRE, Box.standing(88f, Scene.HORIZON, 22f, 30f), Oddity.ARBRE_POISSON))
+        val twice =
+            SAMPLE.copy(
+                props =
+                    SAMPLE.props + Prop(PropKind.ARBRE, Box.standing(88f, Scene.HORIZON, 22f, 30f), Oddity.ARBRE_POISSON),
+            )
         assertTrue(Checker.problems(twice).any { "double" in it })
         assertFalse(Checker.valid(SAMPLE.copy(alerts = -1)))
     }

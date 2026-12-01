@@ -36,9 +36,17 @@ class TextTest {
         }
         PropKind.entries.forEach { k -> assertTrue(Explain.cleared(single(Prop(k, Box(50f, 50f, k.w, k.h))), 0).isNotBlank()) }
         Quirk.entries.forEach { q ->
-            assertTrue(Explain.cleared(single(Prop(q.kind, Box(50f, 50f, q.kind.w, q.kind.h), quirk = q)), 0).contains("Bizarre, mais vrai"))
+            assertTrue(
+                Explain.cleared(single(Prop(q.kind, Box(50f, 50f, q.kind.w, q.kind.h), quirk = q)), 0).contains("Bizarre, mais vrai"),
+            )
         }
-        assertEquals(Family.entries.size, Oddity.entries.map { Explain.zone(it) }.toSet().size)
+        assertEquals(
+            Family.entries.size,
+            Oddity.entries
+                .map { Explain.zone(it) }
+                .toSet()
+                .size,
+        )
     }
 
     @Test

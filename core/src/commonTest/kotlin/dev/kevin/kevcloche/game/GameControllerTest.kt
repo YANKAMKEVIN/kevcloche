@@ -110,7 +110,11 @@ class GameControllerTest {
             assertEquals(-1, won.chest)
             assertEquals(-1L, won.seed)
             assertTrue(won.verdict.startsWith("1 sur 1"))
-            assertEquals(Tone.GOOD, c.state.value.note?.tone)
+            assertEquals(
+                Tone.GOOD,
+                c.state.value.note
+                    ?.tone,
+            )
             assertNull(c.state.value.pointAt)
             assertEquals(2, repo.progress.value.level)
             assertNull(repo.progress.value.run)
@@ -124,17 +128,37 @@ class GameControllerTest {
             val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
             val c = controller(GameMode.Route(3), repo)
             send(c, GameEvent.PropTapped(normal[0]))
-            assertEquals(Tone.WARN, c.state.value.note?.tone)
-            assertTrue(c.state.value.note!!.text.endsWith("Encore 2 fausses alertes permises."))
+            assertEquals(
+                Tone.WARN,
+                c.state.value.note
+                    ?.tone,
+            )
+            assertTrue(
+                c.state.value.note!!
+                    .text
+                    .endsWith("Encore 2 fausses alertes permises."),
+            )
             assertEquals(1, c.state.value.game.alarms)
             assertEquals(3, c.state.value.stars)
             assertTrue(c.state.value.canRestart)
             send(c, GameEvent.PropTapped(normal[0]))
-            assertEquals(Tone.INFO, c.state.value.note?.tone)
+            assertEquals(
+                Tone.INFO,
+                c.state.value.note
+                    ?.tone,
+            )
             assertEquals(1, c.state.value.game.alarms)
             send(c, GameEvent.PropTapped(odd[0]))
-            assertEquals(Explain.found(three, odd[0]), c.state.value.note?.text)
-            assertEquals(listOf(normal[0], odd[0]), repo.progress.value.run?.moves)
+            assertEquals(
+                Explain.found(three, odd[0]),
+                c.state.value.note
+                    ?.text,
+            )
+            assertEquals(
+                listOf(normal[0], odd[0]),
+                repo.progress.value.run
+                    ?.moves,
+            )
             send(c, GameEvent.PropTapped(odd[1]), GameEvent.PropTapped(odd[2]))
             assertEquals(3, assertIs<Overlay.Won>(c.state.value.overlay).stars)
             assertEquals(listOf(3, 3, 3), repo.progress.value.stars)
@@ -159,7 +183,11 @@ class GameControllerTest {
             send(c, GameEvent.RetryClicked)
             assertEquals(Overlay.None, c.state.value.overlay)
             assertEquals(listOf(odd[0]), c.state.value.game.found)
-            assertEquals(1, repo.progress.value.run?.retries)
+            assertEquals(
+                1,
+                repo.progress.value.run
+                    ?.retries,
+            )
             send(c, GameEvent.RetryClicked, GameEvent.PropTapped(odd[1]), GameEvent.PropTapped(odd[2]))
             assertEquals(1, assertIs<Overlay.Won>(c.state.value.overlay).stars)
         }
@@ -174,15 +202,27 @@ class GameControllerTest {
             assertEquals(HintStep.WIDE, wide.step)
             assertEquals(2, c.state.value.stars)
             send(c, GameEvent.HintClicked)
-            assertEquals(HintStep.TIGHT, c.state.value.hint?.step)
+            assertEquals(
+                HintStep.TIGHT,
+                c.state.value.hint
+                    ?.step,
+            )
             assertEquals(1, c.state.value.stars)
             send(c, GameEvent.PropTapped(normal[0]))
-            assertEquals(wide.target, c.state.value.hint?.target)
+            assertEquals(
+                wide.target,
+                c.state.value.hint
+                    ?.target,
+            )
             send(c, GameEvent.PropTapped(wide.target))
             assertNull(c.state.value.hint)
             send(c, GameEvent.HintClicked, GameEvent.HintDismissed)
             assertNull(c.state.value.hint)
-            assertEquals(3, repo.progress.value.run?.hints)
+            assertEquals(
+                3,
+                repo.progress.value.run
+                    ?.hints,
+            )
             send(c, GameEvent.RestartClicked)
             assertEquals(emptyList(), c.state.value.game.found)
             assertFalse(c.state.value.canRestart)
@@ -242,8 +282,16 @@ class GameControllerTest {
             val odd = Daily.level(day).anomalies
             send(c, GameEvent.PropTapped(odd[0]))
             assertEquals(day, repo.progress.value.daily.runDay)
-            assertEquals(listOf(odd[0]), repo.progress.value.daily.run?.moves)
-            assertEquals(listOf(odd[0]), controller(GameMode.Daily(day), repo).state.value.game.found)
+            assertEquals(
+                listOf(odd[0]),
+                repo.progress.value.daily.run
+                    ?.moves,
+            )
+            assertEquals(
+                listOf(odd[0]),
+                controller(GameMode.Daily(day), repo)
+                    .state.value.game.found,
+            )
             odd.drop(1).forEach { send(c, GameEvent.PropTapped(it)) }
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(5, won.streak)

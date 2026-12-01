@@ -57,9 +57,18 @@ class CampaignTest {
 
     @Test
     fun `la difficulte monte de coin en coin`() {
-        val stages = (4 until Campaign.LEVELS).groupBy { it / Campaign.STAGE }.values.map { idx -> idx.map { Difficulty.score(levels[it]) }.average() }
+        val stages =
+            (4 until Campaign.LEVELS).groupBy { it / Campaign.STAGE }.values.map { idx ->
+                idx.map { Difficulty.score(levels[it]) }.average()
+            }
         stages.zipWithNext().forEach { (a, b) -> assertTrue(b > a, "moyennes $stages") }
-        assertTrue(levels.take(4).map { it.props.size }.zipWithNext().all { (a, b) -> b >= a })
+        assertTrue(
+            levels
+                .take(4)
+                .map { it.props.size }
+                .zipWithNext()
+                .all { (a, b) -> b >= a },
+        )
     }
 
     @Test

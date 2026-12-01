@@ -209,16 +209,29 @@ internal object Jokes {
     /** Pourquoi un élément normal ne cloche pas (deux tournures). */
     val NORMAL: Map<PropKind, List<String>> =
         mapOf(
-            PropKind.NUAGE to listOf("Un nuage bien rond qui se promène. Rien à signaler.", "Ce nuage est tout ce qu’il y a de plus normal."),
-            PropKind.OISEAUX to listOf("Des oiseaux qui volent avec deux ailes chacun. Normal.", "Des oiseaux, des ailes, le ciel : tout va bien."),
-            PropKind.MAISON to listOf("Une maison, une porte en bas, un toit en haut. Parfait.", "Cette maison est très bien bâtie. Rien à redire."),
-            PropKind.ARBRE to listOf("Un manguier avec des mangues. Tout est normal.", "Racines en bas, mangues en haut : ce manguier va bien."),
+            PropKind.NUAGE to
+                listOf("Un nuage bien rond qui se promène. Rien à signaler.", "Ce nuage est tout ce qu’il y a de plus normal."),
+            PropKind.OISEAUX to
+                listOf("Des oiseaux qui volent avec deux ailes chacun. Normal.", "Des oiseaux, des ailes, le ciel : tout va bien."),
+            PropKind.MAISON to
+                listOf("Une maison, une porte en bas, un toit en haut. Parfait.", "Cette maison est très bien bâtie. Rien à redire."),
+            PropKind.ARBRE to
+                listOf("Un manguier avec des mangues. Tout est normal.", "Racines en bas, mangues en haut : ce manguier va bien."),
             PropKind.PALMIER to listOf("Un palmier, des noix de coco rondes. Normal.", "Ce palmier se porte à merveille."),
-            PropKind.HORLOGE to listOf("Douze heures sur le cadran, comme il faut.", "Une horloge bien ronde, à l’heure. Rien ne cloche… enfin, si, elle sonne."),
+            PropKind.HORLOGE to
+                listOf(
+                    "Douze heures sur le cadran, comme il faut.",
+                    "Une horloge bien ronde, à l’heure. Rien ne cloche… enfin, si, elle sonne.",
+                ),
             PropKind.LAMPADAIRE to listOf("La lampe est en haut du poteau. Normal.", "Un lampadaire tout à fait ordinaire."),
             PropKind.DRAPEAU to listOf("Un drapeau qui flotte au vent, le mât bien planté.", "Ce drapeau est en règle."),
-            PropKind.VILLAGEOIS to listOf("Deux bras, deux jambes, une ombre au bon endroit. Normal !", "Cette personne va très bien, merci pour elle."),
-            PropKind.CHEVRE to listOf("Une chèvre à quatre pattes. Elle mange tout, mais c’est normal.", "Cette chèvre est parfaitement normale. Têtue, mais normale."),
+            PropKind.VILLAGEOIS to
+                listOf("Deux bras, deux jambes, une ombre au bon endroit. Normal !", "Cette personne va très bien, merci pour elle."),
+            PropKind.CHEVRE to
+                listOf(
+                    "Une chèvre à quatre pattes. Elle mange tout, mais c’est normal.",
+                    "Cette chèvre est parfaitement normale. Têtue, mais normale.",
+                ),
             PropKind.POULE to listOf("Une poule, deux pattes. Rien d’anormal.", "Cette poule picore normalement."),
             PropKind.MOTO to listOf("Une moto, deux roues rondes. Normal.", "Ce moto-taxi attend ses clients, tout va bien."),
             PropKind.JARRE to listOf("Une jarre d’eau bien fraîche. Normal.", "Cette jarre garde l’eau au frais, comme il se doit."),
@@ -231,7 +244,8 @@ internal object Jokes {
     val QUIRK: Map<Quirk, String> =
         mapOf(
             Quirk.MAISON_CHEVRE_SUR_LE_TOIT to "Une chèvre sur le toit ? Bizarre, mais vrai : les chèvres grimpent partout !",
-            Quirk.VILLAGEOIS_PILE_SUR_LA_TETE to "Une pile immense sur la tête ? Bizarre, mais vrai : certaines portent des merveilles d’équilibre.",
+            Quirk.VILLAGEOIS_PILE_SUR_LA_TETE to
+                "Une pile immense sur la tête ? Bizarre, mais vrai : certaines portent des merveilles d’équilibre.",
             Quirk.MOTO_CHARGEMENT_GEANT to "Une moto chargée jusqu’au ciel ? Bizarre, mais vrai : on l’a tous déjà vue passer.",
             Quirk.POULE_SUR_LA_JARRE to "Une poule perchée sur la jarre ? Bizarre, mais vrai : elle surveille son quartier.",
         )
