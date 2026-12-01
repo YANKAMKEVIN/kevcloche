@@ -1,9 +1,10 @@
 # Ça cloche (kevcloche)
 
-Jeu de déduction en une photo. Une scène de quartier (un marché, un carrefour, une cour de mariage…)
-et trois ou quatre témoins qui racontent ce qu'ils ont vu. Un seul ment, et un détail visible de la
-photo le prouve. On touche le détail qui contredit sa phrase, puis on désigne le menteur : tampon
-MENTEUR, affaire classée. Zaïna, l'inspectrice mangouste, accompagne l'enquête.
+Jeu d'observation dans un village d'Afrique de l'Ouest dessiné en code. Dans chaque scène, cinq choses
+sont impossibles : un poisson dans le manguier, une moto aux roues carrées, de l'eau qui coule vers le
+haut, une chèvre à cinq pattes, une ombre tournée vers le soleil… On les touche : chacune s'entoure
+d'or, une cloche s'envole jusqu'au compteur et Jaco, le perroquet gris moqueur, explique en une phrase
+drôle pourquoi ça cloche.
 
 « Ça cloche » est un nom de travail : le nom public reste à choisir.
 
@@ -12,21 +13,26 @@ MENTEUR, affaire classée. Zaïna, l'inspectrice mangouste, accompagne l'enquêt
 ## Le parti pris
 
 - aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- l'indice et rejouer l'affaire sont gratuits et sans limite ;
-- chaque affaire est vérifiée : exactement un témoin est contredit, par exactement un détail visible ;
-- l'indice guide pas à pas (la méthode, puis le coin de la photo, puis la phrase à comparer) et explique
-  pourquoi, au lieu de jeter la réponse ;
-- toucher un détail qui ne contredit personne n'est jamais puni : le carnet dit ce qu'il montre ;
-- accuser un innocent fait perdre l'affaire, mais un toucher la reprend à l'instant d'avant ;
-- la couleur n'est jamais seule : chaque témoin a une forme de badge et son initiale, et la palette
-  est vérifiée pour les trois daltonismes.
+- la loupe d'indice et rejouer la scène sont sans limite (la loupe coûte seulement une étoile) ;
+- chaque scène est vérifiée : 5 anomalies au plus, aucun chevauchement, aucune cible tactile sous
+  44 dp, sur le plus petit écran visé (320 dp de large) ;
+- la loupe guide en deux temps : d'abord la zone et la règle enfreinte (« ici, quelque chose flotte »),
+  puis l'indice propre à l'anomalie ;
+- bizarre n'est pas impossible : dès la scène 41, des curiosités possibles (une chèvre sur le toit, une
+  pile de bassines sur la tête) servent de fausses pistes, et Jaco dit pourquoi elles sont normales ;
+- une fausse alerte s'explique toujours ; au bout de trois, on reprend la scène en gardant ses cloches ;
+- la couleur n'est jamais seule : trouvé = cercle d'or et cloche pleine, fausse alerte = croix et rond
+  barré ; la palette est vérifiée pour les trois daltonismes.
 
-Contenu : 60 affaires en 6 quartiers (les 4 premières apprennent les règles par l'action, une à la
-fois ; la première se gagne d'un geste), des affaires sans fin ensuite, un coffre et un tampon toutes
-les 10 victoires, des nouveautés annoncées à l'avance (détails à compter, témoins qui parlent d'eux-mêmes
-puis des autres, passants muets), et une affaire du jour qui fait grandir une série.
+Contenu : 60 scènes en 6 coins du village (le marché, la cour, le bord du fleuve, l'école, la fête, le
+soir), les 4 premières apprennent les règles par l'action, une à la fois (la première se gagne d'un
+geste), des scènes sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des familles
+d'anomalies annoncées à l'avance (pesanteur, comptes, ombres, curiosités), une scène du jour qui fait
+grandir une série et affiche sa graine, et le cabinet des bizarreries qui garde l'étiquette de chaque
+anomalie déjà trouvée.
 
-Étoiles : trois sans indice, sans détail à côté ni reprise ; deux sans indice ; une sinon.
+Étoiles : trois sans loupe ni reprise et au plus une fausse alerte ; deux avec une loupe au plus et
+sans reprise ; une sinon.
 
 ## Architecture
 
@@ -36,32 +42,38 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : faits typés, témoignages, vérificateur, générateur d'affaires, textes et indices, campagne, sauvegarde, scène animée, déroulé d'une partie |
-| `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
+| `core` | Le jeu en Kotlin pur : catalogue typé, générateur de villages, vérificateur, règles, loupe, textes de Jaco, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée, dessin du village |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
-Une affaire est faite de faits typés (heure, couleur, nombre, temps qu'il fait, tenue d'une personne…).
-La photo montre des éléments qui révèlent des faits ; chaque témoin affirme un fait. Le vérificateur
-(`domain/solver/Verifier.kt`) garantit qu'un seul témoin est contredit, par un seul élément, et que la
-phrase de chaque innocent est soit confirmée soit invérifiable. Les tests passent les 60 affaires de la
-campagne et 120 affaires du jour au vérificateur.
+Le catalogue (`domain/model/Catalog.kt`) type les 16 éléments du décor (nuage, case, manguier,
+horloge, chèvre, moto-taxi, jarre, pirogue…), leurs 31 variantes impossibles rangées en 5 familles,
+et 4 curiosités possibles. Le générateur (`domain/generator`) tire avec un Mulberry32 seedé les
+éléments d'un coin du village, choisit les anomalies selon la difficulté (discrétion, familles
+débloquées, pas de redite d'une scène à la suivante) et les place sans chevauchement ; le
+vérificateur (`domain/check/Checker.kt`) contrôle chaque scène produite. Les tests passent les 60
+scènes de la campagne, des scènes sans fin et 30 scènes du jour au vérificateur, et contrôlent la
+courbe de difficulté.
 
-Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
-en Kotlin pur que l'écran lit à chaque image : la photo ne redessine que pendant une animation. La
-photo elle-même est dessinée en code (`composeApp/.../ui/scene`), sans aucune image.
+Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene/VillageScene.kt`) est une
+frise chronologique en Kotlin pur que l'écran lit à chaque image (rebond d'apparition, cercle d'or,
+vol de la cloche jusqu'à sa case, croix de la fausse alerte) : le village ne redessine que pendant une
+animation. Le village lui-même est dessiné en code (`composeApp/.../ui/scene`), sans aucune image ;
+`SceneGeometry` (testée dans `core`) fait le passage repère 100 × 125 → pixels et le test de toucher.
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, vérificateur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (générateur, règles, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
 ./gradlew :androidApp:assembleDebug                # APK de développement
+KEV_SCENES=1 ./gradlew :core:jvmTest               # imprime la campagne (relecture de la difficulté)
 python3 outils/sons.py                             # régénère la banque de sons (synthèse, déterministe)
-python3 outils/icone.py                            # régénère icônes et écrans de démarrage
+python3 outils/icone.py                            # régénère icônes, écrans de démarrage et variante de saison
 ```
 
 Sans SDK Android, seuls `kit:core` et `core` sont inclus : ils se compilent et se testent partout.

@@ -210,13 +210,49 @@ private class ParrotPainter(
                 Mood.HAPPY -> 1.2f
                 else -> 0f
             }
-        // Bec supérieur crochu, bec inférieur qui s'ouvre selon l'humeur.
-        shape(ClocheColors.Ink, x - 3f, 30f, x + 6f, 31f, x + 9f, 37f, x + 6.4f, 41f + open, x + 4f, 37.4f, x - 2f, 38f)
-        shape(Colors.Beak, x - 1.6f, 31.4f, x + 5.4f, 32.4f, x + 7.6f, 37f, x + 6f, 39f + open, x + 3.4f, 36.4f, x - 1f, 36.6f)
-        if (open > 0f) {
-            shape(ClocheColors.Ink, x - 1.6f, 38f, x + 4.6f, 38f + open * 0.4f, x + 2f, 42f + open, x - 1.2f, 41.6f + open)
-            oval(Colors.Tongue, x + 1.4f, 39.4f + open * 0.5f, 3.6f, 1.8f + open * 0.3f)
-        }
+        // Bec inférieur, qui s'ouvre selon l'humeur, puis le gros bec supérieur crochu par-dessus.
+        shape(ClocheColors.Ink, x - 2.2f, 37f, x + 6.4f, 37.6f + open * 0.4f, x + 3.6f, 43.4f + open, x - 1.6f, 42.4f + open)
+        shape(Colors.Beak, x - 1f, 38f, x + 5f, 38.4f + open * 0.4f, x + 3f, 42.2f + open, x - 0.8f, 41.4f + open)
+        if (open > 0f) oval(Colors.Tongue, x + 1.6f, 39f + open * 0.5f, 3.6f, 1.6f + open * 0.3f)
+        shape(
+            ClocheColors.Ink,
+            x - 3f,
+            28f,
+            x + 5f,
+            27.4f,
+            x + 10.4f,
+            31f,
+            x + 11.4f,
+            37.4f,
+            x + 9f,
+            44f,
+            x + 7.2f,
+            38.6f,
+            x + 3f,
+            37.6f,
+            x - 2.6f,
+            38.4f,
+        )
+        shape(
+            Colors.Beak,
+            x - 1.6f,
+            29.4f,
+            x + 4.8f,
+            28.9f,
+            x + 9.2f,
+            31.8f,
+            x + 10f,
+            37.2f,
+            x + 9f,
+            41.4f,
+            x + 6.6f,
+            37.4f,
+            x + 2.6f,
+            36.4f,
+            x - 1.4f,
+            37f,
+        )
+        line(Colors.BeakLight, x + 1.4f, 30.6f, x + 6.6f, 31.2f, 1f)
         oval(Colors.GreyLight, x - 2.4f, 31f, 2.6f, 2.2f)
     }
 
@@ -230,7 +266,8 @@ private object Colors {
     val Belly = Color(0xFFB3B6B8)
     val Mask = Color(0xFFF2F0EA)
     val Iris = Color(0xFFF3E9A8)
-    val Beak = Color(0xFF2E2A28)
+    val Beak = Color(0xFF3D3836)
+    val BeakLight = Color(0xFF6A6360)
     val Tongue = Color(0xFF8A4D4A)
     val Tail = Color(0xFFD2322B)
     val TailDark = Color(0xFF9C1F1A)

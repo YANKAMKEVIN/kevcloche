@@ -27,7 +27,7 @@ class PaletteTest {
     }
 
     @Test
-    fun `textes de l'ecran - encre sur papier - blanc sur l'action - tampon rouge sur papier`() {
+    fun `textes de l'ecran - encre sur papier - blanc sur l'action - rouge des fausses alertes sur papier`() {
         val pairs =
             listOf(
                 "encre sur jaune" to (ClocheColors.Ink to ClocheColors.Gold),

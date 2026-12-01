@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Icône, écran de démarrage et visuels de Qui ment ?, dessinés en SVG puis rendus par Chromium.
+"""Icône, écran de démarrage et visuels de Ça cloche, dessinés en SVG puis rendus par Chromium.
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zaïna, l'inspectrice mangouste (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est la tête de Jaco, le perroquet gris moqueur (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` n'est pas une option : la
+variante de fin d'année (bonnet rouge) est rendue à côté, dans vitrine/, prête à être échangée.
 """
 import json
 import pathlib
 import subprocess
-import sys
 import tempfile
 
 from PIL import Image
@@ -19,82 +19,95 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#3B2414"
-FUR = "#B98F5F"
-FUR_DARK = "#7D5A39"
-MUZZLE = "#F0DDBC"
-EAR = "#D9A08A"
-COAT = "#D9B77A"
-COAT_DARK = "#A9864B"
-HAT = "#8C3B2E"
-HAT_DARK = "#5E241B"
-BAND = "#F2B33D"
-GOLD_DEEP = "#C98712"
-HOLLY_RED = "#D8262F"
-ACTION = "#2D4FA3"
-ACTION_LIGHT = "#5C7FD6"
+INK = "#3A2414"
+GREY = "#9FA3A6"
+GREY_DARK = "#73787C"
+GREY_LIGHT = "#C4C7C9"
+BELLY = "#B3B6B8"
+MASK = "#F2F0EA"
+IRIS = "#F3E9A8"
+BEAK = "#3D3836"
+BEAK_LIGHT = "#6A6360"
+TONGUE = "#8A4D4A"
+TAIL = "#D2322B"
+GOLD = "#F2B33D"
+GOLD_DEEP = "#B97A0E"
+SANTA = "#C8202B"
+ACTION = "#19692F"
+ACTION_LIGHT = "#3FA35E"
 
 
 def ovale(cx: float, cy: float, w: float, h: float, fill: str, extra: str = "") -> str:
     return f'<ellipse cx="{cx}" cy="{cy}" rx="{w / 2}" ry="{h / 2}" fill="{fill}"{extra}/>'
 
 
-def zaina(saison: bool = False) -> str:
-    """Zaïna dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur contente)."""
+def poly(fill: str, *xy: float) -> str:
+    pts = " ".join(f"{xy[i]},{xy[i + 1]}" for i in range(0, len(xy), 2))
+    return f'<polygon points="{pts}" fill="{fill}"/>'
+
+
+def jaco(saison: bool = False) -> str:
+    """Jaco dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur contente, bec entrouvert)."""
     parts = [
-        f'<path d="M66 86Q92 82 88 52" stroke="{FUR}" stroke-width="9" fill="none" stroke-linecap="round"/>',
-        ovale(88, 51, 9, 10, FUR_DARK),
-        f'<rect x="26" y="60" width="48" height="33" rx="14" fill="{COAT_DARK}"/>',
-        f'<rect x="28" y="62" width="44" height="29" rx="12" fill="{COAT}"/>',
-        f'<path d="M50 63L42 78M50 63L58 78" stroke="{COAT_DARK}" stroke-width="2.2" stroke-linecap="round"/>',
-        ovale(50, 63, 16, 7, "#AE1D24" if saison else MUZZLE),
-        ovale(50, 82, 3.4, 3.4, "#6B4A2B"),
+        poly(INK, 40, 76, 60, 76, 58, 97, 42, 97),
+        poly(TAIL, 42, 77, 58, 77, 56.4, 95.6, 43.6, 95.6),
+        ovale(50, 62, 39, 44, INK),
+        ovale(50, 62, 36, 41, GREY),
+        ovale(50, 67, 22, 28, BELLY),
     ]
-    for x in (27, 73):
-        parts += [ovale(x, 35, 13, 11, FUR_DARK), ovale(x, 35.5, 6.5, 5.5, EAR)]
+    for row in range(3):
+        y = 58 + row * 7
+        for k in (-1, 0, 1):
+            x = 50 + k * 6 + (row % 2) * 3
+            parts.append(f'<path d="M{x - 3} {y}Q{x} {y + 3} {x + 3} {y}" stroke="{GREY_DARK}" stroke-width=".9" fill="none"/>')
+    for side in (-1, 1):
+        x = 50 + side * 17
+        parts += [ovale(x, 64, 13, 28, INK), ovale(x, 64, 10.6, 25.6, GREY_DARK)]
     parts += [
-        ovale(50, 43, 48, 40, FUR_DARK),
-        ovale(50, 43, 45, 37, FUR),
-        ovale(50, 52, 26, 17, MUZZLE),
-        ovale(39, 40, 15, 12, FUR_DARK),
-        ovale(61, 40, 15, 12, FUR_DARK),
-        ovale(50, 47.5, 8, 5.5, INK),
-        ovale(48.6, 46.6, 2.4, 1.4, "#fff", ' opacity=".5"'),
+        ovale(50, 31, 36, 34, INK),
+        ovale(50, 31, 33, 31, GREY),
+        ovale(50, 24, 22, 11, GREY_LIGHT),
+        ovale(54, 31, 17, 15, MASK),
+        ovale(54, 30.5, 8.4, 8.4, INK),
+        ovale(54, 30.5, 6.6, 6.6, IRIS),
+        ovale(54, 30.5, 3.4, 3.4, INK),
+        ovale(53.2, 29.3, 1.4, 1.4, "#fff"),
     ]
-    for x in (39, 61):
-        parts += [ovale(x, 40, 10, 10, "#fff"), ovale(x, 40.5, 5.5, 5.5, INK), ovale(x - 1.2, 39, 1.6, 1.6, "#fff")]
+    x, o = 62, 1.2
     parts += [
-        f'<path d="M45 53Q50 58 55 53" stroke="{INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
-        ovale(50, 25, 50, 9, HAT_DARK),
-        f'<rect x="35" y="9" width="30" height="17" rx="7" fill="{HAT}"/>',
-        f'<rect x="35" y="19" width="30" height="4" fill="{"#AE1D24" if saison else BAND}"/>',
-        ovale(50, 24, 46, 6, HAT),
+        poly(INK, x - 2.2, 37, x + 6.4, 37.6 + o * 0.4, x + 3.6, 43.4 + o, x - 1.6, 42.4 + o),
+        poly(BEAK, x - 1, 38, x + 5, 38.4 + o * 0.4, x + 3, 42.2 + o, x - 0.8, 41.4 + o),
+        ovale(x + 1.6, 39 + o * 0.5, 3.6, 1.6 + o * 0.3, TONGUE),
+        poly(INK, x - 3, 28, x + 5, 27.4, x + 10.4, 31, x + 11.4, 37.4, x + 9, 44, x + 7.2, 38.6, x + 3, 37.6, x - 2.6, 38.4),
+        poly(BEAK, x - 1.6, 29.4, x + 4.8, 28.9, x + 9.2, 31.8, x + 10, 37.2, x + 9, 41.4, x + 6.6, 37.4, x + 2.6, 36.4, x - 1.4, 37),
+        f'<path d="M{x + 1.4} 30.6L{x + 6.6} 31.2" stroke="{BEAK_LIGHT}" stroke-width="1" stroke-linecap="round"/>',
+        ovale(x - 2.4, 31, 2.6, 2.2, GREY_LIGHT),
     ]
     if saison:
-        # Brin de houx piqué dans le ruban du chapeau.
+        # Bonnet rouge de fin d'année, pompon blanc qui retombe derrière la tête.
         parts += [
-            '<path d="M58 21q5-6 10-3q-4 1-3 5q-4-3-7-2z" fill="#1E7A45"/>',
-            '<path d="M58 21q-1-7 4-9q-1 4 2 6q-4-1-6 3z" fill="#1E9450"/>',
-            f'<circle cx="58" cy="21" r="1.8" fill="{HOLLY_RED}"/><circle cx="55.6" cy="22" r="1.6" fill="{HOLLY_RED}"/>',
+            '<path d="M34 22Q40 4 60 10Q50 12 44 20Z" fill="#7A1218"/>',
+            f'<path d="M35 22Q41 6 58 11Q50 13 45 21Z" fill="{SANTA}"/>',
+            ovale(59, 11, 6, 6, "#fff"),
+            '<path d="M32 23Q44 15 58 15" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round"/>',
         ]
-    cx, cy, r = 78, 70, 7
-    hx, hy = cx - r * 0.75, cy + r * 1.9
-    parts += [
-        f'<path d="M{cx - r * 0.6} {cy + r * 0.8}L{hx} {hy}" stroke="{HAT_DARK}" stroke-width="3.4" stroke-linecap="round"/>',
-        ovale(hx, hy + 1, 7, 6, FUR),
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" opacity=".45"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GOLD_DEEP}" stroke-width="2.6"/>',
-    ]
+    else:
+        # Une clochette d'or pendue au cou : l'objet du jeu.
+        parts += [
+            f'<path d="M45 46Q50 49 55 46" stroke="{GOLD_DEEP}" stroke-width="1.2" fill="none"/>',
+            f'<path d="M46 55Q46 48 50 48Q54 48 54 55L55.5 57H44.5Z" fill="{GOLD}" stroke="{INK}" stroke-width="1"/>',
+            ovale(50, 58, 2.4, 2.4, GOLD_DEEP),
+        ]
     return "".join(parts)
 
 
 def visage(saison: bool = False) -> str:
-    """Le visage de Zaïna (chapeau, oreilles, masque, loupe) recadré pour rester lisible à 48 px."""
-    return f'<g transform="translate(50 50) scale(1.3) translate(-52 -50)">{zaina(saison)}</g>'
+    """La tête et le haut du corps de Jaco, recadrés pour rester lisibles à 48 px."""
+    return f'<g transform="translate(50 50) scale(1.45) translate(-53 -40)">{jaco(saison)}</g>'
 
 
 def fond(shape: str) -> str:
-    """Fond bleu de l'action en dégradé, avec un halo clair derrière Zaïna."""
+    """Fond vert perroquet (la couleur d'action) en dégradé, avec un halo clair derrière Jaco."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -107,7 +120,7 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zaïna centrée, à l'échelle [scale] du canevas."""
+    """Jaco centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
     return f'<g transform="translate({off} {off + dy}) scale({scale})">{visage(saison)}</g>'
 
@@ -117,7 +130,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zaïna dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Jaco dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -126,7 +139,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zaïna seule, dans le disque central du canevas."""
+    """Écran de démarrage du système : Jaco seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
