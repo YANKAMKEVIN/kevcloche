@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Icône, écran de démarrage et visuels de Ça cloche, dessinés en SVG puis rendus par Chromium.
+"""Icône, écran de démarrage et visuels de Qui ment ?, dessinés en SVG puis rendus par Chromium.
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
+L'icône est le visage de Zaïna, l'inspectrice mangouste (le même dessin que dans le jeu, voir
 ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
 """
 import json
@@ -19,62 +19,82 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#3B2414"
+FUR = "#B98F5F"
+FUR_DARK = "#7D5A39"
+MUZZLE = "#F0DDBC"
+EAR = "#D9A08A"
+COAT = "#D9B77A"
+COAT_DARK = "#A9864B"
+HAT = "#8C3B2E"
+HAT_DARK = "#5E241B"
+BAND = "#F2B33D"
+GOLD_DEEP = "#C98712"
+HOLLY_RED = "#D8262F"
+ACTION = "#2D4FA3"
+ACTION_LIGHT = "#5C7FD6"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
+def ovale(cx: float, cy: float, w: float, h: float, fill: str, extra: str = "") -> str:
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{w / 2}" ry="{h / 2}" fill="{fill}"{extra}/>'
+
+
+def zaina(saison: bool = False) -> str:
+    """Zaïna dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur contente)."""
+    parts = [
+        f'<path d="M66 86Q92 82 88 52" stroke="{FUR}" stroke-width="9" fill="none" stroke-linecap="round"/>',
+        ovale(88, 51, 9, 10, FUR_DARK),
+        f'<rect x="26" y="60" width="48" height="33" rx="14" fill="{COAT_DARK}"/>',
+        f'<rect x="28" y="62" width="44" height="29" rx="12" fill="{COAT}"/>',
+        f'<path d="M50 63L42 78M50 63L58 78" stroke="{COAT_DARK}" stroke-width="2.2" stroke-linecap="round"/>',
+        ovale(50, 63, 16, 7, "#AE1D24" if saison else MUZZLE),
+        ovale(50, 82, 3.4, 3.4, "#6B4A2B"),
+    ]
+    for x in (27, 73):
+        parts += [ovale(x, 35, 13, 11, FUR_DARK), ovale(x, 35.5, 6.5, 5.5, EAR)]
+    parts += [
+        ovale(50, 43, 48, 40, FUR_DARK),
+        ovale(50, 43, 45, 37, FUR),
+        ovale(50, 52, 26, 17, MUZZLE),
+        ovale(39, 40, 15, 12, FUR_DARK),
+        ovale(61, 40, 15, 12, FUR_DARK),
+        ovale(50, 47.5, 8, 5.5, INK),
+        ovale(48.6, 46.6, 2.4, 1.4, "#fff", ' opacity=".5"'),
+    ]
+    for x in (39, 61):
+        parts += [ovale(x, 40, 10, 10, "#fff"), ovale(x, 40.5, 5.5, 5.5, INK), ovale(x - 1.2, 39, 1.6, 1.6, "#fff")]
+    parts += [
+        f'<path d="M45 53Q50 58 55 53" stroke="{INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+        ovale(50, 25, 50, 9, HAT_DARK),
+        f'<rect x="35" y="9" width="30" height="17" rx="7" fill="{HAT}"/>',
+        f'<rect x="35" y="19" width="30" height="4" fill="{"#AE1D24" if saison else BAND}"/>',
+        ovale(50, 24, 46, 6, HAT),
+    ]
     if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
-    )
-    garland = ""
-    if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
-        )
-    return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
-        + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
-    )
+        # Brin de houx piqué dans le ruban du chapeau.
+        parts += [
+            '<path d="M58 21q5-6 10-3q-4 1-3 5q-4-3-7-2z" fill="#1E7A45"/>',
+            '<path d="M58 21q-1-7 4-9q-1 4 2 6q-4-1-6 3z" fill="#1E9450"/>',
+            f'<circle cx="58" cy="21" r="1.8" fill="{HOLLY_RED}"/><circle cx="55.6" cy="22" r="1.6" fill="{HOLLY_RED}"/>',
+        ]
+    cx, cy, r = 78, 70, 7
+    hx, hy = cx - r * 0.75, cy + r * 1.9
+    parts += [
+        f'<path d="M{cx - r * 0.6} {cy + r * 0.8}L{hx} {hy}" stroke="{HAT_DARK}" stroke-width="3.4" stroke-linecap="round"/>',
+        ovale(hx, hy + 1, 7, 6, FUR),
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" opacity=".45"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GOLD_DEEP}" stroke-width="2.6"/>',
+    ]
+    return "".join(parts)
+
+
+def visage(saison: bool = False) -> str:
+    """Le visage de Zaïna (chapeau, oreilles, masque, loupe) recadré pour rester lisible à 48 px."""
+    return f'<g transform="translate(50 50) scale(1.3) translate(-52 -50)">{zaina(saison)}</g>'
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond bleu de l'action en dégradé, avec un halo clair derrière Zaïna."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,9 +107,9 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Zaïna centrée, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{visage(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
@@ -97,7 +117,7 @@ def icone(saison: bool = False) -> str:
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Zaïna dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +126,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Zaïna seule, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 

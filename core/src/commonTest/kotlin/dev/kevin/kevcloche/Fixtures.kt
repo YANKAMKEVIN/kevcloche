@@ -1,14 +1,25 @@
 package dev.kevin.kevcloche
 
-import dev.kevin.kevcloche.domain.model.Bus
-import dev.kevin.kevcloche.domain.model.Dest
-import dev.kevin.kevcloche.domain.model.Dir
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.Level
-import dev.kevin.kevcloche.domain.model.MoveResult
+import dev.kevin.kevcloche.domain.generator.Layout
+import dev.kevin.kevcloche.domain.model.Case
+import dev.kevin.kevcloche.domain.model.Clock
+import dev.kevin.kevcloche.domain.model.Fact
+import dev.kevin.kevcloche.domain.model.Facts
+import dev.kevin.kevcloche.domain.model.Gender
+import dev.kevin.kevcloche.domain.model.Held
+import dev.kevin.kevcloche.domain.model.Item
+import dev.kevin.kevcloche.domain.model.Look
+import dev.kevin.kevcloche.domain.model.Moto
+import dev.kevin.kevcloche.domain.model.Person
 import dev.kevin.kevcloche.domain.model.Progress
+import dev.kevin.kevcloche.domain.model.Quarter
+import dev.kevin.kevcloche.domain.model.Shop
+import dev.kevin.kevcloche.domain.model.Sky
+import dev.kevin.kevcloche.domain.model.TeaTray
+import dev.kevin.kevcloche.domain.model.Topic
+import dev.kevin.kevcloche.domain.model.Witness
+import dev.kevin.kevcloche.domain.model.Zone
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
-import dev.kevin.kevcloche.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -30,35 +41,54 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+val LOOK = Look(0, 0, 0, 0)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+fun person(
+    witness: Int,
+    slot: Int,
+    hat: Boolean = false,
+    held: Held = Held.RIEN,
+    wet: Boolean = false,
+) = Person(witness, LOOK, hat, glasses = false, held = held, bandage = false, wet = wet, box = Layout.at(Zone.PERSON, slot))
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
+fun witness(
+    name: String,
+    topic: Topic,
+    value: Int,
+    person: Int = Facts.NOBODY,
+    gender: Gender = Gender.F,
+) = Witness(name, gender, Fact(topic, value, person))
+
+val DAY = Sky(night = false, rain = false, box = Layout.SKY)
+
+/**
+ * Affaire d'école : 0 ciel, 1 horloge (10 h), 2 boutique fermée, 3 thé servi, 4 moto, 5..7 témoins.
+ * Awa ment sur l'heure (8 h) ; Kofi dit vrai sur la boutique ; Moussa dit vrai sur son panier.
+ */
+val SAMPLE_ITEMS: List<Item> =
+    listOf(
+        DAY,
+        Clock(10, Layout.at(Zone.WALL, 0)),
+        Shop(true, Layout.at(Zone.WALL, 2)),
+        TeaTray(true, Layout.at(Zone.GROUND, 1)),
+        Moto(Layout.at(Zone.GROUND, 3)),
+        person(0, 0, hat = true),
+        person(1, 1),
+        person(2, 2, held = Held.PANIER),
     )
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
+val SAMPLE =
+    Case(
+        Quarter.MARCHE,
+        SAMPLE_ITEMS,
+        listOf(
+            witness("Awa", Topic.HEURE, 8),
+            witness("Kofi", Topic.BOUTIQUE, Facts.YES, gender = Gender.M),
+            witness("Moussa", Topic.MAINS, Held.PANIER.ordinal, person = 2, gender = Gender.M),
+        ),
     )
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+const val SAMPLE_CLOCK = 1
+const val SAMPLE_SHOP = 2
+const val SAMPLE_TEA = 3
+const val SAMPLE_MOTO = 4

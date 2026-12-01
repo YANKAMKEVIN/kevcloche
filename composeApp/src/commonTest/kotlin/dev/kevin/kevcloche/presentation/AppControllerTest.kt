@@ -54,41 +54,45 @@ class AppControllerTest {
     }
 
     @Test
-    fun `chaque evenement du plateau a son bruit et sa vibration`() {
-        feedback.exit()
-        feedback.hop(2)
-        feedback.hop(99)
-        feedback.depart()
-        feedback.blocked()
-        feedback.undo()
+    fun `chaque geste de l'enquete a son bruit, et sa vibration sauf l'apparition`() {
+        feedback.appear()
+        feedback.found()
+        feedback.miss()
+        feedback.needDetail()
+        feedback.stamp()
+        feedback.wrong()
+        feedback.retry()
         feedback.hint()
         feedback.win()
         feedback.lose()
         feedback.star(1)
+        feedback.star(9)
         feedback.chest()
         assertEquals(
             listOf(
-                Sounds.EXIT,
-                Sounds.hop(2),
-                Sounds.hop(Sounds.HOP_STEPS - 1),
-                Sounds.DEPART,
-                Sounds.BLOCKED,
-                Sounds.UNDO,
+                Sounds.APPEAR,
+                Sounds.FOUND,
+                Sounds.MISS,
+                Sounds.MISS,
+                Sounds.STAMP,
+                Sounds.WRONG,
+                Sounds.RETRY,
                 Sounds.HINT,
                 Sounds.VICTORY,
                 Sounds.DEFEAT,
                 Sounds.star(1),
+                Sounds.star(2),
                 Sounds.CHEST,
             ),
             sounds.played,
         )
-        assertEquals(sounds.played.size, haptics.calls.size)
+        assertEquals(sounds.played.size - 1, haptics.calls.size)
     }
 
     @Test
     fun `sans vibrations seuls les sons restent`() {
         repo.update { it.copy(settings = it.settings.copy(haptics = false)) }
-        feedback.exit()
+        feedback.found()
         feedback.win()
         feedback.ui()
         assertEquals(3, sounds.played.size)

@@ -1,113 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Qui\nment ?</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre l’affaire %1$d</string>
+    <string name="home_daily_locked">Affaire du jour dès l’affaire %1$d</string>
+    <string name="home_daily_done">Affaire du jour résolue</string>
+    <string name="home_daily_pitch">Une enquête par jour, la même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d affaire</item>
+        <item quantity="other">Coffre dans %1$d affaires</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Quartiers de la campagne -->
+    <string name="stage_0">Le Grand Marché</string>
+    <string name="stage_1">Le Carrefour</string>
+    <string name="stage_2">La Cour du mariage</string>
+    <string name="stage_3">L’École</string>
+    <string name="stage_4">Le Port de pêche</string>
+    <string name="stage_5">Le Quartier la nuit</string>
 
     <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_level">Affaire %1$d</string>
+    <string name="game_daily">Affaire du jour</string>
+    <string name="game_hard">Affaire corsée</string>
+    <string name="game_beyond">Hors campagne</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <string name="game_photo">La photo de la scène</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Encore %1$d étoile possible</item>
+        <item quantity="other">Encore %1$d étoiles possibles</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
 
-    <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <!-- Témoins -->
+    <string name="witness_says">%1$s dit : %2$s</string>
+    <string name="witness_accuse">Accuser</string>
+    <string name="witness_liar">MENTEUR</string>
+    <string name="witness_cleared">Disait vrai</string>
+    <string name="witness_state_liar">démasqué, a menti</string>
+    <string name="witness_state_cleared">accusé à tort</string>
+    <string name="witness_state_ready">touche pour accuser</string>
+
+    <!-- Détails de la photo (lecteurs d’écran) -->
+    <string name="item_sky">Le ciel</string>
+    <string name="item_clock">L’horloge</string>
+    <string name="item_shop">La boutique</string>
+    <string name="item_window">La vitre</string>
+    <string name="item_lamp">La lampe</string>
+    <string name="item_balloons">Les ballons</string>
+    <string name="item_tea">Le plateau de thé</string>
+    <string name="item_cage">La cage à poulets</string>
+    <string name="item_fish">La bassine de poissons</string>
+    <string name="item_moto">La moto</string>
+    <string name="item_goat">La chèvre</string>
+    <string name="item_passerby">Un passant</string>
+    <string name="item_found">le détail qui cloche</string>
+    <string name="item_hinted">dans la loupe</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Une phrase ne colle pas avec la photo. Touche le détail qui la dément.</string>
+    <string name="lesson_accuse">Le détail entouré dément une phrase. Touche le témoin qui ment.</string>
+    <string name="lesson_find">Trouve d’abord le détail qui cloche, puis touche le témoin qui ment.</string>
+    <string name="lesson_hint">Coincé ? L’indice t’explique comment chercher, sans jouer à ta place.</string>
+    <string name="upcoming">Affaire %1$d : %2$s</string>
+    <string name="feature_counting">les quantités à compter</string>
+    <string name="feature_people">les témoins qui parlent d’eux-mêmes</string>
+    <string name="feature_hearsay">les témoins qui parlent des autres</string>
+    <string name="feature_passerby">les passants qui brouillent les pistes</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ton enquête est gardée, geste par geste.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
+    <string name="win_title_0">Démasqué !</string>
+    <string name="win_title_1">Affaire classée !</string>
+    <string name="win_title_2">Bien vu !</string>
+    <string name="win_title_3">Œil de lynx !</string>
+    <string name="win_title_4">Pris sur le fait !</string>
+    <string name="win_title_5">Enquête bouclée !</string>
+    <string name="win_title_6">La vérité éclate !</string>
+    <string name="win_title_7">Quel flair !</string>
+    <string name="win_praise_3">Sans aide ni erreur : du travail d’inspectrice.</string>
     <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
+    <string name="win_praise_1">Affaire résolue, avec un coup de pouce.</string>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
+    <string name="win_unlock">À l’affaire suivante : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <string name="lost_title">Ce n’était pas le menteur !</string>
+    <string name="lost_retry">Accuser quelqu’un d’autre</string>
+    <string name="lost_restart">Recommencer l’affaire</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,19 +113,19 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
+    <string name="how_1">Lis les témoignages : un seul témoin ment, et la photo le prouve.</string>
+    <string name="how_2">Touche sur la photo le détail qui dément une phrase : il s’entoure d’or.</string>
+    <string name="how_3">Touche ensuite le témoin qui ment. Une erreur coûte une étoile, jamais la partie.</string>
+    <string name="how_4">L’indice explique comment chercher. Il est gratuit et sans limite.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet d’enquêtes -->
+    <string name="album_title">Carnet d’enquêtes</string>
+    <string name="album_progress">%1$d / %2$d affaires</string>
+    <string name="album_locked">S’ouvre à l’affaire %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
     <plurals name="album_best_streak">
@@ -135,7 +133,7 @@
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d affaire résolue au-delà de la campagne.</item>
+        <item quantity="other">Et %1$d affaires résolues au-delà de la campagne.</item>
     </plurals>
 </resources>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Banque de sons de Ça cloche, synthétisée hors ligne (déterministe).
+"""Banque de sons de Qui ment ?, synthétisée hors ligne (déterministe).
 
     python3 outils/sons.py      # régénère composeApp/src/commonMain/composeResources/files/sons/*.wav
 
@@ -78,49 +78,51 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def apparition() -> None:
+    """Une nouvelle affaire : la photo se pose sur la table, un froissement de papier doux."""
+    x = t(0.3)
+    froisse = (bruit(0.3) - passe_bas(bruit(0.3), 0.2)) * np.sin(np.pi * x / 0.3) ** 2
+    ecrire("apparition", passe_bas(froisse, 0.5) + 0.3 * lamelle(79, 0.3)[: len(x)], 0.45)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
+def trouve() -> None:
+    """Le détail qui contredit est trouvé : trois notes de sanza qui montent."""
+    mix = np.zeros(int(0.6 * RATE))
+    for i, midi in enumerate((76, 79, 84)):
+        pose(mix, lamelle(midi, 0.4), i * 0.06, 0.8)
+    ecrire("trouve", mix, 0.7)
+
+
+def rate() -> None:
+    """Un détail sans contradiction : un « tic » de bois, bas et court, jamais punitif."""
+    x = t(0.12)
+    ecrire("rate", np.sin(2 * np.pi * 330 * x) * np.exp(-x * 45) + 0.2 * passe_bas(bruit(0.12), 0.3) * np.exp(-x * 80), 0.45)
+
+
+def tampon() -> None:
+    """Le tampon MENTEUR s'abat : un coup sourd et un claquement de papier."""
+    x = t(0.26)
+    f = 120 * np.exp(-x * 14) + 55
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+    coup = np.sin(phase) * np.exp(-x * 14)
+    claque = passe_bas(bruit(0.26), 0.45) * np.exp(-x * 50)
+    ecrire("tampon", coup + 0.5 * claque, 0.75)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def faux() -> None:
+    """Accusation d'un innocent : deux notes qui retombent, douces."""
+    mix = np.zeros(int(0.45 * RATE))
+    pose(mix, lamelle(71, 0.26), 0.0)
+    pose(mix, lamelle(66, 0.32), 0.11)
+    ecrire("faux", mix, 0.55)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
-
-
-def annuler() -> None:
-    """Retour en arrière : deux notes qui redescendent."""
+def reprise() -> None:
+    """On reprend l'affaire : deux notes qui remontent."""
     mix = np.zeros(int(0.34 * RATE))
-    pose(mix, lamelle(76, 0.2), 0.0)
-    pose(mix, lamelle(72, 0.26), 0.08)
-    ecrire("annuler", mix, 0.6)
+    pose(mix, lamelle(72, 0.2), 0.0)
+    pose(mix, lamelle(76, 0.26), 0.08)
+    ecrire("reprise", mix, 0.6)
 
 
 def indice() -> None:
@@ -212,6 +214,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (apparition, trouve, rate, tampon, faux, reprise, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

@@ -1,69 +1,61 @@
 package dev.kevin.kevcloche.outils
 
 import dev.kevin.kevcloche.domain.campaign.Campaign
+import dev.kevin.kevcloche.domain.generator.CaseGenerator
 import dev.kevin.kevcloche.domain.generator.Difficulty
-import dev.kevin.kevcloche.domain.generator.GenParams
-import dev.kevin.kevcloche.domain.generator.LevelGenerator
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
-import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.model.Case
+import dev.kevin.kevcloche.domain.model.Topic
+import dev.kevin.kevcloche.domain.solver.Verifier
 import kotlin.test.Test
 
 /**
- * Outil de conception : choisit la graine de chaque niveau généré de la route pour suivre la courbe
- * de difficulté (taux de réussite d'un joueur qui joue au hasard). À lancer avec `KEV_GRAINES=1`,
- * puis recopier la table dans `Campaign.SEEDS`.
+ * Outil de conception : choisit la graine de chaque affaire générée de la campagne pour suivre la
+ * courbe de difficulté, sans répéter le sujet du mensonge d'une affaire à l'autre. À lancer avec
+ * `KEV_GRAINES=1`, puis recopier la table dans `Seeds.OFFSETS`.
  */
 class ChoisirGraines {
     @Test
-    fun `choisit les graines de la route`() {
+    fun `choisit les graines de la campagne`() {
         if (System.getenv("KEV_GRAINES") == null) return
-        val seeds = LongArray(Campaign.LEVELS)
+        val offsets = IntArray(Campaign.LEVELS)
+        var previous: String? = null
         for (number in FIRST_GENERATED..Campaign.LEVELS) {
-            val target = target(number)
+            val target = Campaign.target(number)
             val params = Campaign.params(number)
-            val span = number * SEED_SPAN until number * SEED_SPAN + SEED_SPAN
-            val chosen = span.firstOrNull { seed -> rate(params, seed)?.let { it >= target * LOW && it <= target * HIGH } == true } ?: -1L
-            val rate = if (chosen >= 0) rate(params, chosen) ?: 0.0 else 0.0
-            check(chosen >= 0) { "Aucune graine pour le niveau $number (cible $target)" }
-            seeds[number - 1] = chosen
-            println("niveau $number : graine $chosen, réussite au hasard ${"%.3f".format(rate)} (cible ${"%.3f".format(target)})")
+            var chosen = -1
+            var case: Case? = null
+            for (tolerance in 0..MAX_TOLERANCE) {
+                chosen =
+                    (0 until SPAN).firstOrNull { k ->
+                        val c = CaseGenerator.generate(params, number * BASE + k)
+                        val s = Difficulty.score(c)
+                        abs(s - target) <= tolerance && lieTopic(c) != previous
+                    } ?: -1
+                if (chosen >= 0) break
+            }
+            check(chosen >= 0) { "Aucune graine pour l'affaire $number (cible $target)" }
+            case = CaseGenerator.generate(params, number * BASE + chosen)
+            previous = lieTopic(case)
+            offsets[number - 1] = chosen
+            println("affaire $number : décalage $chosen, score ${Difficulty.score(case)} (cible $target), mensonge $previous")
         }
-        println(seeds.toList().chunked(PER_LINE).joinToString(",\n") { it.joinToString(", ") })
+        println(offsets.toList().chunked(PER_LINE).joinToString(",\n") { "\"" + it.joinToString(" ") + "\"" })
     }
 
-    /** Taux de réussite au hasard du niveau de graine [seed], ou `null` s'il ne convient pas (trop peu emmêlé, ingagnable). */
-    private fun rate(
-        params: GenParams,
-        seed: Long,
-    ): Double? {
-        val level = runCatching { LevelGenerator.generate(params, seed) }.getOrNull()
-        val fits = level != null && LevelGenerator.layers(level) >= params.minLayers
-        return level
-            ?.takeIf { fits && Solver.solve(Rules.initial(it)).verdict == Verdict.WINNABLE }
-            ?.let { Difficulty.randomWinRate(it, PLAYOUTS, RATE_SEED) }
+    /** Sujet du mensonge ; le ciel (jour, nuit, pluie) compte pour un seul sujet. */
+    private fun lieTopic(case: Case): String {
+        val s = checkNotNull(Verifier.solve(case))
+        val topic = case.witnesses[s.liar].claim.topic
+        return if (topic == Topic.MOMENT || topic == Topic.METEO) "CIEL" else topic.name
     }
+
+    private fun abs(x: Int) = if (x < 0) -x else x
 
     private companion object {
         const val FIRST_GENERATED = 5
-        const val SEED_SPAN = 1000L
-        const val PLAYOUTS = 400
-        const val RATE_SEED = 7L
-        const val LOW = 0.7
-        const val HIGH = 1.3
+        const val SPAN = 1000
+        const val BASE = 1_000L
+        const val MAX_TOLERANCE = 4
         const val PER_LINE = 10
-
-        /** Taux de réussite au hasard visé : il baisse de gare en gare, chute sur les niveaux corsés, remonte juste après. */
-        val STAGE_RATES = listOf(0.95 to 0.6, 0.6 to 0.35, 0.4 to 0.2, 0.25 to 0.1, 0.15 to 0.05, 0.08 to 0.02)
-
-        fun target(number: Int): Double {
-            val (high, low) = STAGE_RATES[Campaign.stage(number)]
-            val step = (number - 1) % Campaign.STAGE
-            return when {
-                Campaign.isHard(number) -> low * 0.6
-                step == Campaign.STAGE / 2 -> high
-                else -> high + (low - high) * step / (Campaign.STAGE - 1)
-            }
-        }
     }
 }

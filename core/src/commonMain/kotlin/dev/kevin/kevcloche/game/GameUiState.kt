@@ -2,12 +2,10 @@ package dev.kevin.kevcloche.game
 
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.Blocker
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.LossReason
+import dev.kevin.kevcloche.domain.model.CaseState
 import dev.kevin.kevcloche.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : une affaire de la campagne, ou l'affaire du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -18,7 +16,7 @@ sealed interface GameMode {
     ) : GameMode
 }
 
-/** Fenêtre affichée par-dessus le plateau (le plateau ne bouge jamais). */
+/** Fenêtre affichée par-dessus la photo (la photo ne bouge jamais). */
 sealed interface Overlay {
     data object None : Overlay
 
@@ -28,53 +26,76 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** Le menteur et la preuve, en une phrase. */
+        val verdict: String,
+        /** Affaires restantes avant le prochain coffre (campagne seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Quartier dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
-        /** Nouveauté qui arrive au niveau suivant. */
+        /** Nouveauté qui arrive à l'affaire suivante. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après l'affaire du jour, ou 0 en campagne. */
         val streak: Int,
     ) : Overlay
 
+    /** Fausse accusation : [reason] explique pourquoi ce témoin disait vrai. */
     data class Lost(
-        val reason: LossReason,
+        val reason: String,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+/** Ton du bandeau : une info, une bonne piste, ou un avertissement (toujours avec son symbole). */
+enum class Tone { INFO, GOOD, WARN }
+
+/** Une phrase de l'inspectrice dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
+data class Note(
+    val text: String,
+    val tone: Tone,
     val stamp: Int,
+)
+
+/** La carte d'un témoin : son nom, son initiale (sur son badge) et sa phrase. */
+data class WitnessCard(
+    val name: String,
+    val initial: Char,
+    val claim: String,
 )
 
 data class GameUiState(
     val mode: GameMode,
-    val game: GameState,
-    val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    val game: CaseState,
+    val witnesses: List<WitnessCard>,
+    val note: Note? = null,
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
+    /** Élément montré par la main du tutoriel. */
     val pointAt: Int? = null,
+    /** Témoin démasqué (tampon sur sa carte). */
+    val liar: Int? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la route, annoncée sous le plateau. */
+    /** Prochaine nouveauté de la campagne, annoncée sous la photo. */
     val upcoming: Feature? = null,
+    val canRetry: Boolean = false,
+    val canRestart: Boolean = false,
+    /** Étoiles encore possibles si l'enquête se résout maintenant. */
+    val stars: Int = 3,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Toucher un élément de la photo. */
+    data class ItemTapped(
+        val item: Int,
     ) : GameEvent
 
-    data object UndoClicked : GameEvent
+    /** Désigner un témoin comme menteur. */
+    data class WitnessTapped(
+        val witness: Int,
+    ) : GameEvent
 
     data object HintClicked : GameEvent
+
+    /** Reprendre juste avant une fausse accusation. */
+    data object RetryClicked : GameEvent
 
     data object RestartClicked : GameEvent
 
@@ -84,24 +105,27 @@ sealed interface GameEvent {
 
     data object HintDismissed : GameEvent
 
-    /** Gérés par l'écran (navigation) : niveau suivant et retour à l'accueil. */
+    /** Gérés par l'écran (navigation) : affaire suivante et retour à l'accueil. */
     data object NextClicked : GameEvent
 
     data object HomeClicked : GameEvent
 }
 
-/** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
-interface BoardFeedback {
-    fun exit()
+/** Sons et vibrations de l'enquête (fournis par l'appli, muets en test). */
+interface CaseFeedback {
+    fun appear()
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun found()
 
-    fun depart()
+    fun miss()
 
-    fun blocked()
+    fun stamp()
 
-    fun undo()
+    fun wrong()
+
+    fun needDetail()
+
+    fun retry()
 
     fun hint()
 
@@ -109,16 +133,20 @@ interface BoardFeedback {
 
     fun lose()
 
-    object Silent : BoardFeedback {
-        override fun exit() = Unit
+    object Silent : CaseFeedback {
+        override fun appear() = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun found() = Unit
 
-        override fun depart() = Unit
+        override fun miss() = Unit
 
-        override fun blocked() = Unit
+        override fun stamp() = Unit
 
-        override fun undo() = Unit
+        override fun wrong() = Unit
+
+        override fun needDetail() = Unit
+
+        override fun retry() = Unit
 
         override fun hint() = Unit
 

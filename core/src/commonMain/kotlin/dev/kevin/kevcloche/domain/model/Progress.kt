@@ -30,6 +30,8 @@ data class Progress(
     val run: SavedRun? = null,
     val daily: DailyProgress = DailyProgress(),
     val settings: GameSettings = GameSettings(),
+    /** Anomalies déjà trouvées au moins une fois : le cabinet des bizarreries. */
+    val seen: Set<Oddity> = emptySet(),
     /** Nombre d'écritures : sert à vérifier qu'une sauvegarde plus récente n'est pas écrasée. */
     val writes: Long = 0,
 ) {

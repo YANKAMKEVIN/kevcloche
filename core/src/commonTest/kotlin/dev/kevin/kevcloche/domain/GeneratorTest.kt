@@ -1,81 +1,144 @@
 package dev.kevin.kevcloche.domain
 
-import dev.kevin.kevcloche.BLOCKED_PAIR
-import dev.kevin.kevcloche.THREE_FREE
+import dev.kevin.kevcloche.domain.generator.CaseGenerator
+import dev.kevin.kevcloche.domain.generator.Cast
+import dev.kevin.kevcloche.domain.generator.Catalog
 import dev.kevin.kevcloche.domain.generator.Difficulty
 import dev.kevin.kevcloche.domain.generator.GenParams
-import dev.kevin.kevcloche.domain.generator.LevelGenerator
-import dev.kevin.kevcloche.domain.model.Dir
-import dev.kevin.kevcloche.domain.model.Level
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
+import dev.kevin.kevcloche.domain.generator.Kind
+import dev.kevin.kevcloche.domain.generator.Layout
+import dev.kevin.kevcloche.domain.generator.LieKind
+import dev.kevin.kevcloche.domain.generator.shuffle
+import dev.kevin.kevcloche.domain.model.Facts
+import dev.kevin.kevcloche.domain.model.Person
+import dev.kevin.kevcloche.domain.model.Quarter
+import dev.kevin.kevcloche.domain.model.Sky
+import dev.kevin.kevcloche.domain.model.TopicKind
+import dev.kevin.kevcloche.domain.model.Zone
 import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.solver.Verifier
+import dev.kevin.kit.random.Mulberry32
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
-import kotlin.test.assertNull
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class GeneratorTest {
-    private val params = GenParams(6, 6, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.3, stalls = 2, minLayers = 2)
+    private val all = LieKind.entries.toSet()
 
     @Test
-    fun `meme graine meme niveau`() {
-        assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
-        assertNotEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 43))
+    fun `meme graine, meme affaire`() {
+        val p = GenParams(Quarter.PORT, walls = 3, grounds = 3, lies = all, unlocked = all, passerby = true)
+        assertEquals(CaseGenerator.generate(p, 42), CaseGenerator.generate(p, 42))
+        assertTrue(CaseGenerator.generate(p, 42) != CaseGenerator.generate(p, 43))
     }
 
     @Test
-    fun `les niveaux generes sont coherents et gagnables`() {
-        for (seed in 1L..60L) {
-            val level = LevelGenerator.generate(params, seed)
-            assertNull(Rules.validate(level), "graine $seed")
-            assertEquals(params.buses, level.buses.size)
-            assertEquals(params.stalls, level.blocks.size)
-            assertEquals(params.dests, level.dests.size)
-            assertTrue(LevelGenerator.layers(level) >= 1)
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "graine $seed")
+    fun `chaque affaire generee est juste, dans tous les quartiers et tous les reglages`() {
+        for (quarter in Quarter.entries) {
+            for (size in 0..Layout.SLOTS) {
+                val p = GenParams(quarter, walls = size, grounds = Layout.SLOTS - size, lies = all, unlocked = all, subtle = size % 2 == 0)
+                repeat(SAMPLES) { seed ->
+                    val case = CaseGenerator.generate(p, seed * 31L + size)
+                    assertIs<Verdict.Unique>(Verifier.verify(case), "$quarter $size $seed")
+                    assertTrue(Difficulty.score(case) > 0)
+                }
+            }
         }
     }
 
     @Test
-    fun `le mystere et le nombre de places suivent les parametres`() {
-        val level = LevelGenerator.generate(params.copy(mystery = true, slots = 5, window = 5), 3)
-        assertTrue(level.mystery)
-        assertEquals(5, level.slots)
+    fun `le mensonge respecte la famille demandee`() {
+        for (kind in LieKind.entries) {
+            val p = GenParams(Quarter.MARIAGE, walls = 2, grounds = 2, lies = setOf(kind), unlocked = all)
+            repeat(SAMPLES) { seed ->
+                val case = CaseGenerator.generate(p, seed.toLong())
+                val s = checkNotNull(Verifier.solve(case))
+                val lie = case.witnesses[s.liar].claim
+                val ok =
+                    when (kind) {
+                        LieKind.SCENE -> lie.topic.kind == TopicKind.SCENE
+                        LieKind.COUNT -> lie.topic.kind == TopicKind.COUNT
+                        LieKind.PERSON -> lie.person == s.liar
+                        LieKind.HEARSAY -> lie.topic.personal && lie.person != s.liar
+                    }
+                assertTrue(ok, "$kind : $lie")
+            }
+        }
     }
 
     @Test
-    fun `les parametres impossibles sont refuses`() {
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(window = 9), 1) }
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(dests = 0), 1) }
-        assertFailsWith<IllegalStateException> { LevelGenerator.generate(params.copy(width = 3, height = 3, buses = 12), 1) }
+    fun `sans les familles debloquees, ni quantites ni phrases sur les gens`() {
+        val p = GenParams(Quarter.MARCHE, walls = 4, grounds = 4)
+        repeat(SAMPLES * 2) { seed ->
+            val case = CaseGenerator.generate(p, seed.toLong())
+            assertTrue(case.items.none { item -> item.reveals().any { it.topic.kind == TopicKind.COUNT } })
+            assertTrue(case.witnesses.none { it.claim.topic.personal })
+            assertEquals(3, case.items.count { it is Person })
+        }
     }
 
     @Test
-    fun `les couches comptent les vagues de sortie`() {
-        assertEquals(2, LevelGenerator.layers(BLOCKED_PAIR))
-        assertEquals(1, LevelGenerator.layers(THREE_FREE))
-        assertEquals(0, LevelGenerator.layers(Level(3, 3, emptyList(), emptyList(), 2)))
-        val faceToFace =
-            BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], BLOCKED_PAIR.buses[1].copy(x = 2, y = 2, dir = Dir.W)))
-        assertEquals(0, LevelGenerator.layers(faceToFace))
+    fun `la photo a son ciel, ses cloches, son passant, et la nuit au quartier de nuit`() {
+        val p = GenParams(Quarter.NUIT, walls = 4, grounds = 4, passerby = true, unlocked = all)
+        repeat(SAMPLES) { seed ->
+            val case = CaseGenerator.generate(p, seed.toLong())
+            assertTrue((case.items.first() as Sky).night)
+            assertEquals(1, case.items.count { it is Person && it.witness == Facts.NOBODY })
+            assertTrue(case.items.size >= 1 + 3 + 4)
+        }
+        val single = CaseGenerator.generate(GenParams(Quarter.MARCHE, 1, 1, witnesses = 1), 5)
+        assertEquals(1, single.witnesses.size)
     }
 
     @Test
-    fun `rejouer une suite de coups dit si elle gagne`() {
-        assertTrue(LevelGenerator.replays(THREE_FREE, listOf(2, 1, 0)))
-        assertFalse(LevelGenerator.replays(THREE_FREE, listOf(0, 1, 2)))
-        assertFalse(LevelGenerator.replays(BLOCKED_PAIR, listOf(0)))
+    fun `un reglage impossible echoue clairement`() {
+        // Aucun objet, aucune phrase sur les gens, et un mensonge qui ne peut être qu'une quantité.
+        val p = GenParams(Quarter.MARCHE, walls = 0, grounds = 0, lies = setOf(LieKind.COUNT))
+        assertFailsWith<IllegalStateException> { CaseGenerator.generate(p, 1) }
     }
 
     @Test
-    fun `le taux de reussite au hasard distingue facile et difficile`() {
-        assertEquals(1.0, Difficulty.randomWinRate(BLOCKED_PAIR, 50, 1))
-        val rate = Difficulty.randomWinRate(THREE_FREE, 600, 1)
-        // Quatre des six ordres gagnent ; les deux autres remplissent le quai avant le Marché.
-        assertTrue(rate in 0.58..0.75, "taux $rate")
+    fun `les places ne se chevauchent jamais et restent assez grandes`() {
+        val rng = Mulberry32(9)
+        repeat(SAMPLES) {
+            val boxes = Zone.entries.flatMap { Layout.slots(it, rng) }
+            boxes.forEach { assertTrue(it.w >= Verifier.MIN_TARGET && it.h >= Verifier.MIN_TARGET) }
+            for (i in boxes.indices) for (j in i + 1 until boxes.size) assertTrue(!boxes[i].overlaps(boxes[j]))
+        }
+        assertEquals(Layout.SKY, Layout.at(Zone.SKY, 0))
+    }
+
+    @Test
+    fun `chaque quartier a de quoi remplir ses facades et son sol`() {
+        Quarter.entries.forEach { q ->
+            val kinds = Catalog.kinds(q)
+            assertTrue(kinds.count { it.zone == Zone.WALL } >= 3, "$q façades")
+            assertTrue(kinds.count { it.zone == Zone.GROUND } >= 3, "$q sol")
+            assertEquals(kinds.size, kinds.toSet().size)
+        }
+        assertTrue(Kind.entries.all { k -> Quarter.entries.any { k in Catalog.kinds(it) } })
+    }
+
+    @Test
+    fun `les prenoms tires ont des initiales differentes`() {
+        val rng = Mulberry32(3)
+        repeat(SAMPLES) {
+            val names = Cast.names(3, rng)
+            assertEquals(3, names.map { it.first.first() }.toSet().size)
+        }
+        assertEquals(
+            Cast.NAMES.size,
+            Cast.NAMES
+                .map { it.first }
+                .toSet()
+                .size,
+        )
+        assertEquals(listOf(1, 2, 3), shuffle(listOf(1, 2, 3), Mulberry32(1)).sorted())
+    }
+
+    private companion object {
+        const val SAMPLES = 40
     }
 }

@@ -38,10 +38,15 @@ object Dimens {
     val stamp = 64.dp
     val progressBar = 14.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Carte de témoin : une cible franche, au-delà des 44 dp. */
+    val witnessCard = 56.dp
+    val badge = 38.dp
+    val messageStrip = 72.dp
+    val starSmall = 16.dp
 }

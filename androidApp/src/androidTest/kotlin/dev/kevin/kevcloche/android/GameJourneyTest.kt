@@ -12,11 +12,8 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevcloche.domain.campaign.Campaign
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.MoveResult
-import dev.kevin.kevcloche.domain.model.Status
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
+import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.solver.Verifier
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -26,8 +23,9 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Parcours complet sur un vrai Android : accueil, premier niveau gagné en un geste, niveaux suivants,
- * minibus bloqué, échec annulé, retour système (pause), reprise après fermeture, carnet et réglages.
+ * Parcours complet sur un vrai Android : accueil, première affaire gagnée en un geste, affaires
+ * suivantes, accusation sans preuve, fausse accusation reprise, retour système (pause), reprise après
+ * fermeture, indice, carnet et réglages.
  * Mesure le temps jusqu'au premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
 @RunWith(AndroidJUnit4::class)
@@ -73,69 +71,65 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
+    private fun answer(number: Int): Verdict.Unique = checkNotNull(Verifier.solve(Campaign.level(number)))
+
+    /** Résout l'affaire : le détail qui cloche (s'il n'est pas déjà entouré), puis le menteur. */
     private fun win(number: Int) {
-        Solver.solve(Rules.initial(Campaign.level(number))).moves.forEach { rule.tap("bus-$it") }
+        val case = Campaign.level(number)
+        val a = answer(number)
+        if (!case.given) rule.tap("detail-${a.key}")
+        if (case.witnesses.size > 1) rule.tap("cloche-${a.liar}")
         rule.waitTag("victoire")
     }
 
-    private fun losingLine(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (state.status == Status.LOST) return emptyList()
-        if (depth == 0 || state.status != Status.PLAYING) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            losingLine(next, depth - 1)?.let { return listOf(id) + it }
-        }
-        return null
+    private fun next() {
+        rule.tap("suivant")
+        rule.waitGone("victoire")
     }
 
     @Test
-    fun deLAccueilAuSixiemeNiveau() {
-        // Premier geste : accueil, un bouton, le plateau. Moins de dix secondes, deux écrans.
+    fun deLAccueilALaSixiemeAffaire() {
+        // Premier geste : accueil, un bouton, la photo. Moins de dix secondes, deux écrans.
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
         rule.tap("jouer")
-        rule.waitTag("bus-0")
+        val key = answer(1).key
+        rule.waitTag("detail-$key")
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
-        capture("02-niveau-1")
-        rule.tap("bus-0")
+        capture("02-affaire-1")
+        rule.tap("detail-$key")
         rule.waitTag("victoire")
         capture("03-victoire")
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        next()
 
-        // Niveau 2 : toucher un minibus bloqué l'explique.
-        val two = Rules.initial(Campaign.level(2))
-        rule.tap("bus-${two.level.buses.first { !Rules.canExit(two, it.id) }.id}")
-        capture("04-bloque")
+        // Affaire 2 : le détail est entouré, on désigne le menteur.
+        capture("04-detail-donne")
         win(2)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
-        win(LAST_LESSON - 1)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
-        capture("05-niveau-4")
+        next()
+        // Affaire 3 : accuser sans preuve, le carnet de l'inspectrice explique quoi faire.
+        rule.tap("cloche-${answer(3).liar}")
+        capture("05-sans-preuve")
+        win(3)
+        next()
         win(LAST_LESSON)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        next()
 
-        // Niveau 5 : échec, expliqué, annulé d'un toucher.
-        checkNotNull(losingLine(Rules.initial(Campaign.level(LOSS_LEVEL)), LOSS_DEPTH)).forEach { rule.tap("bus-$it") }
+        // Affaire 5 : fausse accusation, expliquée, reprise d'un toucher.
+        val five = answer(WRONG_CASE)
+        rule.tap("detail-${five.key}")
+        rule.tap("cloche-${(five.liar + 1) % Campaign.level(WRONG_CASE).witnesses.size}")
         rule.waitTag("echec")
         capture("06-echec")
         rule.tap("annuler-dernier")
         rule.waitGone("echec")
-        rule.tap("recommencer")
-        win(LOSS_LEVEL)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        rule.tap("cloche-${five.liar}")
+        rule.waitTag("victoire")
+        next()
 
-        // Niveau 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
-        val six = Solver.solve(Rules.initial(Campaign.level(LOSS_LEVEL + 1))).moves
-        rule.tap("bus-${six.first()}")
+        // Affaire 6 : le détail trouvé, retour système (pause), puis l'appli se ferme et reprend l'enquête.
+        val six = answer(WRONG_CASE + 1)
+        rule.tap("detail-${six.key}")
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("07-pause")
@@ -146,14 +140,14 @@ class GameJourneyTest {
         rule.waitTag("ecran-accueil")
         rule.tap("jouer")
         rule.waitTag("ecran-partie")
-        assertTrue("La partie en cours a repris", !rule.exists("bus-${six.first()}"))
-        capture("09-reprise")
-        six.drop(1).forEach { rule.tap("bus-$it") }
+        rule.tap("indice")
+        capture("09-reprise-indice")
+        rule.tap("cloche-${six.liar}")
         rule.waitTag("victoire")
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
 
-        // Carnet de route et réglages.
+        // Carnet d'enquêtes et réglages.
         rule.tap("carnet")
         rule.waitTag("ecran-carnet")
         capture("10-carnet")
@@ -171,7 +165,6 @@ class GameJourneyTest {
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
         const val LAST_LESSON = 4
-        const val LOSS_LEVEL = 5
-        const val LOSS_DEPTH = 8
+        const val WRONG_CASE = 5
     }
 }

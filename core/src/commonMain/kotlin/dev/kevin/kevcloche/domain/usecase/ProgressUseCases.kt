@@ -2,6 +2,7 @@ package dev.kevin.kevcloche.domain.usecase
 
 import dev.kevin.kevcloche.domain.campaign.Daily
 import dev.kevin.kevcloche.domain.model.GameSettings
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.repository.Calendar
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
@@ -18,7 +19,7 @@ class ObserveProgressUseCase(
 class SaveRunUseCase(
     private val repository: ProgressRepository,
 ) {
-    operator fun invoke(run: SavedRun?): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r.moves.isNotEmpty() }) }
+    operator fun invoke(run: SavedRun?): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r != SavedRun() }) }
 }
 
 /** Garde la partie en cours du départ du jour. */
@@ -30,7 +31,7 @@ class SaveDailyRunUseCase(
         run: SavedRun?,
     ): Boolean =
         repository.update {
-            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r.moves.isNotEmpty() }))
+            it.copy(daily = it.daily.copy(runDay = day, run = run?.takeIf { r -> r != SavedRun() }))
         }
 }
 
@@ -61,6 +62,15 @@ class RecordDailyWinUseCase(
             val streak = Daily.nextStreak(day, d.lastWin, d.streak)
             p.copy(daily = d.copy(run = null, runDay = day, lastWin = day, streak = streak, bestStreak = maxOf(d.bestStreak, streak)))
         }
+}
+
+/** Une anomalie trouvée rejoint le cabinet des bizarreries (une fois pour toutes). */
+class RecordSeenUseCase(
+    private val repository: ProgressRepository,
+) {
+    operator fun invoke(oddity: Oddity): Boolean =
+        repository.progress.value.seen
+            .contains(oddity) || repository.update { it.copy(seen = it.seen + oddity) }
 }
 
 class UpdateSettingsUseCase(

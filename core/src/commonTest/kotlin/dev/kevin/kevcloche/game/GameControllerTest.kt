@@ -5,27 +5,22 @@ import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.campaign.Daily
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.Blocker
 import dev.kevin.kevcloche.domain.model.DailyProgress
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.LossReason
 import dev.kevin.kevcloche.domain.model.MoveResult
 import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.model.Status
 import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.session.Hint
+import dev.kevin.kevcloche.domain.session.HintStep
 import dev.kevin.kevcloche.domain.session.SavedRun
-import dev.kevin.kevcloche.domain.solver.Solver
-import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.solver.Verifier
+import dev.kevin.kevcloche.domain.text.Explain
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveRunUseCase
-import dev.kevin.kevcloche.scene.BusPhase
 import dev.kevin.kevcloche.scene.Timing
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
@@ -39,18 +34,22 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Enregistre les sons demandés, dans l'ordre. */
-private class RecordingFeedback : BoardFeedback {
+private class RecordingFeedback : CaseFeedback {
     val log = ArrayList<String>()
 
-    override fun exit() = log.add("exit").let { }
+    override fun appear() = log.add("appear").let { }
 
-    override fun hop(step: Int) = log.add("hop$step").let { }
+    override fun found() = log.add("found").let { }
 
-    override fun depart() = log.add("depart").let { }
+    override fun miss() = log.add("miss").let { }
 
-    override fun blocked() = log.add("blocked").let { }
+    override fun stamp() = log.add("stamp").let { }
 
-    override fun undo() = log.add("undo").let { }
+    override fun wrong() = log.add("wrong").let { }
+
+    override fun needDetail() = log.add("need").let { }
+
+    override fun retry() = log.add("retry").let { }
 
     override fun hint() = log.add("hint").let { }
 
@@ -62,6 +61,12 @@ private class RecordingFeedback : BoardFeedback {
 @OptIn(ExperimentalCoroutinesApi::class)
 class GameControllerTest {
     private val feedback = RecordingFeedback()
+    private val three = Campaign.level(3)
+    private val answer = checkNotNull(Verifier.solve(three))
+    private val innocent = (answer.liar + 1) % 3
+
+    /** Un élément qui ne contredit personne. */
+    private val beside = three.items.indices.first { Rules.inspect(Rules.initial(three), it) is MoveResult.Missed }
 
     private fun TestScope.controller(
         mode: GameMode,
@@ -78,285 +83,210 @@ class GameControllerTest {
                 feedback,
                 timing,
                 clock = { currentTime },
-                solver = StandardTestDispatcher(testScheduler),
             )
         return GameController(mode, deps, backgroundScope).also { settle() }
     }
 
-    /** Laisse passer assez de temps pour toutes les animations et recherches (y compris en tâche de fond). */
     private fun TestScope.settle() {
         advanceTimeBy(60_000)
         runCurrent()
     }
 
-    private fun TestScope.tap(
+    private fun TestScope.send(
         c: GameController,
-        vararg ids: Int,
+        vararg events: GameEvent,
     ) {
-        ids.forEach { c.onEvent(GameEvent.BusTapped(it)) }
+        events.forEach { c.onEvent(it) }
         settle()
     }
 
     @Test
-    fun `le premier niveau montre le minibus a toucher et se gagne en un geste`() =
+    fun `la premiere affaire montre le detail et se gagne en un geste`() =
         runTest {
             val repo = FakeProgressRepository()
             val c = controller(GameMode.Route(1), repo)
-            assertEquals(Lesson.TAP, c.state.value.lesson)
-            assertEquals(0, c.state.value.pointAt)
-            assertEquals(Feature.LONG_BUS, c.state.value.upcoming)
-            tap(c, 0)
+            val key = Rules.contradictions(c.case).single().first
+            assertEquals(Lesson.TAP_DETAIL, c.state.value.lesson)
+            assertEquals(key, c.state.value.pointAt)
+            assertEquals(Feature.COUNTING, c.state.value.upcoming)
+            assertEquals(
+                "Awa",
+                c.state.value.witnesses
+                    .single()
+                    .name,
+            )
+            send(c, GameEvent.ItemTapped(key))
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(9, won.toChest)
             assertEquals(-1, won.chest)
+            assertTrue(won.verdict.startsWith("Awa a menti."))
+            assertEquals(0, c.state.value.liar)
+            assertNull(c.state.value.pointAt)
             assertEquals(2, repo.progress.value.level)
             assertNull(repo.progress.value.run)
-            assertEquals(listOf("exit", "hop0", "hop1", "hop2", "hop3", "depart", "win"), feedback.log)
+            assertEquals(listOf("appear", "found", "stamp", "win"), feedback.log)
         }
 
     @Test
-    fun `un minibus bloque le dit et rien ne change`() =
+    fun `toucher a cote explique, trouver puis accuser gagne`() =
         runTest {
-            val c = controller(GameMode.Route(2))
-            assertEquals(1, c.state.value.pointAt)
-            tap(c, 0)
-            assertEquals(BlockedTap(0, Blocker.ByBus(1), 1), c.state.value.blocked)
-            tap(c, 0)
+            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
+            val c = controller(GameMode.Route(3), repo)
+            send(c, GameEvent.WitnessTapped(answer.liar))
             assertEquals(
-                2,
-                c.state.value.blocked
-                    ?.stamp,
+                Explain.NEED_DETAIL,
+                c.state.value.note
+                    ?.text,
             )
-            assertEquals(listOf("blocked", "blocked"), feedback.log)
-            assertFalse(c.state.value.canUndo)
-            tap(c, 1)
-            assertNull(c.state.value.blocked)
-            assertEquals(0, c.state.value.pointAt)
-        }
-
-    @Test
-    fun `chaque coup est sauvegarde et la partie reprend`() =
-        runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
-            val c = controller(GameMode.Route(3), repo)
-            tap(c, 2)
-            assertEquals(SavedRun(listOf(2)), repo.progress.value.run)
-            val again = controller(GameMode.Route(3), repo)
-            assertEquals(4, again.state.value.game.served)
-            assertTrue(again.state.value.canUndo)
-            assertEquals(BusPhase.GONE, again.scene.busPose(2, 0).phase)
-        }
-
-    @Test
-    fun `la partie en cours d'un autre niveau n'est pas reprise`() =
-        runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3), run = SavedRun(listOf(0))))
-            val c = controller(GameMode.Route(2), repo)
-            assertEquals(0, c.state.value.game.served)
-            assertTrue(
-                c.state.value.game
-                    .inYard(0),
+            send(c, GameEvent.ItemTapped(beside))
+            assertEquals(
+                Tone.WARN,
+                c.state.value.note
+                    ?.tone,
             )
+            assertEquals(1, c.state.value.game.misses)
+            assertEquals(2, c.state.value.stars)
+            assertTrue(c.state.value.canRestart)
+            send(c, GameEvent.ItemTapped(answer.key))
+            assertEquals(
+                Tone.GOOD,
+                c.state.value.note
+                    ?.tone,
+            )
+            assertEquals(
+                listOf(beside, answer.key),
+                repo.progress.value.run
+                    ?.moves,
+            )
+            send(c, GameEvent.WitnessTapped(answer.liar))
+            assertEquals(2, assertIs<Overlay.Won>(c.state.value.overlay).stars)
+            assertEquals(listOf(3, 3, 2), repo.progress.value.stars)
+            assertEquals(listOf("appear", "need", "miss", "found", "stamp", "win"), feedback.log)
         }
 
     @Test
-    fun `un echec s'affiche puis s'annule gratuitement`() =
+    fun `accuser a tort explique, puis se reprend en un toucher`() =
         runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
+            val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
-            tap(c, 0, 1)
-            assertEquals(Overlay.Lost(LossReason.QUAY_FULL), c.state.value.overlay)
-            assertEquals("lose", feedback.log.last())
-            // Les touchers sous la fenêtre sont ignorés.
-            tap(c, 2)
+            send(c, GameEvent.ItemTapped(answer.key), GameEvent.WitnessTapped(innocent))
+            val lost = assertIs<Overlay.Lost>(c.state.value.overlay)
+            assertEquals(Explain.wrong(three, answer.key, innocent), lost.reason)
             assertEquals(Status.LOST, c.state.value.game.status)
-            c.onEvent(GameEvent.UndoClicked)
-            settle()
+            assertTrue(c.state.value.canRetry)
+            assertTrue(feedback.log.containsAll(listOf("wrong", "lose")))
+            // Une enquête perdue reprend sur son échec à la réouverture.
+            assertIs<Overlay.Lost>(controller(GameMode.Route(3), repo).state.value.overlay)
+            send(c, GameEvent.RetryClicked)
             assertEquals(Overlay.None, c.state.value.overlay)
-            assertEquals(Status.PLAYING, c.state.value.game.status)
-            assertEquals(SavedRun(listOf(0), undos = 1), repo.progress.value.run)
-            tap(c, 2, 1)
+            assertEquals(answer.key, c.state.value.game.found)
+            assertEquals(
+                1,
+                repo.progress.value.run
+                    ?.retries,
+            )
+            send(c, GameEvent.WitnessTapped(answer.liar))
             assertEquals(2, assertIs<Overlay.Won>(c.state.value.overlay).stars)
         }
 
     @Test
-    fun `une partie perdue sauvegardee se rouvre sur l'echec`() =
+    fun `les indices avancent, la loupe se pose, recommencer efface tout`() =
         runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3), run = SavedRun(listOf(0, 1))))
+            val repo = FakeProgressRepository(Progress(level = 3))
             val c = controller(GameMode.Route(3), repo)
-            assertEquals(Overlay.Lost(LossReason.QUAY_FULL), c.state.value.overlay)
-            c.onEvent(GameEvent.RestartClicked)
-            settle()
-            assertEquals(Overlay.None, c.state.value.overlay)
-            assertNull(repo.progress.value.run)
-            assertEquals(0, c.state.value.game.served)
-        }
-
-    @Test
-    fun `une impasse est signalee des qu'elle se cree`() =
-        runTest {
-            val (number, path) = (20..40).firstNotNullOf { n -> deadPath(Rules.initial(Campaign.level(n)), 3)?.let { n to it } }
-            val repo = FakeProgressRepository(Progress(level = number, stars = List(number - 1) { 3 }))
-            val c = controller(GameMode.Route(number), repo)
-            assertFalse(c.state.value.deadEnd)
-            tap(c, *path.dropLast(1).toIntArray())
-            assertFalse(c.state.value.deadEnd)
-            tap(c, path.last())
-            assertEquals(Status.PLAYING, c.state.value.game.status)
-            assertTrue(c.state.value.deadEnd)
-            c.onEvent(GameEvent.HintClicked)
-            settle()
-            assertEquals(Hint.Undo, c.state.value.hint)
-            c.onEvent(GameEvent.UndoClicked)
-            settle()
-            assertFalse(c.state.value.deadEnd)
-            assertNull(c.state.value.hint)
-        }
-
-    /** Suite de coups (au plus [depth]) dont le dernier laisse la partie en cours mais ingagnable. */
-    private fun deadPath(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (depth == 0) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            if (next.status != Status.PLAYING) continue
-            if (Solver.solve(next).verdict == Verdict.DEAD) return listOf(id)
-            deadPath(next, depth - 1)?.let { return listOf(id) + it }
-        }
-        return null
-    }
-
-    @Test
-    fun `l'indice montre un minibus se compte et s'efface au coup suivant`() =
-        runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
-            val c = controller(GameMode.Route(3), repo)
-            c.onEvent(GameEvent.HintClicked)
-            settle()
-            val hint = assertIs<Hint.Play>(c.state.value.hint)
-            assertEquals(2, hint.busId)
-            c.onEvent(GameEvent.HintDismissed)
-            assertNull(c.state.value.hint)
-            c.onEvent(GameEvent.HintClicked)
-            settle()
-            tap(c, 2)
+            assertEquals(3, c.state.value.stars)
+            send(c, GameEvent.HintClicked)
+            assertEquals(
+                HintStep.METHOD,
+                c.state.value.hint
+                    ?.step,
+            )
+            assertEquals(1, c.state.value.stars)
+            send(c, GameEvent.HintClicked)
+            assertEquals(
+                answer.key,
+                c.state.value.hint
+                    ?.focus,
+            )
+            send(c, GameEvent.HintDismissed)
             assertNull(c.state.value.hint)
             assertEquals(
                 2,
                 repo.progress.value.run
                     ?.hints,
             )
-            tap(c, 1, 0)
-            assertEquals(1, assertIs<Overlay.Won>(c.state.value.overlay).stars)
-            assertEquals(listOf(3, 3, 1), repo.progress.value.stars)
+            send(c, GameEvent.ItemTapped(answer.key), GameEvent.RestartClicked)
+            assertNull(c.state.value.game.found)
+            assertFalse(c.state.value.canRestart)
+            assertNull(repo.progress.value.run)
+            send(c, GameEvent.ItemTapped(answer.key), GameEvent.WitnessTapped(answer.liar))
+            assertEquals(3, assertIs<Overlay.Won>(c.state.value.overlay).stars)
         }
 
     @Test
-    fun `la pause s'ouvre et se referme sans toucher au plateau`() =
+    fun `la pause bloque les gestes`() =
         runTest {
-            val c = controller(GameMode.Route(2))
-            c.onEvent(GameEvent.PauseClicked)
+            val c = controller(GameMode.Route(3), FakeProgressRepository(Progress(level = 3)))
+            send(c, GameEvent.PauseClicked, GameEvent.ItemTapped(answer.key), GameEvent.WitnessTapped(0), GameEvent.HintClicked)
             assertEquals(Overlay.Pause, c.state.value.overlay)
-            tap(c, 1)
-            assertTrue(
-                c.state.value.game
-                    .inYard(1),
-            )
-            c.onEvent(GameEvent.HintClicked)
-            settle()
-            assertNull(c.state.value.hint)
-            c.onEvent(GameEvent.ResumeClicked)
-            assertEquals(Overlay.None, c.state.value.overlay)
-            c.onEvent(GameEvent.ResumeClicked)
-            c.onEvent(GameEvent.NextClicked)
-            c.onEvent(GameEvent.HomeClicked)
+            assertNull(c.state.value.game.found)
+            send(c, GameEvent.ResumeClicked, GameEvent.ResumeClicked, GameEvent.NextClicked, GameEvent.HomeClicked, GameEvent.RetryClicked)
             assertEquals(Overlay.None, c.state.value.overlay)
         }
 
     @Test
-    fun `le dixieme niveau ouvre le coffre et annonce la nouveaute`() =
+    fun `l'issue attend la fin des animations`() =
+        runTest {
+            val timing = Timing()
+            val c = controller(GameMode.Route(3), FakeProgressRepository(Progress(level = 3)), timing)
+            c.onEvent(GameEvent.ItemTapped(answer.key))
+            c.onEvent(GameEvent.WitnessTapped(answer.liar))
+            runCurrent()
+            assertEquals(Overlay.None, c.state.value.overlay)
+            assertTrue(c.scene.animating(currentTime))
+            advanceTimeBy(timing.ringMs + timing.stampMs + 1)
+            runCurrent()
+            assertIs<Overlay.Won>(c.state.value.overlay)
+        }
+
+    @Test
+    fun `le coffre s'ouvre a la dixieme affaire, la nouveaute s'annonce`() =
         runTest {
             val repo = FakeProgressRepository(Progress(level = 10, stars = List(9) { 3 }))
             val c = controller(GameMode.Route(10), repo)
-            assertNull(c.state.value.lesson)
-            tap(c, *Solver.solve(c.state.value.game).moves.toIntArray())
+            val s = checkNotNull(Verifier.solve(c.case))
+            send(c, GameEvent.ItemTapped(s.key), GameEvent.WitnessTapped(s.liar))
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(0, won.chest)
             assertEquals(0, won.toChest)
-            assertEquals(Feature.LONG_BUS, won.unlocks)
-            assertEquals(11, repo.progress.value.level)
+            assertEquals(Feature.COUNTING, won.unlocks)
         }
 
     @Test
-    fun `apres la route il n'y a plus de coffre ni de nouveaute`() =
+    fun `l'affaire du jour se sauvegarde a part et fait la serie`() =
         runTest {
-            val repo = FakeProgressRepository(Progress(level = 70, stars = List(69) { 1 }))
-            val c = controller(GameMode.Route(70), repo)
-            assertNull(c.state.value.upcoming)
-            tap(c, *Solver.solve(c.state.value.game).moves.toIntArray())
-            val won = assertIs<Overlay.Won>(c.state.value.overlay)
-            assertEquals(-1, won.chest)
-            assertEquals(0, won.toChest)
-        }
-
-    @Test
-    fun `le depart du jour garde sa partie et fait avancer la serie`() =
-        runTest {
-            val day = 20_800L
-            val repo = FakeProgressRepository(Progress(daily = DailyProgress(lastWin = day - 1, streak = 2, bestStreak = 2)))
+            val day = 20_500L
+            val repo = FakeProgressRepository(Progress(daily = DailyProgress(lastWin = day - 1, streak = 4)))
             val c = controller(GameMode.Daily(day), repo)
             assertNull(c.state.value.lesson)
             assertNull(c.state.value.upcoming)
-            val moves = Solver.solve(Rules.initial(Daily.level(day))).moves
-            tap(c, moves.first())
+            val s = checkNotNull(Verifier.solve(Daily.level(day)))
+            send(c, GameEvent.ItemTapped(s.key))
             assertEquals(day, repo.progress.value.daily.runDay)
-            assertEquals(SavedRun(listOf(moves.first())), repo.progress.value.daily.run)
-            val again = controller(GameMode.Daily(day), repo)
-            assertTrue(again.state.value.canUndo)
-            tap(again, *moves.drop(1).toIntArray())
-            val won = assertIs<Overlay.Won>(again.state.value.overlay)
-            assertEquals(3, won.streak)
-            assertEquals(3, repo.progress.value.daily.streak)
-            assertNull(repo.progress.value.daily.run)
-            assertEquals(1, repo.progress.value.level)
-            // La partie d'hier n'est pas reprise aujourd'hui.
-            val stale = FakeProgressRepository(Progress(daily = DailyProgress(runDay = day - 1, run = SavedRun(listOf(moves.first())))))
-            assertFalse(controller(GameMode.Daily(day), stale).state.value.canUndo)
-        }
-
-    @Test
-    fun `la victoire attend la fin des animations et les sons suivent la scene`() =
-        runTest {
-            val c = controller(GameMode.Route(1), timing = Timing())
-            c.onEvent(GameEvent.BusTapped(0))
-            advanceTimeBy(100)
-            assertEquals(Status.WON, c.state.value.game.status)
-            assertEquals(Overlay.None, c.state.value.overlay)
-            assertEquals(listOf("exit"), feedback.log)
-            assertTrue(c.scene.animating(currentTime))
-            advanceTimeBy(c.scene.settleAt - currentTime - 1)
-            assertEquals(Overlay.None, c.state.value.overlay)
-            advanceTimeBy(2)
-            runCurrent()
-            assertIs<Overlay.Won>(c.state.value.overlay)
-            assertEquals("win", feedback.log.last())
-        }
-
-    @Test
-    fun `annuler pendant l'animation d'un echec annule aussi la fenetre`() =
-        runTest {
-            val repo = FakeProgressRepository(Progress(level = 3, stars = listOf(3, 3)))
-            val c = controller(GameMode.Route(3), repo, Timing())
-            c.onEvent(GameEvent.BusTapped(0))
-            c.onEvent(GameEvent.BusTapped(1))
-            advanceTimeBy(50)
-            c.onEvent(GameEvent.UndoClicked)
-            settle()
-            assertEquals(Overlay.None, c.state.value.overlay)
-            assertFalse("lose" in feedback.log)
-            assertEquals("undo", feedback.log.last())
+            assertEquals(
+                listOf(s.key),
+                repo.progress.value.daily.run
+                    ?.moves,
+            )
+            assertEquals(
+                s.key,
+                controller(GameMode.Daily(day), repo)
+                    .state.value.game.found,
+            )
+            send(c, GameEvent.WitnessTapped(s.liar))
+            val won = assertIs<Overlay.Won>(c.state.value.overlay)
+            assertEquals(5, won.streak)
+            assertEquals(-1, won.chest)
         }
 }

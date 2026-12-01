@@ -28,7 +28,7 @@ dependencyResolutionManagement {
  * Modules
  *  - kit:core     socle réutilisable par tous les jeux, Kotlin pur (hasard reproductible, sauvegarde versionnée, pile d'écrans)
  *  - kit:ui       socle réutilisable, Compose Multiplatform (vibrations, sons, stockage, retour, veille, composants)
- *  - core         le jeu en Kotlin pur : domaine (règles, solveur, générateur, campagne) et données (sauvegarde)
+ *  - core         le jeu en Kotlin pur : domaine (règles, vérificateur, générateur d’affaires, campagne) et données (sauvegarde)
  *  - composeApp   le jeu à l'écran : présentation (ViewModels) et interface Compose, partagée Android + iOS
  *  - androidApp   l'appli Android (coquille fine autour de composeApp)
  *  - iosApp       (hors Gradle) l'appli iOS : projet Xcode généré par XcodeGen, coquille SwiftUI fine
