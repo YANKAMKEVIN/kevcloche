@@ -1,24 +1,14 @@
 package dev.kevin.kevcloche
 
-import dev.kevin.kevcloche.domain.generator.Layout
-import dev.kevin.kevcloche.domain.model.Case
-import dev.kevin.kevcloche.domain.model.Clock
-import dev.kevin.kevcloche.domain.model.Fact
-import dev.kevin.kevcloche.domain.model.Facts
-import dev.kevin.kevcloche.domain.model.Gender
-import dev.kevin.kevcloche.domain.model.Held
-import dev.kevin.kevcloche.domain.model.Item
-import dev.kevin.kevcloche.domain.model.Look
-import dev.kevin.kevcloche.domain.model.Moto
-import dev.kevin.kevcloche.domain.model.Person
+import dev.kevin.kevcloche.domain.model.Box
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
+import dev.kevin.kevcloche.domain.model.Prop
+import dev.kevin.kevcloche.domain.model.PropKind
 import dev.kevin.kevcloche.domain.model.Quarter
-import dev.kevin.kevcloche.domain.model.Shop
-import dev.kevin.kevcloche.domain.model.Sky
-import dev.kevin.kevcloche.domain.model.TeaTray
-import dev.kevin.kevcloche.domain.model.Topic
-import dev.kevin.kevcloche.domain.model.Witness
-import dev.kevin.kevcloche.domain.model.Zone
+import dev.kevin.kevcloche.domain.model.Quirk
+import dev.kevin.kevcloche.domain.model.Scene
+import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,54 +31,27 @@ class FakeProgressRepository(
     }
 }
 
-val LOOK = Look(0, 0, 0, 0)
-
-fun person(
-    witness: Int,
-    slot: Int,
-    hat: Boolean = false,
-    held: Held = Held.RIEN,
-    wet: Boolean = false,
-) = Person(witness, LOOK, hat, glasses = false, held = held, bandage = false, wet = wet, box = Layout.at(Zone.PERSON, slot))
-
-fun witness(
-    name: String,
-    topic: Topic,
-    value: Int,
-    person: Int = Facts.NOBODY,
-    gender: Gender = Gender.F,
-) = Witness(name, gender, Fact(topic, value, person))
-
-val DAY = Sky(night = false, rain = false, box = Layout.SKY)
-
 /**
- * Affaire d'école : 0 ciel, 1 horloge (10 h), 2 boutique fermée, 3 thé servi, 4 moto, 5..7 témoins.
- * Awa ment sur l'heure (8 h) ; Kofi dit vrai sur la boutique ; Moussa dit vrai sur son panier.
+ * Scène d'école : 0 nuage normal, 1 maison avec une chèvre sur le toit (curiosité), 2 manguier au
+ * poisson (anomalie), 3 poule à l'œuf carré (anomalie), 4 villageois normal. Deux fausses alertes permises.
  */
-val SAMPLE_ITEMS: List<Item> =
-    listOf(
-        DAY,
-        Clock(10, Layout.at(Zone.WALL, 0)),
-        Shop(true, Layout.at(Zone.WALL, 2)),
-        TeaTray(true, Layout.at(Zone.GROUND, 1)),
-        Moto(Layout.at(Zone.GROUND, 3)),
-        person(0, 0, hat = true),
-        person(1, 1),
-        person(2, 2, held = Held.PANIER),
-    )
-
 val SAMPLE =
-    Case(
+    Village(
         Quarter.MARCHE,
-        SAMPLE_ITEMS,
-        listOf(
-            witness("Awa", Topic.HEURE, 8),
-            witness("Kofi", Topic.BOUTIQUE, Facts.YES, gender = Gender.M),
-            witness("Moussa", Topic.MAINS, Held.PANIER.ordinal, person = 2, gender = Gender.M),
-        ),
+        sunLeft = true,
+        props =
+            listOf(
+                Prop(PropKind.NUAGE, Box(60f, 13f, 22f, 14f)),
+                Prop(PropKind.MAISON, Box.standing(22f, Scene.HORIZON, 26f, 26f), quirk = Quirk.MAISON_CHEVRE_SUR_LE_TOIT),
+                Prop(PropKind.ARBRE, Box.standing(66f, Scene.HORIZON, 22f, 30f), Oddity.ARBRE_POISSON),
+                Prop(PropKind.POULE, Box.standing(30f, 98f, 14f, 14f), Oddity.POULE_OEUF_CARRE, look = 1),
+                Prop(PropKind.VILLAGEOIS, Box.standing(76f, 108f, 14f, 26f)),
+            ),
+        alerts = 2,
     )
 
-const val SAMPLE_CLOCK = 1
-const val SAMPLE_SHOP = 2
-const val SAMPLE_TEA = 3
-const val SAMPLE_MOTO = 4
+const val CLOUD = 0
+const val HOUSE = 1
+const val TREE = 2
+const val HEN = 3
+const val VILLAGER = 4

@@ -2,10 +2,10 @@ package dev.kevin.kevcloche.game
 
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.CaseState
+import dev.kevin.kevcloche.domain.model.HuntState
 import dev.kevin.kevcloche.domain.session.Hint
 
-/** Ce qu'on joue : une affaire de la campagne, ou l'affaire du jour. */
+/** Ce qu'on joue : une scène de la campagne, ou la scène du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -16,7 +16,7 @@ sealed interface GameMode {
     ) : GameMode
 }
 
-/** Fenêtre affichée par-dessus la photo (la photo ne bouge jamais). */
+/** Fenêtre affichée par-dessus la scène (la scène ne bouge jamais). */
 sealed interface Overlay {
     data object None : Overlay
 
@@ -26,75 +26,61 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Le menteur et la preuve, en une phrase. */
+        /** La phrase qui nomme la performance. */
         val verdict: String,
-        /** Affaires restantes avant le prochain coffre (campagne seulement). */
+        /** Scènes restantes avant le prochain coffre (campagne seulement). */
         val toChest: Int,
-        /** Quartier dont le coffre vient de s'ouvrir, ou -1. */
+        /** Coin du village dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
-        /** Nouveauté qui arrive à l'affaire suivante. */
+        /** Nouveauté qui arrive à la scène suivante. */
         val unlocks: Feature?,
-        /** Série de jours après l'affaire du jour, ou 0 en campagne. */
+        /** Série de jours après la scène du jour, ou 0 en campagne. */
         val streak: Int,
+        /** Graine de la scène du jour (affichée : la scène se rejoue à l'identique), ou -1. */
+        val seed: Long = -1,
     ) : Overlay
 
-    /** Fausse accusation : [reason] explique pourquoi ce témoin disait vrai. */
+    /** Trop de fausses alertes : [reason] rappelle la règle. */
     data class Lost(
         val reason: String,
     ) : Overlay
 }
 
-/** Ton du bandeau : une info, une bonne piste, ou un avertissement (toujours avec son symbole). */
+/** Ton du bandeau : une info, une trouvaille, une fausse alerte (toujours avec son symbole). */
 enum class Tone { INFO, GOOD, WARN }
 
-/** Une phrase de l'inspectrice dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
+/** Une réplique de Jaco dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
 data class Note(
     val text: String,
     val tone: Tone,
     val stamp: Int,
 )
 
-/** La carte d'un témoin : son nom, son initiale (sur son badge) et sa phrase. */
-data class WitnessCard(
-    val name: String,
-    val initial: Char,
-    val claim: String,
-)
-
 data class GameUiState(
     val mode: GameMode,
-    val game: CaseState,
-    val witnesses: List<WitnessCard>,
+    val game: HuntState,
     val note: Note? = null,
     val hint: Hint? = null,
     val lesson: Lesson? = null,
     /** Élément montré par la main du tutoriel. */
     val pointAt: Int? = null,
-    /** Témoin démasqué (tampon sur sa carte). */
-    val liar: Int? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la campagne, annoncée sous la photo. */
+    /** Prochaine nouveauté de la campagne, annoncée sous la scène. */
     val upcoming: Feature? = null,
-    val canRetry: Boolean = false,
     val canRestart: Boolean = false,
-    /** Étoiles encore possibles si l'enquête se résout maintenant. */
+    /** Étoiles encore possibles si la scène se gagne maintenant. */
     val stars: Int = 3,
 )
 
 sealed interface GameEvent {
-    /** Toucher un élément de la photo. */
-    data class ItemTapped(
-        val item: Int,
-    ) : GameEvent
-
-    /** Désigner un témoin comme menteur. */
-    data class WitnessTapped(
-        val witness: Int,
+    /** Toucher un élément de la scène. */
+    data class PropTapped(
+        val prop: Int,
     ) : GameEvent
 
     data object HintClicked : GameEvent
 
-    /** Reprendre juste avant une fausse accusation. */
+    /** Reprendre après la fausse alerte de trop. */
     data object RetryClicked : GameEvent
 
     data object RestartClicked : GameEvent
@@ -105,25 +91,23 @@ sealed interface GameEvent {
 
     data object HintDismissed : GameEvent
 
-    /** Gérés par l'écran (navigation) : affaire suivante et retour à l'accueil. */
+    /** Gérés par l'écran (navigation) : scène suivante et retour à l'accueil. */
     data object NextClicked : GameEvent
 
     data object HomeClicked : GameEvent
 }
 
-/** Sons et vibrations de l'enquête (fournis par l'appli, muets en test). */
-interface CaseFeedback {
+/** Sons et vibrations de la partie (fournis par l'appli, muets en test). */
+interface HuntFeedback {
     fun appear()
 
     fun found()
 
+    fun bell()
+
     fun miss()
 
-    fun stamp()
-
-    fun wrong()
-
-    fun needDetail()
+    fun known()
 
     fun retry()
 
@@ -133,18 +117,16 @@ interface CaseFeedback {
 
     fun lose()
 
-    object Silent : CaseFeedback {
+    object Silent : HuntFeedback {
         override fun appear() = Unit
 
         override fun found() = Unit
 
+        override fun bell() = Unit
+
         override fun miss() = Unit
 
-        override fun stamp() = Unit
-
-        override fun wrong() = Unit
-
-        override fun needDetail() = Unit
+        override fun known() = Unit
 
         override fun retry() = Unit
 

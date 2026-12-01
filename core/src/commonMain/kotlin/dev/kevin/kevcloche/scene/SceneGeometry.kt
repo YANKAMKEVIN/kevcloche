@@ -1,9 +1,9 @@
 package dev.kevin.kevcloche.scene
 
 import dev.kevin.kevcloche.domain.model.Box
-import dev.kevin.kevcloche.domain.model.Case
+import dev.kevin.kevcloche.domain.model.Circle
 import dev.kevin.kevcloche.domain.model.Scene
-import kotlin.math.max
+import dev.kevin.kevcloche.domain.model.Village
 import kotlin.math.min
 
 /** Un rectangle en pixels. */
@@ -25,18 +25,20 @@ data class PxCircle(
 )
 
 /**
- * Géométrie de la photo pour une surface de [width] x [height] pixels : le carré de la scène est
- * centré et le plus grand possible. Toujours au même endroit, quel que soit l'état de l'enquête.
+ * Géométrie de la scène pour une surface de [width] x [height] pixels : le tableau
+ * ([Scene.WIDTH] x [Scene.HEIGHT]) est centré et le plus grand possible. Toujours au même endroit,
+ * quel que soit l'état de la partie.
  */
 class SceneGeometry(
     val width: Float,
     val height: Float,
 ) {
     /** Pixels par unité de scène. */
-    val unit: Float = min(width, height) / Scene.SIZE
-    val left: Float = (width - unit * Scene.SIZE) / 2
-    val top: Float = (height - unit * Scene.SIZE) / 2
-    val size: Float = unit * Scene.SIZE
+    val unit: Float = min(width / Scene.WIDTH, height / Scene.HEIGHT)
+    val left: Float = (width - unit * Scene.WIDTH) / 2
+    val top: Float = (height - unit * Scene.HEIGHT) / 2
+    val sceneWidth: Float = unit * Scene.WIDTH
+    val sceneHeight: Float = unit * Scene.HEIGHT
 
     fun x(u: Float): Float = left + u * unit
 
@@ -44,31 +46,21 @@ class SceneGeometry(
 
     fun rect(box: Box): PxRect = PxRect(x(box.left), y(box.top), box.w * unit, box.h * unit)
 
-    /** L'élément sous le point (px, py), ou `null`. */
+    fun circle(c: Circle): PxCircle = PxCircle(x(c.x), y(c.y), c.r * unit)
+
+    /** L'élément sous le point (px, py), ou `null` (un toucher dans le vide ne compte pas). */
     fun hit(
-        case: Case,
+        village: Village,
         px: Float,
         py: Float,
     ): Int? {
         val u = (px - left) / unit
         val v = (py - top) / unit
-        return case.items.indices.lastOrNull { case.items[it].box.contains(u, v) }
+        return village.props.indices.lastOrNull { village.props[it].box.contains(u, v) }
     }
 
-    /**
-     * La loupe de l'indice autour de [box] : un cercle qui le contient, décalé vers le centre de la
-     * photo pour ne pas le désigner du doigt.
-     */
-    fun loupe(box: Box): PxCircle {
-        val cx = box.x + (Scene.SIZE / 2 - box.x) * LOUPE_SHIFT
-        val cy = box.y + (Scene.SIZE / 2 - box.y) * LOUPE_SHIFT
-        val reach = max(box.w, box.h) / 2 + max(kotlin.math.abs(cx - box.x), kotlin.math.abs(cy - box.y))
-        val radius = min(reach * LOUPE_GROW, Scene.SIZE / 2)
-        return PxCircle(x(cx), y(cy), radius * unit)
-    }
-
-    private companion object {
-        const val LOUPE_SHIFT = 0.18f
-        const val LOUPE_GROW = 1.35f
+    companion object {
+        /** Taille en dp de la plus petite cible, pour une scène large de [sceneWidthDp] dp. */
+        fun minTargetDp(sceneWidthDp: Float): Float = Scene.MIN_TARGET * sceneWidthDp / Scene.WIDTH
     }
 }

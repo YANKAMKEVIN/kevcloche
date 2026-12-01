@@ -1,9 +1,11 @@
 package dev.kevin.kevcloche.scene
 
+import dev.kevin.kevcloche.HEN
+import dev.kevin.kevcloche.HOUSE
 import dev.kevin.kevcloche.SAMPLE
-import dev.kevin.kevcloche.SAMPLE_CLOCK
-import dev.kevin.kevcloche.SAMPLE_SHOP
-import dev.kevin.kevcloche.domain.model.Box
+import dev.kevin.kevcloche.TREE
+import dev.kevin.kevcloche.VILLAGER
+import dev.kevin.kevcloche.domain.model.Circle
 import dev.kevin.kevcloche.domain.model.MoveResult
 import dev.kevin.kevcloche.domain.model.Scene
 import dev.kevin.kevcloche.domain.rules.Rules
@@ -21,120 +23,110 @@ class SceneTest {
 
     @Test
     fun `les elements apparaissent en file, avec un rebond`() {
-        val scene = CaseScene(SAMPLE, timing)
+        val scene = VillageScene(SAMPLE, timing)
         scene.reset(start, appearFrom = 1000)
-        assertEquals(0f, scene.itemPose(0, 999).scale)
-        assertEquals(1f, scene.itemPose(0, 1000 + timing.appearMs).scale, 0.001f)
-        assertEquals(0f, scene.itemPose(3, 1000 + 2 * timing.staggerMs).scale)
-        assertTrue(scene.itemPose(0, 1000 + timing.appearMs * 2 / 3).scale > 1f)
+        assertEquals(0f, scene.propPose(0, 999).scale)
+        assertEquals(1f, scene.propPose(0, 1000 + timing.appearMs).scale, 0.001f)
+        assertEquals(0f, scene.propPose(3, 1000 + 2 * timing.staggerMs).scale)
+        assertTrue(scene.propPose(0, 1000 + timing.appearMs * 2 / 3).scale > 1f)
         assertTrue(scene.animating(1000))
         assertFalse(scene.animating(scene.settleAt))
         scene.reset(start)
-        assertEquals(1f, scene.itemPose(0, 0).scale)
+        assertEquals(1f, scene.propPose(0, 0).scale)
         assertFalse(scene.animating(0))
     }
 
     @Test
-    fun `trouver trace le cercle, rater pose une croix qui s'efface`() {
-        val scene = CaseScene(SAMPLE, timing)
+    fun `trouver trace le cercle, puis la cloche vole et sonne au compteur`() {
+        val scene = VillageScene(SAMPLE, timing)
         scene.reset(start)
-        val found = Rules.inspect(start, SAMPLE_CLOCK)
-        assertEquals(listOf(Cue(100, CueKind.FOUND)), scene.apply(found, 100))
-        assertEquals(0f, scene.itemPose(SAMPLE_CLOCK, 100).ring)
-        assertEquals(1f, scene.itemPose(SAMPLE_CLOCK, 100 + timing.ringMs).ring)
-        assertEquals(-1f, scene.itemPose(SAMPLE_SHOP, 100).ring)
-        val missed = Rules.inspect(start, SAMPLE_SHOP)
+        val found = Rules.inspect(start, TREE)
+        val land = 100 + timing.ringMs + timing.flyMs
+        assertEquals(listOf(Cue(100, CueKind.FOUND), Cue(land, CueKind.BELL)), scene.apply(found, 100))
+        assertEquals(0f, scene.propPose(TREE, 100).ring)
+        assertEquals(1f, scene.propPose(TREE, 100 + timing.ringMs).ring)
+        assertEquals(-1f, scene.propPose(TREE, 100).flight)
+        assertEquals(0f, scene.propPose(TREE, 100 + timing.ringMs).flight)
+        assertEquals(-1f, scene.propPose(TREE, land).flight)
+        assertEquals(0, scene.bellsLit(land - 1))
+        assertEquals(1, scene.bellsLit(land))
+        assertFalse(scene.bellPose(0, land - 1).lit)
+        assertTrue(scene.bellPose(0, land).lit)
+        assertTrue(abs(scene.bellPose(0, land + timing.swingMs / 6).swing) > 0.1f)
+        assertEquals(0f, scene.bellPose(0, land + timing.swingMs).swing)
+        assertEquals(0, scene.slot(TREE))
+        assertEquals(-1, scene.slot(HEN))
+        assertEquals(-1f, scene.propPose(HEN, 100).ring)
+        assertEquals(land + timing.swingMs, scene.settleAt)
+        // Le même élément ne sonne pas deux fois.
+        assertTrue(scene.apply(found, 2000).isEmpty())
+        assertFalse(scene.bellPose(5, land).lit)
+    }
+
+    @Test
+    fun `une fausse alerte pose une croix qui s'efface, la derniere aussi`() {
+        val scene = VillageScene(SAMPLE, timing)
+        scene.reset(start)
+        val missed = Rules.inspect(start, HOUSE)
         assertEquals(CueKind.MISS, scene.apply(missed, 1000).single().kind)
-        assertEquals(1f, scene.itemPose(SAMPLE_SHOP, 1000).miss)
-        assertTrue(abs(scene.itemPose(SAMPLE_SHOP, 1000 + timing.missMs / 6).wobble) > 0.1f)
-        assertEquals(-1f, scene.itemPose(SAMPLE_SHOP, 1000 + timing.missMs).miss)
-        assertEquals(0f, scene.itemPose(SAMPLE_SHOP, 1000 + timing.missMs).wobble)
-        assertEquals(1000 + timing.missMs, scene.settleAt)
+        assertEquals(1f, scene.propPose(HOUSE, 1000).miss)
+        assertTrue(abs(scene.propPose(HOUSE, 1000 + timing.missMs / 6).wobble) > 0.1f)
+        assertEquals(-1f, scene.propPose(HOUSE, 1000 + timing.missMs).miss)
+        assertEquals(0f, scene.propPose(HOUSE, 1000 + timing.missMs).wobble)
+        val lost = Rules.inspect(Rules.stateOf(missed)!!, VILLAGER)
+        assertEquals(CueKind.LOST, scene.apply(lost, 2000).single().kind)
+        assertTrue(scene.apply(MoveResult.Ignored, 0).isEmpty())
+        assertTrue(scene.apply(MoveResult.Known(HOUSE), 0).isEmpty())
     }
 
     @Test
-    fun `accuser - le tampon tombe sur le menteur, l'innocent tremble`() {
-        val scene = CaseScene(SAMPLE, timing)
-        val found = (Rules.inspect(start, SAMPLE_CLOCK) as MoveResult.Found).state
-        scene.reset(found)
-        assertEquals(1f, scene.itemPose(SAMPLE_CLOCK, 0).ring)
-        val wrong = Rules.accuse(found, 1)
-        assertEquals(CueKind.WRONG, scene.apply(wrong, 0).single().kind)
-        assertTrue(abs(scene.cardPose(1, timing.shakeMs / 6).shake) > 0.1f)
-        assertEquals(0f, scene.cardPose(1, timing.shakeMs).shake)
-        assertEquals(-1f, scene.cardPose(1, 0).stamp)
-        val solved = Rules.accuse(found, 0)
-        val cues = scene.apply(solved, 1000)
-        assertEquals(listOf(Cue(1000, CueKind.STAMP)), cues)
-        assertEquals(-1f, scene.cardPose(0, 999).stamp)
-        assertEquals(0f, scene.cardPose(0, 1000).stamp)
-        assertEquals(1f, scene.cardPose(0, 1000 + timing.stampMs).stamp)
-        assertEquals(1000 + timing.stampMs, scene.settleAt)
-        assertTrue(scene.apply(MoveResult.Ignored, 0).isEmpty() && scene.apply(MoveResult.NeedDetail, 0).isEmpty())
+    fun `une partie reprise montre ses cloches deja pleines`() {
+        val s1 = Rules.stateOf(Rules.inspect(start, HEN))!!
+        val scene = VillageScene(SAMPLE, timing)
+        scene.reset(s1, appearFrom = 0)
+        assertTrue(scene.bellPose(0, 0).lit)
+        assertEquals(0f, scene.bellPose(0, 0).swing)
+        assertEquals(1f, scene.propPose(HEN, 0).ring)
+        assertEquals(-1f, scene.propPose(HEN, 0).flight)
+        val won = Rules.inspect(s1, TREE)
+        scene.apply(won, 10)
+        assertEquals(1, scene.slot(TREE))
+        VillageScene(SAMPLE, Timing.INSTANT).also { it.apply(won, 5) }.let { assertEquals(1, it.bellsLit(5)) }
     }
 
     @Test
-    fun `un seul geste - le detail se trace puis le tampon tombe`() {
-        val one =
-            dev.kevin.kevcloche.domain.campaign.Campaign
-                .level(1)
-        val scene = CaseScene(one, timing)
-        val init = Rules.initial(one)
-        scene.reset(init, stamped = null)
-        val key = Rules.contradictions(one).single().first
-        val cues = scene.apply(Rules.inspect(init, key), 5)
-        assertEquals(listOf(Cue(5, CueKind.FOUND), Cue(5 + timing.ringMs, CueKind.STAMP)), cues)
-        assertEquals(-1f, scene.cardPose(0, 5).stamp)
-        assertEquals(0f, scene.itemPose(key, 5).ring)
-        scene.reset(init)
-        CaseScene(one, Timing.INSTANT).also { s -> s.apply(Rules.inspect(init, key), 5) }.let { s ->
-            assertEquals(1f, s.itemPose(key, 5).ring)
-            assertEquals(1f, s.cardPose(0, 5).stamp)
-        }
-        scene.reset(init, stamped = 0)
-        assertEquals(1f, scene.cardPose(0, 0).stamp)
-    }
-
-    @Test
-    fun `la photo est un carre centre, et le toucher retrouve l'element`() {
+    fun `le tableau est centre, le toucher retrouve l'element, le vide ne compte pas`() {
         val g = SceneGeometry(400f, 600f)
         assertEquals(4f, g.unit)
         assertEquals(0f, g.left)
-        assertEquals(100f, g.top)
-        assertEquals(400f, g.size)
-        val clock = SAMPLE.items[SAMPLE_CLOCK].box
-        val r = g.rect(clock)
-        assertEquals(g.x(clock.x), r.centerX, 0.01f)
-        assertEquals(g.y(clock.y), r.centerY, 0.01f)
-        assertEquals(SAMPLE_CLOCK, g.hit(SAMPLE, r.centerX, r.centerY))
-        assertEquals(0, g.hit(SAMPLE, 200f, 110f))
-        assertNull(g.hit(SAMPLE, 200f, 50f))
-        val wide = SceneGeometry(800f, 400f)
+        assertEquals(50f, g.top)
+        assertEquals(400f, g.sceneWidth)
+        assertEquals(500f, g.sceneHeight)
+        val tree = SAMPLE.props[TREE].box
+        val r = g.rect(tree)
+        assertEquals(g.x(tree.x), r.centerX, 0.01f)
+        assertEquals(g.y(tree.y), r.centerY, 0.01f)
+        assertEquals(TREE, g.hit(SAMPLE, r.centerX, r.centerY))
+        assertNull(g.hit(SAMPLE, 2f, 300f))
+        val wide = SceneGeometry(800f, 500f)
+        assertEquals(4f, wide.unit)
         assertEquals(200f, wide.left)
-        assertEquals(0f, wide.top)
+        val c = g.circle(Circle(10f, 20f, 5f))
+        assertEquals(PxCircle(40f, 130f, 20f), c)
     }
 
     @Test
-    fun `la loupe contient le detail sans le viser au centre`() {
-        val g = SceneGeometry(100f, 100f)
-        for (box in listOf(Box(12f, 86f, 18f, 15f), Box(50f, 9f, 100f, 18f), Box(85f, 34f, 16f, 15f))) {
-            val c = g.loupe(box)
-            assertTrue(c.radius <= Scene.SIZE / 2)
-            listOf(box.left to box.top, box.right to box.bottom).forEach { (x, y) ->
-                val d = kotlin.math.hypot(x - c.x, y - c.y)
-                assertTrue(d <= c.radius + 1f || c.radius == Scene.SIZE / 2, "$box")
-            }
-        }
-        val corner = g.loupe(Box(12f, 86f, 18f, 15f))
-        assertTrue(corner.x > 12f && corner.y < 86f)
+    fun `aucune cible ne fait moins de 44 dp sur le plus petit telephone`() {
+        assertTrue(SceneGeometry.minTargetDp(Scene.MIN_WIDTH_DP) >= Scene.TOUCH_DP)
+        assertTrue(SceneGeometry.minTargetDp(300f) < Scene.TOUCH_DP)
     }
 
     @Test
     fun `fonctions d'animation`() {
-        assertEquals(0f, CaseScene.wave(0f))
-        assertEquals(0f, CaseScene.wave(1f), 0.0001f)
-        assertEquals(0f, CaseScene.easeOutBack(0f), 0.0001f)
-        assertEquals(1f, CaseScene.easeOutBack(1f), 0.0001f)
+        assertEquals(0f, VillageScene.wave(0f))
+        assertEquals(0f, VillageScene.wave(1f), 0.0001f)
+        assertEquals(0f, VillageScene.easeOutBack(0f), 0.0001f)
+        assertEquals(1f, VillageScene.easeOutBack(1f), 0.0001f)
     }
 
     @Test
@@ -147,18 +139,12 @@ class SceneTest {
         }
         assertTrue(ColorMath.contrast(Palette.WHITE, Palette.ACTION) >= 4.5)
         assertTrue(ColorMath.contrast(Palette.WHITE, Palette.SCRIM_SOLID) >= 4.5)
-        Palette.BADGES.zip(Palette.BADGE_GLYPHS).forEach { (badge, glyph) ->
-            assertTrue(ColorMath.contrast(badge, glyph) >= 3.0, "initiale")
-        }
+        assertTrue(ColorMath.contrast(Palette.INK, Palette.GOLD) >= 4.5)
         for (vision in Vision.entries) {
-            val b = Palette.BADGES
-            for (i in b.indices) {
-                for (j in i + 1 until b.size) assertTrue(ColorMath.deltaE(b[i], b[j], vision) >= 12, "$vision badges $i $j")
-                assertTrue(ColorMath.deltaE(b[i], Palette.ACTION, vision) >= 10, "$vision badge $i / action")
-            }
-            assertTrue(ColorMath.deltaE(Palette.GOLD, Palette.DANGER, vision) >= 12, "$vision or / rouge")
+            val (gold, danger) = Palette.RULE_COLORS
+            assertTrue(ColorMath.deltaE(gold, danger, vision) >= 10, "$vision or / rouge")
             assertTrue(ColorMath.deltaE(Palette.ACTION, Palette.CREAM, vision) >= 10, "$vision action / fond")
+            assertTrue(ColorMath.deltaE(gold, Palette.CREAM, vision) >= 10, "$vision or / fond")
         }
-        assertEquals(listOf(BadgeShape.CIRCLE, BadgeShape.SQUARE, BadgeShape.DIAMOND, BadgeShape.CIRCLE), (0..3).map { badgeShape(it) })
     }
 }

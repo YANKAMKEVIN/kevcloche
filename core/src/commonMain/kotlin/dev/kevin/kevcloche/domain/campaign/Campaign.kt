@@ -78,14 +78,14 @@ object Campaign {
     fun params(number: Int): GenParams {
         val endless = number > LEVELS
         val stage = stage(number)
-        val step = if (endless) STAGE - 1 else (number - 1) % STAGE
+        val step = if (endless) ENDLESS_STEP else (number - 1) % STAGE
         val hard = isHard(number) || endless
         val quarter = if (endless) Quarter.entries[number % Quarter.entries.size] else Quarter.entries[stage]
-        val crowd = BASE_PROPS + stage + step / GROWTH + (if (hard) 1 else 0) - (if (quarter == Quarter.FLEUVE) 1 else 0)
+        val crowd = BASE_PROPS + stage + step / GROWTH + (if (hard) 1 else 0)
         val curious = number >= Feature.CURIOSITES.level
         return GenParams(
             quarter = quarter,
-            props = crowd.coerceAtMost(MAX_PROPS),
+            props = crowd.coerceAtMost(MAX_PROPS) - (if (quarter == Quarter.FLEUVE) RIVER_LESS else 0),
             families = families(number),
             // À la scène où elle apparaît, la nouveauté est forcément dans le tableau : on la découvre en jouant.
             must =
@@ -97,13 +97,15 @@ object Campaign {
                 },
             maxSubtle = if (stage < SUBTLE_FROM) 2 else 3,
             bias = stage * BIAS_STEP + if (hard) BIAS_STEP else 0.0,
-            quirks = if (!curious) 0 else if (hard) 2 else 1,
+            quirks = if (!curious) 0 else (if (stage == STAGES - 1) 2 else 1) + (if (hard) 1 else 0),
         )
     }
 
     private const val BASE_PROPS = 9
     private const val GROWTH = 4
-    private const val MAX_PROPS = 16
+    private const val MAX_PROPS = 15
+    private const val ENDLESS_STEP = 7
+    private const val RIVER_LESS = 2
     private const val SUBTLE_FROM = 2
     private const val BIAS_STEP = 0.35
     private const val CAMPAIGN_SEED = 70_000L

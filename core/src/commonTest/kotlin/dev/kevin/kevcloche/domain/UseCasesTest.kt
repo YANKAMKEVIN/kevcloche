@@ -1,10 +1,12 @@
 package dev.kevin.kevcloche.domain
 
 import dev.kevin.kevcloche.FakeProgressRepository
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.session.SavedRun
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
@@ -86,6 +88,16 @@ class UseCasesTest {
     fun `une ecriture refusee est signalee`() {
         val full = FakeProgressRepository(Progress(), fail = true)
         assertFalse(SaveRunUseCase(full)(SavedRun(listOf(1))))
+    }
+
+    @Test
+    fun `une anomalie trouvee rejoint le cabinet une seule fois`() {
+        val record = RecordSeenUseCase(repo)
+        assertTrue(record(Oddity.MOTO_ROUES_CARREES))
+        val writes = progress.writes
+        assertTrue(record(Oddity.MOTO_ROUES_CARREES))
+        assertEquals(writes, progress.writes)
+        assertEquals(setOf(Oddity.MOTO_ROUES_CARREES), progress.seen)
     }
 
     @Test
