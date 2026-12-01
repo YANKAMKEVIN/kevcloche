@@ -171,7 +171,12 @@ private class ParrotPainter(
         val x = 54f + tilt
         val y = 30.5f
         when (mood) {
-            Mood.CHEER -> scope.drawPath(arcPath(x - 3.4f, y + 1.4f, x, y - 3.6f, x + 3.4f, y + 1.4f), ClocheColors.Ink, style = stroke(2.2f))
+            Mood.CHEER ->
+                scope.drawPath(
+                    arcPath(x - 3.4f, y + 1.4f, x, y - 3.6f, x + 3.4f, y + 1.4f),
+                    ClocheColors.Ink,
+                    style = stroke(2.2f),
+                )
             Mood.MOCK -> {
                 // Œil plissé, sourcil haussé : il se moque gentiment.
                 line(ClocheColors.Ink, x - 3.4f, y, x + 3.4f, y + 0.6f, 2.2f)
@@ -180,7 +185,14 @@ private class ParrotPainter(
             else -> {
                 oval(ClocheColors.Ink, x, y, 8.4f, 8.4f)
                 oval(Colors.Iris, x, y, 6.6f, 6.6f)
-                val look = if (mood == Mood.THINK) -1f else if (mood == Mood.SAD) 0.8f else 0f
+                val look =
+                    if (mood == Mood.THINK) {
+                        -1f
+                    } else if (mood == Mood.SAD) {
+                        0.8f
+                    } else {
+                        0f
+                    }
                 oval(ClocheColors.Ink, x + look * 0.6f, y + look, 3.4f, 3.4f)
                 oval(ClocheColors.White, x - 0.8f, y - 1.2f, 1.4f, 1.4f)
                 if (mood == Mood.PROUD) scope.drawRect(Colors.Mask, at(x - 4.4f, y - 4.6f), Size(8.8f * u, 4f * u))

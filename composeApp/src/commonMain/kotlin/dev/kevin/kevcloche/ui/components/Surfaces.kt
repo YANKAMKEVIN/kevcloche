@@ -29,10 +29,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 
 /** Fond de tous les écrans : crème qui fonce doucement vers le bas, contenu dans la zone sûre. */
 @Composable

@@ -34,7 +34,13 @@ object ClocheIcons {
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
 
     /** La cloche du compteur : creuse tant que l'anomalie reste à trouver. */
-    val Bell: ImageVector by lazy { stroke("cloche", "M12 3.5a6 6 0 00-6 6v5.500L4 18h16l-2-3V9.500a6 6 0 00-6-6z", "M10 20.500a2 2 0 004 0") }
+    val Bell: ImageVector by lazy {
+        stroke(
+            "cloche",
+            "M12 3.5a6 6 0 00-6 6v5.500L4 18h16l-2-3V9.500a6 6 0 00-6-6z",
+            "M10 20.500a2 2 0 004 0",
+        )
+    }
 
     /** La cloche pleine : l'anomalie est trouvée. */
     val BellFull: ImageVector by lazy {

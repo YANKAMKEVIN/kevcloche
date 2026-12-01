@@ -25,10 +25,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l’action (indigo, une seule par écran), le secondaire, le discret. */
 enum class ButtonStyle { PRIMARY, SECONDARY, GHOST }

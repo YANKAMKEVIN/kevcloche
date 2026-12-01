@@ -25,5 +25,4 @@ object ClocheColors {
     val White = Color(Palette.WHITE)
     val Shadow = Color(Palette.SHADOW)
     val Scrim = Color(Palette.SCRIM)
-
 }

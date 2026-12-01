@@ -77,7 +77,11 @@ class GameJourneyTest {
         number: Int,
         found: Set<Int> = emptySet(),
     ) {
-        Campaign.level(number).anomalies.filter { it !in found }.forEach { rule.tap("element-$it") }
+        Campaign
+            .level(number)
+            .anomalies
+            .filter { it !in found }
+            .forEach { rule.tap("element-$it") }
         rule.waitTag("victoire")
     }
 

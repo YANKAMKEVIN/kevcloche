@@ -155,7 +155,8 @@ class ViewModelsTest {
     @Test
     fun `le carnet tamponne les coins finis - montre le coin en cours et le cabinet`() =
         withMain {
-            val repo = FakeProgressRepository(
+            val repo =
+                FakeProgressRepository(
                     Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6), seen = setOf(Oddity.BALLON_CARRE)),
                 )
             navigator.open(Route.Album)

@@ -35,10 +35,10 @@ import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.text
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 private class Message(

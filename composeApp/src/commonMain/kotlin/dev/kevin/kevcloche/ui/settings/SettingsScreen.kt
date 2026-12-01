@@ -45,9 +45,9 @@ import dev.kevin.kevcloche.resources.settings_version
 import dev.kevin.kevcloche.ui.components.AppButton
 import dev.kevin.kevcloche.ui.components.MenuScaffold
 import dev.kevin.kevcloche.ui.components.Panel
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

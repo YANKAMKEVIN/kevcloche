@@ -63,8 +63,28 @@ private fun Pen.stack(
     for (k in 0 until STACK) {
         val y = top - k * 2.6f
         val w = 9f - k * 0.8f
-        poly(SceneColors.Outline, x - w / 2 - 0.4f, y - 2.6f, x + w / 2 + 0.4f, y - 2.6f, x + w / 2 - 1.2f, y + 0.3f, x - w / 2 + 1.2f, y + 0.3f)
-        poly(SceneColors.Pagnes[k % SceneColors.Pagnes.size], x - w / 2, y - 2.2f, x + w / 2, y - 2.2f, x + w / 2 - 1.4f, y, x - w / 2 + 1.4f, y)
+        poly(
+            SceneColors.Outline,
+            x - w / 2 - 0.4f,
+            y - 2.6f,
+            x + w / 2 + 0.4f,
+            y - 2.6f,
+            x + w / 2 - 1.2f,
+            y + 0.3f,
+            x - w / 2 + 1.2f,
+            y + 0.3f,
+        )
+        poly(
+            SceneColors.Pagnes[k % SceneColors.Pagnes.size],
+            x - w / 2,
+            y - 2.2f,
+            x + w / 2,
+            y - 2.2f,
+            x + w / 2 - 1.4f,
+            y,
+            x - w / 2 + 1.4f,
+            y,
+        )
     }
 }
 

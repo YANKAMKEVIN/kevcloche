@@ -52,6 +52,7 @@ import dev.kevin.kevcloche.resources.win_seed
 import dev.kevin.kevcloche.resources.win_unlock
 import dev.kevin.kevcloche.ui.components.AppButton
 import dev.kevin.kevcloche.ui.components.ButtonStyle
+import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.LocalAnimated
 import dev.kevin.kevcloche.ui.components.MAX_STARS
 import dev.kevin.kevcloche.ui.components.Mascot
@@ -59,14 +60,13 @@ import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.components.OutlinedText
 import dev.kevin.kevcloche.ui.components.Panel
 import dev.kevin.kevcloche.ui.components.ProgressPill
-import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.stageName
 import dev.kevin.kevcloche.ui.text.victoryTitle
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource

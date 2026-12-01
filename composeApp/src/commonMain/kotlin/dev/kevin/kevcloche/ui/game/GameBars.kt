@@ -39,15 +39,15 @@ import dev.kevin.kevcloche.resources.game_pause
 import dev.kevin.kevcloche.resources.game_stars_left
 import dev.kevin.kevcloche.resources.tool_hint
 import dev.kevin.kevcloche.resources.tool_restart
+import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.RoundIconButton
 import dev.kevin.kevcloche.ui.components.StarRow
-import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.pulse
 import dev.kevin.kevcloche.ui.text.stageName
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 

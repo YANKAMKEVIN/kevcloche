@@ -44,14 +44,14 @@ import dev.kevin.kevcloche.resources.album_stamp_todo
 import dev.kevin.kevcloche.resources.album_title
 import dev.kevin.kevcloche.resources.back
 import dev.kevin.kevcloche.resources.stars
+import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.MenuScaffold
 import dev.kevin.kevcloche.ui.components.ProgressPill
-import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.text.stageName
-import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.Spacing
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
+import dev.kevin.kevcloche.ui.theme.Dimens
+import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel

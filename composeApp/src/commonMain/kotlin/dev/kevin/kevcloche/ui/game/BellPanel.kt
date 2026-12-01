@@ -29,7 +29,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Le compteur, juste sous la scène : une cloche par anomalie, qui s'allume (pleine, dorée) quand la
  * cloche volante s'y pose, et les fausses alertes permises à droite : un rond vide tant qu'elle
- * reste, un rond barré rouge une fois grillée (la forme le dit, pas seulement la couleur). Les cases des cloches suivent l'espacement que vise [SceneView].
+ * reste, un rond barré rouge une fois grillée (la forme le dit, pas seulement la couleur). Les cases
+ * des cloches suivent l'espacement que vise [SceneView].
  */
 @Composable
 fun BellPanel(
