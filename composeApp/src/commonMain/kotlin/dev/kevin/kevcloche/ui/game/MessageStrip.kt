@@ -2,6 +2,7 @@ package dev.kevin.kevcloche.ui.game
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -23,56 +24,42 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.Blocker
-import dev.kevin.kevcloche.domain.session.Hint
-import dev.kevin.kevcloche.domain.session.HintReason
+import androidx.compose.ui.unit.sp
+import dev.kevin.kevcloche.game.GameEvent
 import dev.kevin.kevcloche.game.GameUiState
+import dev.kevin.kevcloche.game.Tone
 import dev.kevin.kevcloche.resources.Res
-import dev.kevin.kevcloche.resources.blocked_bus
-import dev.kevin.kevcloche.resources.blocked_stall
-import dev.kevin.kevcloche.resources.dead_end
-import dev.kevin.kevcloche.resources.hint_board
-import dev.kevin.kevcloche.resources.hint_frees
-import dev.kevin.kevcloche.resources.hint_none
-import dev.kevin.kevcloche.resources.hint_prepare
-import dev.kevin.kevcloche.resources.lesson_blocked
-import dev.kevin.kevcloche.resources.lesson_queue
-import dev.kevin.kevcloche.resources.lesson_tap
-import dev.kevin.kevcloche.resources.lesson_undo
-import dev.kevin.kevcloche.resources.quay_last
 import dev.kevin.kevcloche.resources.upcoming
-import dev.kevin.kevcloche.ui.components.GareIcons
+import dev.kevin.kevcloche.ui.components.ClocheIcons
+import dev.kevin.kevcloche.ui.components.Mascot
+import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.text.label
+import dev.kevin.kevcloche.ui.text.text
+import dev.kevin.kevcloche.ui.theme.ClocheColors
+import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.GareColors
-import dev.kevin.kevcloche.ui.theme.GareTheme
 import dev.kevin.kevcloche.ui.theme.Spacing
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-
-private enum class Tone(
-    val background: Color,
-    val border: Color,
-) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
-}
 
 private class Message(
     val text: String,
-    val tone: Tone,
+    val border: Color,
     val icon: ImageVector?,
+    val mood: Mood,
+    /** Toucher le bandeau d'un indice le referme. */
+    val dismiss: Boolean = false,
 )
 
 /**
- * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * Le bandeau de Jaco, de hauteur fixe pour que la scène ne bouge jamais : une seule phrase à la fois,
+ * la plus utile sur le moment (l'indice demandé, l'explication de ce qu'on vient de toucher, la leçon
+ * de la scène, la nouveauté qui approche). Jaco change de tête selon le ton ; le bord et l'icône le
+ * disent aussi : jamais la couleur seule.
  */
 @Composable
 fun MessageStrip(
     state: GameUiState,
+    onEvent: (GameEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val message = messageFor(state)
@@ -81,21 +68,30 @@ fun MessageStrip(
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
+            val shape = RoundedCornerShape(Dimens.cardRadius)
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                    .fillMaxWidth()
+                    .clip(shape)
+                    .background(ClocheColors.Paper)
+                    .border(Dimens.border, message.border, shape)
+                    .then(if (message.dismiss) Modifier.clickable { onEvent(GameEvent.HintDismissed) } else Modifier)
+                    .padding(start = Spacing.xs, end = Spacing.m, top = Spacing.xxs, bottom = Spacing.xxs)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Mascot(message.mood, Modifier.size(Dimens.avatar))
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = ClocheColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    message.text,
+                    style = ClocheTheme.type.bodyStrong.copy(fontSize = NOTE_SIZE.sp, lineHeight = NOTE_LINE.sp),
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -103,42 +99,29 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
     val hint = state.hint
+    val note = state.note
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        blocked != null ->
-            Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
-            )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
-        lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        hint != null -> Message(hint.text, ClocheColors.Gold, ClocheIcons.Hint, Mood.THINK, dismiss = true)
+        note != null ->
+            when (note.tone) {
+                Tone.GOOD -> Message(note.text, ClocheColors.Gold, ClocheIcons.BellFull, Mood.CHEER)
+                Tone.WARN -> Message(note.text, ClocheColors.Danger, ClocheIcons.Alert, Mood.MOCK)
+                Tone.INFO -> Message(note.text, ClocheColors.Line, null, Mood.HAPPY)
+            }
+        lesson != null -> Message(stringResource(lesson.text), ClocheColors.Gold, null, Mood.HAPPY)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(
+                stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)),
+                ClocheColors.Line,
+                ClocheIcons.Lock,
+                Mood.THINK,
+            )
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
-@Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
-    }
-
-private val Lesson.text: StringResource
-    get() =
-        when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
-            Lesson.UNDO -> Res.string.lesson_undo
-        }
+private const val NOTE_SIZE = 15
+private const val NOTE_LINE = 19

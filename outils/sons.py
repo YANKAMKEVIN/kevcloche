@@ -4,8 +4,9 @@
     python3 outils/sons.py      # régénère composeApp/src/commonMain/composeResources/files/sons/*.wav
 
 Le jeu lit ces fichiers avec les lecteurs du système (SoundPool, AVAudioEngine) : aucune synthèse en
-direct, donc aucun coût processeur pendant la partie. Tout est en gamme pentatonique de do : les sons
-du plateau tombent juste sur la musique.
+direct, donc aucun coût processeur pendant la partie. Le timbre maison est la petite cloche (partiels
+inharmoniques d'une cloche de bronze) ; tout est en gamme pentatonique de do : les sons de la scène
+tombent juste sur la musique.
 """
 import pathlib
 import wave
@@ -34,6 +35,16 @@ def lamelle(midi: float, seconds: float = 0.5, rate: int = RATE) -> np.ndarray:
     ring = 0.35 * np.sin(2 * np.pi * f * 3.01 * x) * np.exp(-x * 22)
     click = 0.25 * np.sin(2 * np.pi * f * 6.3 * x) * np.exp(-x * 90)
     return (body + ring + click) * np.minimum(1, x * 400)
+
+
+def cloche(midi: float, seconds: float = 0.9, rate: int = RATE) -> np.ndarray:
+    """Petite cloche de bronze : partiels inharmoniques (hum, prime, tierce mineure, quinte, nominal)."""
+    x = t(seconds, rate)
+    f = hz(midi)
+    partials = ((0.5, 0.35, 3), (1.0, 1.0, 4.5), (1.19, 0.45, 6), (1.5, 0.3, 8), (2.0, 0.5, 9), (2.74, 0.2, 14))
+    tone = sum(g * np.sin(2 * np.pi * f * r * x) * np.exp(-x * d) for r, g, d in partials)
+    strike = 0.3 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 120)
+    return (tone + strike) * np.minimum(1, x * 600)
 
 
 def bruit(seconds: float, rate: int = RATE) -> np.ndarray:
@@ -78,49 +89,46 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def apparition() -> None:
+    """Un nouveau village : un souffle de vent doux et une clochette lointaine."""
+    x = t(0.35)
+    vent = passe_bas(bruit(0.35), 0.08) * np.sin(np.pi * x / 0.35) ** 2
+    ecrire("apparition", vent + 0.25 * cloche(84, 0.35)[: len(x)], 0.45)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+def trouve() -> None:
+    """Une anomalie trouvée : un « ding » clair, la note monte d'un cran."""
+    mix = np.zeros(int(0.6 * RATE))
+    pose(mix, lamelle(79, 0.4), 0.0, 0.6)
+    pose(mix, cloche(84, 0.55), 0.04, 0.8)
+    ecrire("trouve", mix, 0.7)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def cloche_compteur() -> None:
+    """La cloche se pose dans le compteur : elle sonne, bien ronde."""
+    ecrire("cloche", cloche(79, 0.9), 0.7)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+def rate() -> None:
+    """Fausse alerte : un « bonk » de calebasse, bas et court, jamais punitif."""
+    x = t(0.16)
+    f = 180 * np.exp(-x * 10) + 90
+    bonk = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x * 30)
+    ecrire("rate", bonk + 0.15 * passe_bas(bruit(0.16), 0.3) * np.exp(-x * 80), 0.5)
 
 
-def annuler() -> None:
-    """Retour en arrière : deux notes qui redescendent."""
+def deja() -> None:
+    """Déjà vu : un petit clic de bois, neutre."""
+    x = t(0.06)
+    ecrire("deja", np.sin(2 * np.pi * 880 * x) * np.exp(-x * 90), 0.35)
+
+
+def reprise() -> None:
+    """On reprend la scène : deux notes qui remontent."""
     mix = np.zeros(int(0.34 * RATE))
-    pose(mix, lamelle(76, 0.2), 0.0)
-    pose(mix, lamelle(72, 0.26), 0.08)
-    ecrire("annuler", mix, 0.6)
+    pose(mix, lamelle(72, 0.2), 0.0)
+    pose(mix, lamelle(76, 0.26), 0.08)
+    ecrire("reprise", mix, 0.6)
 
 
 def indice() -> None:
@@ -138,12 +146,12 @@ def interface() -> None:
 
 
 def victoire() -> None:
-    """Victoire : un arpège qui grimpe et se pose sur un accord."""
-    mix = np.zeros(int(1.5 * RATE))
-    for i, midi in enumerate((72, 76, 79, 84)):
-        pose(mix, lamelle(midi, 0.6), i * 0.1)
-    for midi in (72, 76, 79, 84, 88):
-        pose(mix, lamelle(midi, 1.0), 0.46, 0.6)
+    """Victoire : un carillon de cinq cloches qui grimpe, puis toutes ensemble."""
+    mix = np.zeros(int(1.8 * RATE))
+    for i, midi in enumerate((72, 74, 76, 79, 84)):
+        pose(mix, cloche(midi, 0.8), i * 0.1, 0.7)
+    for midi in (72, 79, 84):
+        pose(mix, cloche(midi, 1.2), 0.56, 0.5)
     ecrire("victoire", mix, 0.8)
 
 
@@ -166,17 +174,18 @@ def coffre() -> None:
 
 
 def etoiles() -> None:
-    """Étoiles : trois carillons de plus en plus hauts."""
+    """Étoiles : trois clochettes de plus en plus hautes."""
     for i, midi in enumerate((79, 84, 88)):
-        mix = np.zeros(int(0.6 * RATE))
-        pose(mix, lamelle(midi, 0.55), 0.0)
-        pose(mix, lamelle(midi + 12, 0.5), 0.03, 0.4)
+        mix = np.zeros(int(0.7 * RATE))
+        pose(mix, cloche(midi, 0.65), 0.0)
+        pose(mix, lamelle(midi + 12, 0.4), 0.02, 0.3)
         ecrire(f"etoile_{i}", mix, 0.7)
 
 
 def musique() -> None:
-    """Musique d'ambiance : huit mesures qui bouclent sans couture, sanza, basse ronde et shaker léger."""
-    tempo = 100
+    """Musique d'ambiance : huit mesures qui bouclent sans couture, sanza, basse ronde, shaker léger et une
+    clochette sur le premier temps des mesures paires."""
+    tempo = 108
     beat = 60 / tempo
     bars = 8
     total = bars * 4 * beat
@@ -203,6 +212,8 @@ def musique() -> None:
             pose(mix, lamelle(chord[k], 0.5, MUSIC_RATE), start + at * beat, 0.3, MUSIC_RATE, True)
         for at, midi in melody[bar]:
             pose(mix, lamelle(midi, 0.7, MUSIC_RATE), start + at * beat, 0.42, MUSIC_RATE, True)
+        if bar % 2 == 0:
+            pose(mix, cloche(chord[2] + 12, 0.8, MUSIC_RATE), start, 0.16, MUSIC_RATE, True)
         for eighth in range(8):
             x = t(0.05, MUSIC_RATE)
             sh = (bruit(0.05, MUSIC_RATE) - passe_bas(bruit(0.05, MUSIC_RATE), 0.3)) * np.exp(-x * 70)
@@ -212,6 +223,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (apparition, trouve, cloche_compteur, rate, deja, reprise, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

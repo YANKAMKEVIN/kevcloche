@@ -4,25 +4,22 @@ import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.campaign.Daily
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.Level
-import dev.kevin.kevcloche.domain.model.LossReason
 import dev.kevin.kevcloche.domain.model.MoveResult
 import dev.kevin.kevcloche.domain.model.Status
+import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.session.GameSession
-import dev.kevin.kevcloche.domain.session.Hint
 import dev.kevin.kevcloche.domain.session.SavedRun
-import dev.kevin.kevcloche.domain.solver.Solver
-import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.text.Explain
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveRunUseCase
-import dev.kevin.kevcloche.scene.BoardScene
 import dev.kevin.kevcloche.scene.Cue
 import dev.kevin.kevcloche.scene.CueKind
 import dev.kevin.kevcloche.scene.Timing
-import kotlinx.coroutines.CoroutineDispatcher
+import dev.kevin.kevcloche.scene.VillageScene
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -31,7 +28,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /** Ce dont une partie a besoin, fourni par l'appli. */
 class GameDeps(
@@ -40,31 +36,29 @@ class GameDeps(
     val saveDailyRun: SaveDailyRunUseCase,
     val recordWin: RecordWinUseCase,
     val recordDailyWin: RecordDailyWinUseCase,
-    val feedback: BoardFeedback,
+    val recordSeen: RecordSeenUseCase,
+    val feedback: HuntFeedback,
     val timing: Timing,
     /** Horloge monotone en millisecondes, partagée avec l'écran qui dessine la scène. */
     val clock: () -> Long,
-    /** Fil de calcul du solveur (indices, impasses). */
-    val solver: CoroutineDispatcher,
 )
 
 /**
  * Le déroulé d'une partie, en Kotlin pur : il applique les touchers aux règles, programme la scène
- * animée et les sons, sauvegarde à chaque coup, signale les impasses et présente victoire ou échec
- * une fois les animations finies.
+ * animée et les sons, fait parler Jaco, sauvegarde à chaque geste et présente victoire ou échec une
+ * fois les animations finies (la célébration ne bloque jamais la main).
  */
 class GameController(
     val mode: GameMode,
     private val deps: GameDeps,
     private val scope: CoroutineScope,
 ) {
-    val level: Level
+    val village: Village
     private val session: GameSession
-    val scene: BoardScene
+    val scene: VillageScene
     private val mutable: MutableStateFlow<GameUiState>
-    private var blockedStamp = 0
+    private var noteStamp = 0
     private var outcome: Job? = null
-    private var analysis: Job? = null
 
     val state: StateFlow<GameUiState>
 
@@ -73,27 +67,27 @@ class GameController(
         val saved: SavedRun?
         when (mode) {
             is GameMode.Route -> {
-                level = Campaign.level(mode.number)
+                village = Campaign.level(mode.number)
                 saved = progress.run.takeIf { mode.number == progress.level }
             }
             is GameMode.Daily -> {
-                level = Daily.level(mode.day)
+                village = Daily.level(mode.day)
                 saved = progress.daily.run.takeIf { progress.daily.runDay == mode.day }
             }
         }
-        session = GameSession(level, saved ?: SavedRun())
-        scene = BoardScene(level, deps.timing).also { it.reset(session.state) }
+        session = GameSession(village, saved ?: SavedRun())
+        scene = VillageScene(village, deps.timing).also { it.reset(session.state, appearFrom = deps.clock()) }
         mutable = MutableStateFlow(snapshot(GameUiState(mode, session.state)))
         state = mutable.asStateFlow()
-        if (session.state.status == Status.LOST) mutable.update { it.copy(overlay = lostOverlay()) }
-        analyse()
+        deps.feedback.appear()
+        if (session.state.status == Status.LOST) mutable.update { it.copy(overlay = Overlay.Lost(Explain.lost(village))) }
     }
 
     fun onEvent(event: GameEvent) {
         when (event) {
-            is GameEvent.BusTapped -> tap(event.busId)
-            GameEvent.UndoClicked -> undo()
+            is GameEvent.PropTapped -> inspect(event.prop)
             GameEvent.HintClicked -> hint()
+            GameEvent.RetryClicked -> retry()
             GameEvent.RestartClicked -> restart()
             GameEvent.PauseClicked -> if (state.value.overlay == Overlay.None) mutable.update { it.copy(overlay = Overlay.Pause) }
             GameEvent.ResumeClicked -> if (state.value.overlay == Overlay.Pause) mutable.update { it.copy(overlay = Overlay.None) }
@@ -102,91 +96,85 @@ class GameController(
         }
     }
 
-    private fun tap(busId: Int) {
+    private fun inspect(prop: Int) {
         if (state.value.overlay != Overlay.None) return
-        when (val result = session.tap(busId)) {
-            is MoveResult.Moved -> {
-                play(scene.apply(result.events, deps.clock()))
-                save()
-                mutable.update { snapshot(it).copy(hint = null, blocked = null, deadEnd = false) }
-                when (result.state.status) {
-                    Status.WON -> won()
-                    Status.LOST -> lost()
-                    Status.PLAYING -> analyse()
-                }
+        val result = session.inspect(prop)
+        when (result) {
+            is MoveResult.Found -> {
+                seen(prop)
+                moved(result, Note(Explain.found(village, prop), Tone.GOOD, ++noteStamp))
             }
-            is MoveResult.Blocked -> {
-                scene.bump(busId, deps.clock())
-                deps.feedback.blocked()
-                mutable.update { it.copy(blocked = BlockedTap(busId, result.by, ++blockedStamp)) }
+            is MoveResult.Won -> {
+                seen(prop)
+                moved(result, Note(Explain.found(village, prop), Tone.GOOD, ++noteStamp))
+                won()
+            }
+            is MoveResult.Missed -> moved(result, Note(Explain.missed(village, prop, result.state), Tone.WARN, ++noteStamp))
+            is MoveResult.Lost -> {
+                moved(result, Note(Explain.cleared(village, prop), Tone.WARN, ++noteStamp))
+                conclude(Overlay.Lost(Explain.lost(village))) { deps.feedback.lose() }
+            }
+            is MoveResult.Known -> {
+                deps.feedback.known()
+                mutable.update { it.copy(note = Note(Explain.known(village, prop), Tone.INFO, ++noteStamp)) }
             }
             MoveResult.Ignored -> Unit
         }
     }
 
-    private fun undo() {
-        if (!session.undo()) return
-        outcome?.cancel()
-        scene.reset(session.state)
-        deps.feedback.undo()
+    private fun seen(prop: Int) {
+        village.props[prop].oddity?.let { deps.recordSeen(it) }
+    }
+
+    private fun moved(
+        result: MoveResult,
+        note: Note?,
+    ) {
+        play(scene.apply(result, deps.clock()))
         save()
-        mutable.update { snapshot(it).copy(overlay = Overlay.None, hint = null, blocked = null, deadEnd = false) }
-        analyse()
+        val keepHint = state.value.hint?.takeIf { h -> h.target !in session.state.found }
+        mutable.update { snapshot(it).copy(note = note, hint = keepHint) }
+    }
+
+    private fun retry() {
+        if (!session.retry()) return
+        outcome?.cancel()
+        deps.feedback.retry()
+        save()
+        mutable.update { snapshot(it).copy(overlay = Overlay.None, note = null, hint = null) }
     }
 
     private fun restart() {
         outcome?.cancel()
         session.restart()
-        scene.reset(session.state)
+        scene.reset(session.state, appearFrom = deps.clock())
+        deps.feedback.appear()
         save()
-        mutable.update { snapshot(it).copy(overlay = Overlay.None, hint = null, blocked = null, deadEnd = false) }
-        analyse()
+        mutable.update { snapshot(it).copy(overlay = Overlay.None, note = null, hint = null) }
     }
 
     private fun hint() {
-        if (state.value.overlay != Overlay.None || session.state.status != Status.PLAYING) return
+        if (state.value.overlay != Overlay.None) return
+        val hint = session.hint() ?: return
         deps.feedback.hint()
-        session.useHint()
         save()
-        val current = session.state
-        scope.launch {
-            val hint = withContext(deps.solver) { GameSession.hintFor(current) }
-            if (session.state !== current) return@launch
-            mutable.update { it.copy(hint = hint, deadEnd = it.deadEnd || hint == Hint.Undo) }
-        }
-    }
-
-    /** Cherche en arrière-plan si la position reste gagnable, et quel minibus montrer pendant le tutoriel. */
-    private fun analyse() {
-        analysis?.cancel()
-        if (session.state.status != Status.PLAYING) return
-        val current = session.state
-        val teaching = lesson() != null && lesson() != Lesson.UNDO
-        analysis =
-            scope.launch {
-                val solution = withContext(deps.solver) { Solver.solve(current, ANALYSIS_BUDGET) }
-                if (session.state !== current) return@launch
-                mutable.update {
-                    it.copy(
-                        deadEnd = solution.verdict == Verdict.DEAD,
-                        pointAt = if (teaching) solution.moves.firstOrNull() else null,
-                    )
-                }
-            }
+        mutable.update { snapshot(it).copy(hint = hint, note = null) }
     }
 
     private fun won() {
         val stars = session.stars()
+        val verdict = Explain.verdict(session.state, session.hints)
         val overlay =
             when (mode) {
                 is GameMode.Route -> {
                     deps.recordWin(mode.number, stars)
-                    val onRoute = mode.number <= Campaign.LEVELS
+                    val inCampaign = mode.number <= Campaign.LEVELS
                     Overlay.Won(
                         stars = stars,
                         title = (mode.number * TITLE_STEP + stars) % VICTORY_TITLES,
-                        toChest = if (onRoute) Campaign.toNextChest(mode.number) % Campaign.STAGE else 0,
-                        chest = if (onRoute && mode.number % Campaign.STAGE == 0) mode.number / Campaign.STAGE - 1 else -1,
+                        verdict = verdict,
+                        toChest = if (inCampaign) Campaign.toNextChest(mode.number) % Campaign.STAGE else 0,
+                        chest = if (inCampaign && mode.number % Campaign.STAGE == 0) mode.number / Campaign.STAGE - 1 else -1,
                         unlocks = Campaign.unlockedAt(mode.number + 1),
                         streak = 0,
                     )
@@ -197,17 +185,14 @@ class GameController(
                         deps
                             .observeProgress()
                             .value.daily.streak
-                    Overlay.Won(stars, ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES, 0, -1, null, streak)
+                    val title = ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES
+                    Overlay.Won(stars, title, verdict, 0, -1, null, streak, Daily.seed(mode.day))
                 }
             }
         conclude(overlay) { deps.feedback.win() }
     }
 
-    private fun lost() = conclude(lostOverlay()) { deps.feedback.lose() }
-
-    private fun lostOverlay(): Overlay = Overlay.Lost(session.state.loss ?: LossReason.QUAY_FULL)
-
-    /** Présente l'issue une fois les animations du dernier coup terminées. */
+    /** Présente l'issue une fois les animations du dernier geste terminées. */
     private fun conclude(
         overlay: Overlay,
         cue: () -> Unit,
@@ -215,7 +200,7 @@ class GameController(
         outcome?.cancel()
         outcome =
             scope.launch {
-                delay((scene.settleAt - deps.clock()).coerceAtLeast(0))
+                delay((scene.settleAt - deps.clock()).coerceIn(0, MAX_CUE_DELAY))
                 cue()
                 mutable.update { it.copy(overlay = overlay) }
             }
@@ -225,11 +210,12 @@ class GameController(
         if (cues.isEmpty()) return
         scope.launch {
             for (cue in cues) {
-                delay((cue.at - deps.clock()).coerceAtLeast(0).coerceAtMost(MAX_CUE_DELAY))
+                delay((cue.at - deps.clock()).coerceIn(0, MAX_CUE_DELAY))
                 when (cue.kind) {
-                    CueKind.EXIT -> deps.feedback.exit()
-                    CueKind.HOP -> deps.feedback.hop(cue.step)
-                    CueKind.DEPART -> deps.feedback.depart()
+                    CueKind.APPEAR -> deps.feedback.appear()
+                    CueKind.FOUND -> deps.feedback.found()
+                    CueKind.BELL -> deps.feedback.bell()
+                    CueKind.MISS, CueKind.LOST -> deps.feedback.miss()
                 }
             }
         }
@@ -250,20 +236,23 @@ class GameController(
         return Feature.entries.firstOrNull { it.level > number }
     }
 
-    private fun snapshot(previous: GameUiState): GameUiState =
-        previous.copy(
-            game = session.state,
-            canUndo = session.canUndo,
+    private fun snapshot(previous: GameUiState): GameUiState {
+        val s = session.state
+        val teaching = lesson() == Lesson.TAP && s.found.isEmpty() && s.status == Status.PLAYING
+        return previous.copy(
+            game = s,
             lesson = lesson(),
             upcoming = upcoming(),
-            pointAt = null,
+            pointAt = if (teaching) village.anomalies.firstOrNull() else null,
+            canRestart = session.moves.isNotEmpty() || session.hints > 0,
+            stars = session.stars(),
         )
+    }
 
     companion object {
         /** Nombre de titres de victoire différents. */
         const val VICTORY_TITLES = 8
         private const val TITLE_STEP = 3
-        private const val ANALYSIS_BUDGET = 20_000
         private const val MAX_CUE_DELAY = 5_000L
     }
 }

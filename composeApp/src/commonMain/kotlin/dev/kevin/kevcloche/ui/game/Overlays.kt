@@ -20,16 +20,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevcloche.domain.model.LossReason
 import dev.kevin.kevcloche.game.GameEvent
 import dev.kevin.kevcloche.game.Overlay
 import dev.kevin.kevcloche.resources.Res
-import dev.kevin.kevcloche.resources.lost_quay_text
-import dev.kevin.kevcloche.resources.lost_quay_title
 import dev.kevin.kevcloche.resources.lost_restart
-import dev.kevin.kevcloche.resources.lost_stuck_text
-import dev.kevin.kevcloche.resources.lost_stuck_title
-import dev.kevin.kevcloche.resources.lost_undo
+import dev.kevin.kevcloche.resources.lost_retry
+import dev.kevin.kevcloche.resources.lost_title
 import dev.kevin.kevcloche.resources.pause_home
 import dev.kevin.kevcloche.resources.pause_restart
 import dev.kevin.kevcloche.resources.pause_resume
@@ -40,13 +36,13 @@ import dev.kevin.kevcloche.ui.components.ButtonStyle
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.components.Panel
+import dev.kevin.kevcloche.ui.theme.ClocheColors
+import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import dev.kevin.kevcloche.ui.theme.Dimens
-import dev.kevin.kevcloche.ui.theme.GareColors
-import dev.kevin.kevcloche.ui.theme.GareTheme
 import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile sombre qui arrête les touchers : la scène reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -56,7 +52,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(ClocheColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +71,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = ClocheTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = ClocheTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,16 +104,15 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Trop de fausses alertes : court, expliqué, sans punition. Jaco rappelle la règle (ce qui est
+ * bizarre n'est pas forcément impossible) ; « reprendre » garde les cloches déjà trouvées et remet
+ * les alertes à zéro, « recommencer » repart de la scène vierge.
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
-    canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -127,34 +122,33 @@ fun LostOverlay(
                 .widthIn(max = Dimens.contentMaxWidth),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
+            Mascot(Mood.MOCK, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(Res.string.lost_title),
+                    style = ClocheTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    overlay.reason,
+                    style = ClocheTheme.type.body,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),
                 )
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canUndo) {
-                        AppButton(
-                            stringResource(Res.string.lost_undo),
-                            { onEvent(GameEvent.UndoClicked) },
-                            Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
-                        )
-                    }
+                    AppButton(
+                        stringResource(Res.string.lost_retry),
+                        { onEvent(GameEvent.RetryClicked) },
+                        Modifier.fillMaxWidth().testTag("reprendre-partie"),
+                        ButtonStyle.PRIMARY,
+                    )
                     AppButton(
                         stringResource(Res.string.lost_restart),
                         { onEvent(GameEvent.RestartClicked) },
                         Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
+                        ButtonStyle.SECONDARY,
+                        small = true,
                     )
                 }
             }

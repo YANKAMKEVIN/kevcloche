@@ -2,12 +2,10 @@ package dev.kevin.kevcloche.game
 
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
-import dev.kevin.kevcloche.domain.model.Blocker
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.LossReason
+import dev.kevin.kevcloche.domain.model.HuntState
 import dev.kevin.kevcloche.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : une scène de la campagne, ou la scène du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -18,7 +16,7 @@ sealed interface GameMode {
     ) : GameMode
 }
 
-/** Fenêtre affichée par-dessus le plateau (le plateau ne bouge jamais). */
+/** Fenêtre affichée par-dessus la scène (la scène ne bouge jamais). */
 sealed interface Overlay {
     data object None : Overlay
 
@@ -28,53 +26,62 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** La phrase qui nomme la performance. */
+        val verdict: String,
+        /** Scènes restantes avant le prochain coffre (campagne seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Coin du village dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
-        /** Nouveauté qui arrive au niveau suivant. */
+        /** Nouveauté qui arrive à la scène suivante. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après la scène du jour, ou 0 en campagne. */
         val streak: Int,
+        /** Graine de la scène du jour (affichée : la scène se rejoue à l'identique), ou -1. */
+        val seed: Long = -1,
     ) : Overlay
 
+    /** Trop de fausses alertes : [reason] rappelle la règle. */
     data class Lost(
-        val reason: LossReason,
+        val reason: String,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+/** Ton du bandeau : une info, une trouvaille, une fausse alerte (toujours avec son symbole). */
+enum class Tone { INFO, GOOD, WARN }
+
+/** Une réplique de Jaco dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
+data class Note(
+    val text: String,
+    val tone: Tone,
     val stamp: Int,
 )
 
 data class GameUiState(
     val mode: GameMode,
-    val game: GameState,
-    val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    val game: HuntState,
+    val note: Note? = null,
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
+    /** Élément montré par la main du tutoriel. */
     val pointAt: Int? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la route, annoncée sous le plateau. */
+    /** Prochaine nouveauté de la campagne, annoncée sous la scène. */
     val upcoming: Feature? = null,
+    val canRestart: Boolean = false,
+    /** Étoiles encore possibles si la scène se gagne maintenant. */
+    val stars: Int = 3,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Toucher un élément de la scène. */
+    data class PropTapped(
+        val prop: Int,
     ) : GameEvent
 
-    data object UndoClicked : GameEvent
-
     data object HintClicked : GameEvent
+
+    /** Reprendre après la fausse alerte de trop. */
+    data object RetryClicked : GameEvent
 
     data object RestartClicked : GameEvent
 
@@ -84,24 +91,25 @@ sealed interface GameEvent {
 
     data object HintDismissed : GameEvent
 
-    /** Gérés par l'écran (navigation) : niveau suivant et retour à l'accueil. */
+    /** Gérés par l'écran (navigation) : scène suivante et retour à l'accueil. */
     data object NextClicked : GameEvent
 
     data object HomeClicked : GameEvent
 }
 
-/** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
-interface BoardFeedback {
-    fun exit()
+/** Sons et vibrations de la partie (fournis par l'appli, muets en test). */
+interface HuntFeedback {
+    fun appear()
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun found()
 
-    fun depart()
+    fun bell()
 
-    fun blocked()
+    fun miss()
 
-    fun undo()
+    fun known()
+
+    fun retry()
 
     fun hint()
 
@@ -109,16 +117,18 @@ interface BoardFeedback {
 
     fun lose()
 
-    object Silent : BoardFeedback {
-        override fun exit() = Unit
+    object Silent : HuntFeedback {
+        override fun appear() = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun found() = Unit
 
-        override fun depart() = Unit
+        override fun bell() = Unit
 
-        override fun blocked() = Unit
+        override fun miss() = Unit
 
-        override fun undo() = Unit
+        override fun known() = Unit
+
+        override fun retry() = Unit
 
         override fun hint() = Unit
 

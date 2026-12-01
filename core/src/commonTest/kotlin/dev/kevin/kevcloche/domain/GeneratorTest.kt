@@ -1,81 +1,121 @@
 package dev.kevin.kevcloche.domain
 
-import dev.kevin.kevcloche.BLOCKED_PAIR
-import dev.kevin.kevcloche.THREE_FREE
-import dev.kevin.kevcloche.domain.generator.Difficulty
+import dev.kevin.kevcloche.SAMPLE
+import dev.kevin.kevcloche.domain.check.Checker
 import dev.kevin.kevcloche.domain.generator.GenParams
-import dev.kevin.kevcloche.domain.generator.LevelGenerator
-import dev.kevin.kevcloche.domain.model.Dir
-import dev.kevin.kevcloche.domain.model.Level
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
-import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.generator.Layout
+import dev.kevin.kevcloche.domain.generator.Pools
+import dev.kevin.kevcloche.domain.generator.VillageGenerator
+import dev.kevin.kevcloche.domain.model.Band
+import dev.kevin.kevcloche.domain.model.Box
+import dev.kevin.kevcloche.domain.model.Family
+import dev.kevin.kevcloche.domain.model.Oddity
+import dev.kevin.kevcloche.domain.model.Prop
+import dev.kevin.kevcloche.domain.model.PropKind
+import dev.kevin.kevcloche.domain.model.Quarter
+import dev.kevin.kevcloche.domain.model.Scene
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GeneratorTest {
-    private val params = GenParams(6, 6, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.3, stalls = 2, minLayers = 2)
+    private val params = GenParams(Quarter.MARCHE, props = 12)
 
     @Test
-    fun `meme graine meme niveau`() {
-        assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
-        assertNotEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 43))
+    fun `meme graine meme scene - autre graine autre scene`() {
+        assertEquals(VillageGenerator.generate(params, 7), VillageGenerator.generate(params, 7))
+        assertNotEquals(VillageGenerator.generate(params, 7), VillageGenerator.generate(params, 8))
     }
 
     @Test
-    fun `les niveaux generes sont coherents et gagnables`() {
-        for (seed in 1L..60L) {
-            val level = LevelGenerator.generate(params, seed)
-            assertNull(Rules.validate(level), "graine $seed")
-            assertEquals(params.buses, level.buses.size)
-            assertEquals(params.stalls, level.blocks.size)
-            assertEquals(params.dests, level.dests.size)
-            assertTrue(LevelGenerator.layers(level) >= 1)
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "graine $seed")
+    fun `chaque coin du village donne des scenes justes - cinq anomalies sans chevauchement`() {
+        for (quarter in Quarter.entries) {
+            for (seed in 0L until 15L) {
+                val p = GenParams(quarter, props = if (quarter == Quarter.FLEUVE) 13 else 15, quirks = 2, bias = 1.5)
+                val v = VillageGenerator.generate(p, seed)
+                assertEquals(emptyList(), Checker.problems(v), "$quarter $seed")
+                assertEquals(5, v.anomalies.size)
+                assertEquals(
+                    5,
+                    v.props
+                        .mapNotNull { it.oddity?.kind }
+                        .toSet()
+                        .size,
+                    "une anomalie par sorte d'élément",
+                )
+                assertEquals(2, v.props.count { it.quirk != null })
+                assertTrue(v.props.all { it.kind in Pools.of(quarter) })
+                assertTrue(v.props.all { it.box.w >= Scene.MIN_TARGET && it.box.h >= Scene.MIN_TARGET })
+            }
         }
     }
 
     @Test
-    fun `le mystere et le nombre de places suivent les parametres`() {
-        val level = LevelGenerator.generate(params.copy(mystery = true, slots = 5, window = 5), 3)
-        assertTrue(level.mystery)
-        assertEquals(5, level.slots)
+    fun `les familles et la discretion sont respectees - la nouveaute est imposee`() {
+        repeat(20) { seed ->
+            val p =
+                GenParams(
+                    Quarter.ECOLE,
+                    props = 11,
+                    families = setOf(Family.PLACE, Family.FORME, Family.OMBRE),
+                    must = Family.OMBRE,
+                    maxSubtle = 3,
+                )
+            val odd = VillageGenerator.generate(p, seed.toLong()).props.mapNotNull { it.oddity }
+            assertTrue(odd.all { it.family in p.families })
+            assertTrue(odd.any { it.family == Family.OMBRE })
+            val easy = VillageGenerator.generate(GenParams(Quarter.MARCHE, props = 10, maxSubtle = 2), seed.toLong())
+            assertTrue(easy.props.mapNotNull { it.oddity }.all { it.subtle <= 2 })
+        }
     }
 
     @Test
-    fun `les parametres impossibles sont refuses`() {
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(window = 9), 1) }
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(dests = 0), 1) }
-        assertFailsWith<IllegalStateException> { LevelGenerator.generate(params.copy(width = 3, height = 3, buses = 12), 1) }
+    fun `une demande impossible echoue franchement`() {
+        assertFailsWith<IllegalStateException> {
+            VillageGenerator.generate(GenParams(Quarter.MARCHE, props = 8, families = setOf(Family.OMBRE), maxSubtle = 1), 1)
+        }
     }
 
     @Test
-    fun `les couches comptent les vagues de sortie`() {
-        assertEquals(2, LevelGenerator.layers(BLOCKED_PAIR))
-        assertEquals(1, LevelGenerator.layers(THREE_FREE))
-        assertEquals(0, LevelGenerator.layers(Level(3, 3, emptyList(), emptyList(), 2)))
-        val faceToFace =
-            BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], BLOCKED_PAIR.buses[1].copy(x = 2, y = 2, dir = Dir.W)))
-        assertEquals(0, LevelGenerator.layers(faceToFace))
+    fun `l'ordre de dessin va du ciel au premier plan`() {
+        val v = VillageGenerator.generate(params, 3)
+        val bands = v.props.map { it.kind.band.ordinal }
+        assertEquals(bands.sorted(), bands)
+        val ground = v.props.filter { it.kind.band == Band.GROUND }.map { it.box.bottom }
+        assertEquals(ground.sorted(), ground)
     }
 
     @Test
-    fun `rejouer une suite de coups dit si elle gagne`() {
-        assertTrue(LevelGenerator.replays(THREE_FREE, listOf(2, 1, 0)))
-        assertFalse(LevelGenerator.replays(THREE_FREE, listOf(0, 1, 2)))
-        assertFalse(LevelGenerator.replays(BLOCKED_PAIR, listOf(0)))
+    fun `le controleur denonce chaque defaut`() {
+        assertTrue(Checker.valid(SAMPLE))
+        val tiny = SAMPLE.copy(props = SAMPLE.props + Prop(PropKind.POULE, Box.standing(60f, 120f, 10f, 10f)))
+        assertTrue(Checker.problems(tiny).any { "petit" in it })
+        val stacked = SAMPLE.copy(props = SAMPLE.props + Prop(PropKind.VILLAGEOIS, SAMPLE.props[4].box))
+        assertTrue(Checker.problems(stacked).any { "chevauchent" in it })
+        val floating = SAMPLE.copy(props = SAMPLE.props + Prop(PropKind.CHEVRE, Box(50f, 40f, 20f, 16f)))
+        assertTrue(Checker.problems(floating).any { "bande" in it })
+        val sunny = SAMPLE.copy(props = SAMPLE.props + Prop(PropKind.NUAGE, Box(14f, 14f, 22f, 14f)))
+        assertTrue(Checker.problems(sunny).any { "soleil" in it })
+        val none = SAMPLE.copy(props = SAMPLE.props.map { it.copy(oddity = null) })
+        assertTrue(Checker.problems(none).any { "anomalies" in it })
+        val twice =
+            SAMPLE.copy(
+                props =
+                    SAMPLE.props + Prop(PropKind.ARBRE, Box.standing(88f, Scene.HORIZON, 22f, 30f), Oddity.ARBRE_POISSON),
+            )
+        assertTrue(Checker.problems(twice).any { "double" in it })
+        assertFalse(Checker.valid(SAMPLE.copy(alerts = -1)))
     }
 
     @Test
-    fun `le taux de reussite au hasard distingue facile et difficile`() {
-        assertEquals(1.0, Difficulty.randomWinRate(BLOCKED_PAIR, 50, 1))
-        val rate = Difficulty.randomWinRate(THREE_FREE, 600, 1)
-        // Quatre des six ordres gagnent ; les deux autres remplissent le quai avant le Marché.
-        assertTrue(rate in 0.58..0.75, "taux $rate")
+    fun `chaque bande garde sa place`() {
+        assertTrue(Layout.fits(PropKind.PIROGUE, Box.standing(50f, 78f, 30f, 14f), Quarter.FLEUVE))
+        assertFalse(Layout.fits(PropKind.PIROGUE, Box.standing(50f, 78f, 30f, 14f), Quarter.MARCHE))
+        assertFalse(Layout.fits(PropKind.POULE, Box.standing(50f, 85f, 14f, 14f), Quarter.FLEUVE))
+        assertTrue(Layout.fits(PropKind.POULE, Box.standing(50f, 85f, 14f, 14f), Quarter.COUR))
+        assertEquals(Layout.RIVER_BANK, Layout.groundTop(Quarter.FLEUVE))
     }
 }

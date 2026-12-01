@@ -38,10 +38,18 @@ object Dimens {
     val stamp = 64.dp
     val progressBar = 14.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Cloches du compteur, sous la scène (les cloches volantes visent ces cases). */
+    val bell = 30.dp
+    val bellGap = 6.dp
+    val alert = 16.dp
+    val alertGap = 2.dp
+    val avatar = 52.dp
+    val messageStrip = 72.dp
+    val starSmall = 16.dp
 }

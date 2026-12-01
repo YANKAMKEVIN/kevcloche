@@ -1,79 +1,54 @@
 package dev.kevin.kevcloche.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
-
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : les anomalies trouvées ([found], dans l'ordre), les éléments normaux touchés
+ * ([cleared]), les fausses alertes depuis la dernière reprise ([alarms]).
  */
-data class GameState(
-    val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
-    val status: Status,
-    val loss: LossReason? = null,
+data class HuntState(
+    val village: Village,
+    val found: List<Int> = emptyList(),
+    val cleared: List<Int> = emptyList(),
+    val alarms: Int = 0,
+    val status: Status = Status.PLAYING,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    val total: Int get() = village.anomalies.size
 
-    val remaining: Int get() = level.queue.size - served
-
-    val freeSlots: Int get() = quay.count { it == null }
+    val left: Int get() = total - found.size
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
-
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un toucher. L'écran l'explique et l'anime tel quel. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
-    data class Moved(
-        val state: GameState,
-        val events: List<MoveEvent>,
+    /** Une anomalie de plus : elle s'entoure d'or et sa cloche sonne. */
+    data class Found(
+        val prop: Int,
+        val state: HuntState,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
+    /** La dernière anomalie : la scène est gagnée. */
+    data class Won(
+        val prop: Int,
+        val state: HuntState,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Un élément normal (ou seulement curieux) : fausse alerte, expliquée. */
+    data class Missed(
+        val prop: Int,
+        val state: HuntState,
+    ) : MoveResult
+
+    /** La fausse alerte de trop : la partie s'arrête (un toucher la reprend). */
+    data class Lost(
+        val prop: Int,
+        val state: HuntState,
+    ) : MoveResult
+
+    /** Un élément déjà examiné : on rappelle ce qu'il est, sans rien compter. */
+    data class Known(
+        val prop: Int,
+    ) : MoveResult
+
+    /** Geste sans objet (partie finie, numéro inconnu). */
     data object Ignored : MoveResult
 }

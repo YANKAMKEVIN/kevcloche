@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.model.Progress
+import dev.kevin.kevcloche.domain.text.Cabinet
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.presentation.navigation.AppNavigator
 import kotlinx.coroutines.flow.SharingStarted
@@ -11,15 +12,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Une gare du carnet de route. */
+/** Un coin du village dans le carnet de tournée. */
 data class StageCard(
     val index: Int,
-    /** Niveaux gagnés dans cette gare (0..10). */
+    /** Scènes gagnées dans ce coin du village (0..10). */
     val won: Int,
     val stars: Int,
-    /** Tampon obtenu : les dix niveaux sont gagnés. */
+    /** Tampon obtenu : les dix scènes sont gagnées. */
     val stamped: Boolean,
-    /** Gare en cours. */
+    /** Coin du village en cours. */
     val current: Boolean,
 )
 
@@ -27,8 +28,10 @@ data class AlbumUiState(
     val stages: List<StageCard> = emptyList(),
     val stars: Int = 0,
     val bestStreak: Int = 0,
-    /** Niveaux gagnés au-delà de la route. */
+    /** Scènes gagnées au-delà de la campagne. */
     val beyond: Int = 0,
+    /** Le cabinet des bizarreries : les anomalies déjà trouvées, par famille. */
+    val cabinet: List<Cabinet.Shelf> = Cabinet.shelves(emptySet()),
 )
 
 class AlbumViewModel(
@@ -61,6 +64,6 @@ class AlbumViewModel(
                     current = Campaign.stage(p.level) == i && p.level <= Campaign.LEVELS,
                 )
             }
-        return AlbumUiState(stages, p.totalStars, p.daily.bestStreak, (p.won - Campaign.LEVELS).coerceAtLeast(0))
+        return AlbumUiState(stages, p.totalStars, p.daily.bestStreak, (p.won - Campaign.LEVELS).coerceAtLeast(0), Cabinet.shelves(p.seen))
     }
 }

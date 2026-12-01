@@ -6,6 +6,7 @@ import dev.kevin.kevcloche.domain.repository.Calendar
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
+import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcloche.domain.usecase.ResetProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.SaveDailyRunUseCase
@@ -25,7 +26,6 @@ import dev.kevin.kevcloche.presentation.navigation.AppNavigator
 import dev.kevin.kevcloche.presentation.settings.SettingsViewModel
 import dev.kevin.kevcloche.scene.Timing
 import dev.kevin.kit.ui.PlatformServices
-import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -56,6 +56,7 @@ val domainModule: Module =
         factory { SaveDailyRunUseCase(get()) }
         factory { RecordWinUseCase(get()) }
         factory { RecordDailyWinUseCase(get()) }
+        factory { RecordSeenUseCase(get()) }
         factory { UpdateSettingsUseCase(get()) }
         factory { ResetProgressUseCase(get()) }
         factory { TodayUseCase(get()) }
@@ -78,10 +79,10 @@ val presentationModule: Module =
                 saveDailyRun = get(),
                 recordWin = get(),
                 recordDailyWin = get(),
+                recordSeen = get(),
                 feedback = get<GameFeedback>(),
                 timing = if (get<AppConfig>().fast) Timing.INSTANT else Timing(),
                 clock = clock::now,
-                solver = Dispatchers.Default,
             )
         }
         viewModel { HomeViewModel(get(), get(), get(), get()) }

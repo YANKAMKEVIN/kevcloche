@@ -6,6 +6,7 @@ import dev.kevin.kevcloche.data.save.ProgressFormat
 import dev.kevin.kevcloche.data.time.SystemCalendar
 import dev.kevin.kevcloche.domain.model.DailyProgress
 import dev.kevin.kevcloche.domain.model.GameSettings
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
 import dev.kevin.kevcloche.domain.session.SavedRun
 import dev.kevin.kit.save.MemoryStore
@@ -23,9 +24,10 @@ class SaveTest {
         Progress(
             level = 4,
             stars = listOf(3, 2, 1),
-            run = SavedRun(listOf(2, 0), undos = 1, hints = 2),
+            run = SavedRun(listOf(2, 0), retries = 1, hints = 2),
             daily = DailyProgress(runDay = 20_800, run = SavedRun(listOf(5)), lastWin = 20_799, streak = 4, bestStreak = 9),
             settings = GameSettings(music = 0.0, sfx = 0.5, haptics = false),
+            seen = setOf(Oddity.BALLON_CARRE, Oddity.ARBRE_POISSON),
             writes = 12,
         )
 
@@ -41,7 +43,7 @@ class SaveTest {
     fun `le format est stable octet pour octet`() {
         assertEquals(
             """{"version":1,"level":1,"stars":[],"daily":{"runDay":0,"lastWin":-1,"streak":0,"bestStreak":0},""" +
-                """"settings":{"music":0.45,"sfx":0.8,"haptics":true},"writes":0}""",
+                """"settings":{"music":0.45,"sfx":0.8,"haptics":true},"seen":[],"writes":0}""",
             ProgressFormat.encode(Progress()),
         )
     }
@@ -51,15 +53,16 @@ class SaveTest {
         val p =
             ProgressFormat.sanitize(
                 parse(
-                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5],"undos":-4},"daily":7,""" +
-                        """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"writes":-1}""",
+                    """{"level":"x","stars":[3,9,"a"],"run":{"moves":[1,"z",99,2.5,100],"retries":-4},"daily":7,""" +
+                        """"settings":{"music":3,"sfx":"fort","haptics":"oui"},"seen":["BALLON_CARRE",4,"INCONNU"],"writes":-1}""",
                 ),
             )
         assertEquals(1, p.level)
         assertEquals(emptyList(), p.stars)
-        assertEquals(SavedRun(listOf(1), 0, 0), p.run)
+        assertEquals(SavedRun(listOf(1, 100), 0, 0), p.run)
         assertEquals(DailyProgress(), p.daily)
         assertEquals(GameSettings(music = 1.0), p.settings)
+        assertEquals(setOf(Oddity.BALLON_CARRE), p.seen)
         assertEquals(0, p.writes)
     }
 
@@ -76,8 +79,9 @@ class SaveTest {
     @Test
     fun `une partie en cours vide ou trop longue est ignoree`() {
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(250) { 1 }.joinToString(",")}]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
+        assertEquals(SavedRun(hints = 2), ProgressFormat.sanitize(parse("""{"run":{"hints":2}}""")).run)
     }
 
     @Test

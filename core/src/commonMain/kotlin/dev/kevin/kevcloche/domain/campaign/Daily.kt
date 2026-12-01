@@ -1,15 +1,28 @@
 package dev.kevin.kevcloche.domain.campaign
 
 import dev.kevin.kevcloche.domain.generator.GenParams
-import dev.kevin.kevcloche.domain.generator.LevelGenerator
-import dev.kevin.kevcloche.domain.model.Level
+import dev.kevin.kevcloche.domain.generator.VillageGenerator
+import dev.kevin.kevcloche.domain.model.Quarter
+import dev.kevin.kevcloche.domain.model.Village
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** La scène du jour : une par jour, la même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    /** Réglages du jour : un coin qui tourne, une scène bien remplie, toutes les familles, une fausse piste. */
+    fun params(day: Long): GenParams {
+        val quarter = Quarter.entries[(day % Quarter.entries.size).toInt()]
+        return GenParams(
+            quarter = quarter,
+            props = if (quarter == Quarter.FLEUVE) PROPS - 1 else PROPS,
+            maxSubtle = 3,
+            bias = BIAS,
+            quirks = 1,
+        )
+    }
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun level(day: Long): Village = VillageGenerator.generate(params(day), seed(day))
+
+    /** Graine du jour, affichée en fin de partie : la scène se rejoue à l'identique. */
+    fun seed(day: Long): Long = DAY_SEED + day
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +44,6 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val PROPS = 14
+    private const val BIAS = 1.0
 }

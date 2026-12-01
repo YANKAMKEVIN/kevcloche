@@ -1,113 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Ça\ncloche</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre la scène %1$d</string>
+    <string name="home_daily_locked">Scène du jour dès la scène %1$d</string>
+    <string name="home_daily_done">Scène du jour réussie</string>
+    <string name="home_daily_pitch">Un village par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d scène</item>
+        <item quantity="other">Coffre dans %1$d scènes</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">Le Marché</string>
+    <string name="stage_1">La Cour</string>
+    <string name="stage_2">Le Bord du fleuve</string>
+    <string name="stage_3">L’École</string>
+    <string name="stage_4">La Fête</string>
+    <string name="stage_5">Le Soir</string>
 
     <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_level">Scène %1$d</string>
+    <string name="game_daily">Scène du jour</string>
+    <string name="game_hard">Scène corsée</string>
+    <string name="game_beyond">Hors campagne</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <string name="game_scene">Le village. Touche ce qui cloche.</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Encore %1$d étoile possible</item>
+        <item quantity="other">Encore %1$d étoiles possibles</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
-    <string name="tool_undo">Annuler</string>
-    <string name="tool_hint">Indice</string>
+    <string name="tool_hint">Loupe</string>
     <string name="tool_restart">Rejouer</string>
 
-    <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d cloches sur %2$d</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">%1$d fausse alerte encore permise</item>
+        <item quantity="other">%1$d fausses alertes encore permises</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">Un nuage</string>
+    <string name="prop_oiseaux">Des oiseaux</string>
+    <string name="prop_maison">Une case</string>
+    <string name="prop_arbre">Un manguier</string>
+    <string name="prop_palmier">Un palmier</string>
+    <string name="prop_horloge">L’horloge</string>
+    <string name="prop_lampadaire">Un lampadaire</string>
+    <string name="prop_drapeau">Un drapeau</string>
+    <string name="prop_villageois">Un habitant</string>
+    <string name="prop_chevre">Une chèvre</string>
+    <string name="prop_poule">Une poule</string>
+    <string name="prop_moto">Un moto-taxi</string>
+    <string name="prop_jarre">Une jarre</string>
+    <string name="prop_etal">Un étal de tomates</string>
+    <string name="prop_ballon">Un ballon</string>
+    <string name="prop_pirogue">Une pirogue</string>
+    <string name="prop_found">ça cloche, trouvé</string>
+    <string name="prop_cleared">normal, déjà touché</string>
+    <string name="prop_hinted">dans la loupe</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Un détail est impossible. Touche-le !</string>
+    <string name="lesson_several">Deux choses clochent cette fois. Les cloches en bas comptent tes trouvailles.</string>
+    <string name="lesson_alerts">Attention : toucher une chose normale, c’est une fausse alerte. Au bout de trois, on reprend.</string>
+    <string name="lesson_hint">Coincé ? La loupe montre où chercher, puis quoi chercher. Sans limite, contre une étoile.</string>
+    <string name="upcoming">Scène %1$d : %2$s</string>
+    <string name="feature_pesanteur">la pesanteur à l’envers</string>
+    <string name="feature_nombre">les comptes qui ne tombent pas juste</string>
+    <string name="feature_ombre">les ombres qui regardent le soleil</string>
+    <string name="feature_curiosites">les curiosités : bizarres, mais vraies</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta scène est gardée, toucher par toucher.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
+    <string name="win_title_0">Ça sonne !</string>
+    <string name="win_title_1">Tout trouvé !</string>
+    <string name="win_title_2">Bien vu !</string>
+    <string name="win_title_3">Œil de perroquet !</string>
+    <string name="win_title_4">Rien ne t’échappe !</string>
+    <string name="win_title_5">Village démasqué !</string>
+    <string name="win_title_6">Carillon complet !</string>
+    <string name="win_title_7">Quel coup d’œil !</string>
+    <string name="win_praise_3">Sans loupe ni reprise : même Jaco est bluffé.</string>
+    <string name="win_praise_2">Presque sans aide : bien joué.</string>
+    <string name="win_praise_1">Scène réussie, avec un coup de pouce.</string>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
+    <string name="win_unlock">À la scène suivante : %1$s.</string>
+    <string name="win_seed">Graine du jour : %1$d</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
+    <string name="lost_title">Trop de fausses alertes !</string>
+    <string name="lost_retry">Reprendre (tes cloches restent)</string>
+    <string name="lost_restart">Recommencer la scène</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,19 +117,19 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
+    <string name="how_1">Dans chaque village, cinq choses sont impossibles : un poisson dans un arbre, des roues carrées…</string>
+    <string name="how_2">Touche-les : chacune s’entoure d’or et fait sonner une cloche. Jaco t’explique pourquoi ça cloche.</string>
+    <string name="how_3">Une chose bizarre mais possible n’est pas une anomalie. Trop de fausses alertes, et on reprend, sans rien perdre.</string>
+    <string name="how_4">La loupe montre où chercher, puis quoi chercher. Toujours là, sans limite : elle coûte juste une étoile.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
+    <!-- Carnet de tournée -->
+    <string name="album_title">Carnet de tournée</string>
+    <string name="album_progress">%1$d / %2$d scènes</string>
+    <string name="album_locked">S’ouvre à la scène %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
     <string name="album_stamp_todo">Tampon à gagner</string>
     <plurals name="album_best_streak">
@@ -135,7 +137,18 @@
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d scène réussie au-delà de la campagne.</item>
+        <item quantity="other">Et %1$d scènes réussies au-delà de la campagne.</item>
     </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Cabinet des bizarreries</string>
+    <string name="cabinet_pitch">Chaque anomalie trouvée y entre avec son étiquette.</string>
+    <string name="cabinet_shelf">%1$s : %2$d / %3$d</string>
+    <string name="cabinet_empty">Rien encore sur cette étagère.</string>
+    <string name="family_place">Pas à sa place</string>
+    <string name="family_forme">Formes impossibles</string>
+    <string name="family_pesanteur">Pesanteur à l’envers</string>
+    <string name="family_nombre">Comptes faux</string>
+    <string name="family_ombre">Ombres menteuses</string>
 </resources>

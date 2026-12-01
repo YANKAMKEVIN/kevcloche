@@ -1,14 +1,15 @@
 package dev.kevin.kevcloche
 
-import dev.kevin.kevcloche.domain.model.Bus
-import dev.kevin.kevcloche.domain.model.Dest
-import dev.kevin.kevcloche.domain.model.Dir
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.Level
-import dev.kevin.kevcloche.domain.model.MoveResult
+import dev.kevin.kevcloche.domain.model.Box
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Progress
+import dev.kevin.kevcloche.domain.model.Prop
+import dev.kevin.kevcloche.domain.model.PropKind
+import dev.kevin.kevcloche.domain.model.Quarter
+import dev.kevin.kevcloche.domain.model.Quirk
+import dev.kevin.kevcloche.domain.model.Scene
+import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
-import dev.kevin.kevcloche.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -30,35 +31,27 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
-
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
-
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
+/**
+ * Scène d'école : 0 nuage normal, 1 maison avec une chèvre sur le toit (curiosité), 2 manguier au
+ * poisson (anomalie), 3 poule à l'œuf carré (anomalie), 4 villageois normal. Deux fausses alertes permises.
+ */
+val SAMPLE =
+    Village(
+        Quarter.MARCHE,
+        sunLeft = true,
+        props =
+            listOf(
+                Prop(PropKind.NUAGE, Box(60f, 13f, 22f, 14f)),
+                Prop(PropKind.MAISON, Box.standing(22f, Scene.HORIZON, 26f, 26f), quirk = Quirk.MAISON_CHEVRE_SUR_LE_TOIT),
+                Prop(PropKind.ARBRE, Box.standing(66f, Scene.HORIZON, 22f, 30f), Oddity.ARBRE_POISSON),
+                Prop(PropKind.POULE, Box.standing(30f, 98f, 14f, 14f), Oddity.POULE_OEUF_CARRE, look = 1),
+                Prop(PropKind.VILLAGEOIS, Box.standing(76f, 108f, 14f, 26f)),
+            ),
+        alerts = 2,
     )
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+const val CLOUD = 0
+const val HOUSE = 1
+const val TREE = 2
+const val HEN = 3
+const val VILLAGER = 4

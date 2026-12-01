@@ -4,10 +4,10 @@ import dev.kevin.kevcloche.domain.campaign.Campaign
 import dev.kevin.kevcloche.domain.campaign.Daily
 import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
+import dev.kevin.kevcloche.domain.check.Checker
 import dev.kevin.kevcloche.domain.generator.Difficulty
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
-import dev.kevin.kevcloche.domain.solver.Verdict
+import dev.kevin.kevcloche.domain.model.Family
+import dev.kevin.kevcloche.domain.model.Quarter
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -16,115 +16,96 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CampaignTest {
+    private val levels = (1..Campaign.LEVELS).map { Campaign.level(it) }
+
     @Test
-    fun `les soixante niveaux sont coherents et gagnables`() {
-        for (number in 1..Campaign.LEVELS) {
-            val level = Campaign.level(number)
-            assertNull(Rules.validate(level), "niveau $number")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
-            // Cibles de jeu d'au moins 44 dp sur un écran de 360 dp : sept colonnes au plus.
-            assertTrue(level.width <= 7 && level.height <= 8, "niveau $number")
-            assertTrue(level.slots in 2..6, "niveau $number")
+    fun `les soixante scenes sont toutes justes et figees`() {
+        levels.forEachIndexed { i, v ->
+            assertEquals(emptyList(), Checker.problems(v), "scène ${i + 1}")
+            assertEquals(v, Campaign.level(i + 1))
+            assertEquals(Quarter.entries[Campaign.stage(i + 1)], v.quarter)
         }
+        assertEquals(levels.size, levels.toSet().size)
     }
 
     @Test
-    fun `le premier niveau se gagne en un geste`() {
-        val level = Campaign.level(1)
-        assertEquals(1, level.buses.size)
-        assertEquals(Lesson.TAP, Campaign.lesson(1))
-        assertEquals(listOf(0), Solver.solve(Rules.initial(level)).moves)
+    fun `le tutoriel monte d'une anomalie a la fois - le premier niveau se gagne en un geste`() {
+        assertEquals(listOf(1, 2, 3, 4), levels.take(4).map { it.anomalies.size })
+        assertEquals(0, levels[0].alerts)
+        assertEquals(0, levels[1].alerts)
+        assertTrue(levels[2].alerts > 0)
+        assertEquals(Lesson.entries, (1..4).map { Campaign.lesson(it) })
+        assertNull(Campaign.lesson(5))
+        (5..Campaign.LEVELS).forEach { assertEquals(5, levels[it - 1].anomalies.size, "scène $it") }
     }
 
     @Test
-    fun `chaque lecon arrive une fois dans l'ordre`() {
-        assertEquals(listOf(Lesson.TAP, Lesson.BLOCKED, Lesson.QUEUE, Lesson.UNDO, null), (1..5).map(Campaign::lesson))
+    fun `les familles s'ouvrent a leur heure et la nouveaute est dans sa scene`() {
+        levels.forEachIndexed { i, v ->
+            val n = i + 1
+            val allowed = Campaign.families(n)
+            assertTrue(v.props.mapNotNull { it.oddity?.family }.all { it in allowed }, "scène $n")
+            if (n < Feature.CURIOSITES.level) assertTrue(v.props.none { it.quirk != null }, "scène $n")
+        }
+        assertTrue(levels[10].props.any { it.oddity?.family == Family.PESANTEUR })
+        assertTrue(levels[20].props.any { it.oddity?.family == Family.NOMBRE })
+        assertTrue(levels[30].props.any { it.oddity?.family == Family.OMBRE })
+        assertTrue(levels[40].props.any { it.quirk != null })
+        assertEquals(Feature.PESANTEUR, Campaign.unlockedAt(11))
+        assertNull(Campaign.unlockedAt(12))
     }
 
     @Test
-    fun `la difficulte monte de gare en gare`() {
-        val byStage =
-            (0 until Campaign.STAGES).map { stage ->
-                (1..Campaign.STAGE)
-                    .map { Difficulty.randomWinRate(Campaign.level(stage * Campaign.STAGE + it), 200, 11) }
-                    .average()
+    fun `la difficulte monte de coin en coin`() {
+        val stages =
+            (4 until Campaign.LEVELS).groupBy { it / Campaign.STAGE }.values.map { idx ->
+                idx.map { Difficulty.score(levels[it]) }.average()
             }
-        for (i in 1 until byStage.size) assertTrue(byStage[i] < byStage[i - 1], "gares ${i - 1} et $i : $byStage")
-        assertTrue(byStage.first() > 0.7 && byStage.last() < 0.1, "$byStage")
+        stages.zipWithNext().forEach { (a, b) -> assertTrue(b > a, "moyennes $stages") }
+        assertTrue(
+            levels
+                .take(4)
+                .map { it.props.size }
+                .zipWithNext()
+                .all { (a, b) -> b >= a },
+        )
     }
 
     @Test
-    fun `les niveaux corses sont plus durs que leur voisin`() {
-        var harder = 0
-        val hard = (1..Campaign.LEVELS).filter(Campaign::isHard)
-        for (number in hard) {
-            val rate = Difficulty.randomWinRate(Campaign.level(number), 300, 5)
-            val before = Difficulty.randomWinRate(Campaign.level(number - 1), 300, 5)
-            if (rate < before) harder++
-        }
-        assertEquals(11, hard.size)
-        assertTrue(harder >= hard.size - 2, "$harder sur ${hard.size}")
-    }
-
-    @Test
-    fun `les nouveautes apparaissent au niveau annonce`() {
-        assertTrue((1 until Feature.LONG_BUS.level).all { n -> Campaign.level(n).buses.all { it.len == 2 } })
-        assertTrue((1 until Feature.STALLS.level).all { Campaign.level(it).blocks.isEmpty() })
-        assertTrue((1 until Feature.MYSTERY.level).none { Campaign.level(it).mystery })
-        assertTrue(Campaign.level(Feature.LONG_BUS.level).buses.any { it.len == 3 })
-        assertTrue(Campaign.level(Feature.STALLS.level).blocks.isNotEmpty())
-        assertTrue(Campaign.level(Feature.MYSTERY.level).mystery)
-        assertEquals(Feature.STALLS, Campaign.unlockedAt(21))
-        assertNull(Campaign.unlockedAt(22))
-    }
-
-    @Test
-    fun `gares coffres et niveaux corses`() {
-        assertEquals(0, Campaign.stage(1))
-        assertEquals(0, Campaign.stage(10))
-        assertEquals(1, Campaign.stage(11))
-        assertEquals(5, Campaign.stage(60))
-        assertEquals(5, Campaign.stage(75))
-        assertFalse(Campaign.isHard(5))
-        assertTrue(Campaign.isHard(10))
-        assertTrue(Campaign.isHard(15))
-        assertFalse(Campaign.isHard(16))
-        assertEquals(9, Campaign.toNextChest(1))
-        assertEquals(1, Campaign.toNextChest(9))
-        assertEquals(10, Campaign.toNextChest(10))
-        assertEquals(0, Campaign.chests(9))
-        assertEquals(1, Campaign.chests(10))
-        assertEquals(6, Campaign.chests(200))
-    }
-
-    @Test
-    fun `la route continue apres le dernier niveau`() {
-        for (number in listOf(61, 62, 100, 365)) {
-            val level = Campaign.level(number)
-            assertNull(Rules.validate(level))
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "niveau $number")
-        }
+    fun `apres la campagne - les scenes continuent sans fin`() {
+        (61..75).forEach { assertTrue(Checker.valid(Campaign.level(it)), "scène $it") }
+        assertEquals(Campaign.STAGES - 1, Campaign.stage(200))
         assertFailsWith<IllegalArgumentException> { Campaign.level(0) }
     }
 
     @Test
-    fun `le depart du jour est le meme pour tous et gagnable chaque jour`() {
-        assertEquals(Daily.level(20_800), Daily.level(20_800))
-        for (day in 20_800L until 20_860L) {
-            val level = Daily.level(day)
-            assertNull(Rules.validate(level), "jour $day")
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "jour $day")
-        }
+    fun `coffres et scenes corsees`() {
+        assertEquals(10, Campaign.toNextChest(0))
+        assertEquals(1, Campaign.toNextChest(9))
+        assertEquals(10, Campaign.toNextChest(10))
+        assertEquals(0, Campaign.chests(9))
+        assertEquals(6, Campaign.chests(99))
+        assertFalse(Campaign.isHard(5))
+        assertTrue(Campaign.isHard(10))
+        assertTrue(Campaign.isHard(15))
+        assertFalse(Campaign.isHard(16))
+        assertTrue(Campaign.params(15).props > Campaign.params(14).props)
     }
 
     @Test
-    fun `la serie avance d'un jour sur l'autre et tombe apres un jour saute`() {
-        assertEquals(1, Daily.nextStreak(100, -1, 0))
-        assertEquals(4, Daily.nextStreak(100, 99, 3))
-        assertEquals(3, Daily.nextStreak(100, 100, 3))
-        assertEquals(1, Daily.nextStreak(100, 97, 3))
-        assertEquals(3, Daily.liveStreak(100, 99, 3))
-        assertEquals(3, Daily.liveStreak(100, 100, 3))
-        assertEquals(0, Daily.liveStreak(101, 99, 3))
+    fun `la scene du jour change chaque jour et fait la serie`() {
+        (20_000L until 20_030L).forEach { d ->
+            val v = Daily.level(d)
+            assertTrue(Checker.valid(v), "jour $d")
+            assertEquals(5, v.anomalies.size)
+            assertEquals(v, Daily.level(d))
+        }
+        assertTrue(Daily.level(20_000L) != Daily.level(20_001L))
+        assertEquals(20_000L + 500_000L, Daily.seed(20_000L))
+        assertEquals(4, Daily.nextStreak(10, 10, 4))
+        assertEquals(5, Daily.nextStreak(11, 10, 4))
+        assertEquals(1, Daily.nextStreak(13, 10, 4))
+        assertEquals(4, Daily.liveStreak(11, 10, 4))
+        assertEquals(0, Daily.liveStreak(12, 10, 4))
     }
 }

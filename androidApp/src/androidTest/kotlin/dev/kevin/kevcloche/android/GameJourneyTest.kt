@@ -3,20 +3,19 @@ package dev.kevin.kevcloche.android
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.SystemClock
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevcloche.domain.campaign.Campaign
-import dev.kevin.kevcloche.domain.model.GameState
-import dev.kevin.kevcloche.domain.model.MoveResult
-import dev.kevin.kevcloche.domain.model.Status
-import dev.kevin.kevcloche.domain.rules.Rules
-import dev.kevin.kevcloche.domain.solver.Solver
+import dev.kevin.kevcloche.domain.model.Village
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -26,8 +25,9 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Parcours complet sur un vrai Android : accueil, premier niveau gagné en un geste, niveaux suivants,
- * minibus bloqué, échec annulé, retour système (pause), reprise après fermeture, carnet et réglages.
+ * Parcours complet sur un vrai Android : accueil, première scène gagnée en un geste, scènes
+ * suivantes, fausse alerte expliquée, trop de fausses alertes puis reprise, retour système (pause),
+ * reprise après fermeture, loupe d'indice, carnet et réglages.
  * Mesure le temps jusqu'au premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
 @RunWith(AndroidJUnit4::class)
@@ -62,6 +62,10 @@ class GameJourneyTest {
 
     private fun ComposeTestRule.tap(tag: String) {
         waitTag(tag)
+        // Un bouton au bas d'un écran qui défile doit d'abord être amené à l'écran.
+        if (onAllNodes(hasTestTag(tag) and hasAnyAncestor(hasScrollAction())).fetchSemanticsNodes().isNotEmpty()) {
+            onNodeWithTag(tag).performScrollTo()
+        }
         onNodeWithTag(tag).performClick()
         waitForIdle()
     }
@@ -73,69 +77,69 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
-    private fun win(number: Int) {
-        Solver.solve(Rules.initial(Campaign.level(number))).moves.forEach { rule.tap("bus-$it") }
+    private fun normals(village: Village): List<Int> = village.props.indices - village.anomalies.toSet()
+
+    /** Gagne la scène : touche chaque anomalie pas encore trouvée. */
+    private fun win(
+        number: Int,
+        found: Set<Int> = emptySet(),
+    ) {
+        Campaign
+            .level(number)
+            .anomalies
+            .filter { it !in found }
+            .forEach { rule.tap("element-$it") }
         rule.waitTag("victoire")
     }
 
-    private fun losingLine(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (state.status == Status.LOST) return emptyList()
-        if (depth == 0 || state.status != Status.PLAYING) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            losingLine(next, depth - 1)?.let { return listOf(id) + it }
-        }
-        return null
+    private fun next() {
+        rule.tap("suivant")
+        rule.waitGone("victoire")
     }
 
     @Test
-    fun deLAccueilAuSixiemeNiveau() {
-        // Premier geste : accueil, un bouton, le plateau. Moins de dix secondes, deux écrans.
+    fun deLAccueilALaSixiemeScene() {
+        // Premier geste : accueil, un bouton, la scène. Moins de dix secondes, deux écrans.
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
         rule.tap("jouer")
-        rule.waitTag("bus-0")
+        val key = Campaign.level(1).anomalies.single()
+        rule.waitTag("element-$key")
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
-        capture("02-niveau-1")
-        rule.tap("bus-0")
+        capture("02-scene-1")
+        rule.tap("element-$key")
         rule.waitTag("victoire")
         capture("03-victoire")
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        next()
 
-        // Niveau 2 : toucher un minibus bloqué l'explique.
-        val two = Rules.initial(Campaign.level(2))
-        rule.tap("bus-${two.level.buses.first { !Rules.canExit(two, it.id) }.id}")
-        capture("04-bloque")
+        // Scène 2 : deux anomalies, deux cloches.
+        capture("04-deux-cloches")
         win(2)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
-        win(LAST_LESSON - 1)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
-        capture("05-niveau-4")
+        next()
+        // Scène 3 : une fausse alerte, que Jaco explique.
+        rule.tap("element-${normals(Campaign.level(3)).first()}")
+        capture("05-fausse-alerte")
+        win(3)
+        next()
         win(LAST_LESSON)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        next()
 
-        // Niveau 5 : échec, expliqué, annulé d'un toucher.
-        checkNotNull(losingLine(Rules.initial(Campaign.level(LOSS_LEVEL)), LOSS_DEPTH)).forEach { rule.tap("bus-$it") }
+        // Scène 5 : trop de fausses alertes, expliqué ; on reprend en gardant ses cloches.
+        val five = Campaign.level(LOST_SCENE)
+        val first = five.anomalies.first()
+        rule.tap("element-$first")
+        normals(five).take(five.alerts).forEach { rule.tap("element-$it") }
         rule.waitTag("echec")
         capture("06-echec")
-        rule.tap("annuler-dernier")
+        rule.tap("reprendre-partie")
         rule.waitGone("echec")
-        rule.tap("recommencer")
-        win(LOSS_LEVEL)
-        rule.tap("suivant")
-        rule.waitGone("victoire")
+        win(LOST_SCENE, setOf(first))
+        next()
 
-        // Niveau 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
-        val six = Solver.solve(Rules.initial(Campaign.level(LOSS_LEVEL + 1))).moves
-        rule.tap("bus-${six.first()}")
+        // Scène 6 : une anomalie trouvée, retour système (pause), puis l'appli se ferme et reprend la partie.
+        val six = Campaign.level(LOST_SCENE + 1).anomalies.first()
+        rule.tap("element-$six")
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("07-pause")
@@ -146,14 +150,13 @@ class GameJourneyTest {
         rule.waitTag("ecran-accueil")
         rule.tap("jouer")
         rule.waitTag("ecran-partie")
-        assertTrue("La partie en cours a repris", !rule.exists("bus-${six.first()}"))
-        capture("09-reprise")
-        six.drop(1).forEach { rule.tap("bus-$it") }
-        rule.waitTag("victoire")
+        rule.tap("indice")
+        capture("09-reprise-loupe")
+        win(LOST_SCENE + 1, setOf(six))
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
 
-        // Carnet de route et réglages.
+        // Carnet de tournée (et cabinet des bizarreries), puis réglages.
         rule.tap("carnet")
         rule.waitTag("ecran-carnet")
         capture("10-carnet")
@@ -171,7 +174,6 @@ class GameJourneyTest {
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
         const val LAST_LESSON = 4
-        const val LOSS_LEVEL = 5
-        const val LOSS_DEPTH = 8
+        const val LOST_SCENE = 5
     }
 }
