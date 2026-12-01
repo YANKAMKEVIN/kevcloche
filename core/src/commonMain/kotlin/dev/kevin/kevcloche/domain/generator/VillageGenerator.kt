@@ -18,7 +18,8 @@ import dev.kevin.kit.random.Mulberry32
  *  - [props] : nombre total d'éléments ; [anomalies] : combien portent une anomalie (1 à 5) ;
  *  - [families] : familles d'anomalies permises ; [must] : famille qui doit apparaître (une nouveauté) ;
  *  - [maxSubtle] : discrétion maximale ; [bias] : penchant pour les anomalies discrètes (0 : aucun) ;
- *  - [quirks] : curiosités possibles posées en fausses pistes ; [alerts] : fausses alertes permises.
+ *  - [quirks] : curiosités possibles posées en fausses pistes ; [alerts] : fausses alertes permises ;
+ *  - [avoid] : anomalies à garder pour plus tard si l'on peut.
  */
 data class GenParams(
     val quarter: Quarter,
@@ -30,6 +31,8 @@ data class GenParams(
     val bias: Double = 0.0,
     val quirks: Int = 0,
     val alerts: Int = Village.DEFAULT_ALERTS,
+    /** Anomalies à éviter si possible (celles de la scène précédente) : pas de redite d'une scène à l'autre. */
+    val avoid: Set<Oddity> = emptySet(),
 ) {
     companion object {
         const val MAX_ANOMALIES = 5
@@ -43,7 +46,7 @@ data class GenParams(
  */
 object VillageGenerator {
     private const val ATTEMPTS = 300
-    private const val TRIES_PER_PROP = 90
+    private const val TRIES_PER_PROP = 40
 
     fun generate(
         p: GenParams,
@@ -100,7 +103,12 @@ object VillageGenerator {
         rng: Mulberry32,
     ): List<Oddity>? {
         val allowed = Oddity.entries.filter { it.family in p.families && it.subtle <= p.maxSubtle && it.kind in pool }
-        val ranked = allowed.map { it to it.subtle * p.bias + rng.next() * SPREAD }.sortedByDescending { it.second }.map { it.first }
+        val ranked =
+            allowed
+                .map { it to it.subtle * p.bias + rng.next() * SPREAD }
+                .sortedByDescending { it.second }
+                .map { it.first }
+                .sortedBy { it in p.avoid }
         val chosen = ArrayList<Oddity>()
         p.must?.let { family -> chosen += ranked.firstOrNull { it.family == family } ?: return null }
         // D'abord des familles variées, puis ce qui reste.
@@ -158,7 +166,9 @@ object VillageGenerator {
             val box = Layout.spot(kind, quarter, rng)
             if (taken.none { it.overlaps(box, Scene.GAP) }) return box
         }
-        return null
+        // Le hasard n'a rien trouvé : on balaie la bande et on tire parmi les places libres.
+        val free = Layout.grid(kind, quarter).filter { box -> taken.none { it.overlaps(box, Scene.GAP) } }
+        return if (free.isEmpty()) null else free[rng.nextInt(free.size)]
     }
 
     /** Ordre de dessin : le ciel, le fond, l'eau, puis le sol de l'arrière vers l'avant. */
@@ -166,6 +176,6 @@ object VillageGenerator {
 
     private val BAND_ORDER = listOf(Band.SKY, Band.BACK, Band.RIVER, Band.GROUND)
     private const val HALF = 0.5
-    private const val SPREAD = 2.0
+    private const val SPREAD = 4.0
     private const val LOOKS = 4
 }

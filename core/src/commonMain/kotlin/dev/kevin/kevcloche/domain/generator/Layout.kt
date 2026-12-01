@@ -33,6 +33,27 @@ object Layout {
         }
     }
 
+    /** Toutes les places possibles de [kind], sur une grille d'une unité : le recours quand le hasard échoue. */
+    fun grid(
+        kind: PropKind,
+        quarter: Quarter,
+    ): List<Box> {
+        val xs = steps(kind.w / 2 + EDGE, Scene.WIDTH - kind.w / 2 - EDGE)
+        val ys: List<Float> =
+            when (kind.band) {
+                Band.SKY -> steps(SKY_TOP + kind.h / 2, Scene.SKY_BOTTOM - kind.h / 2)
+                Band.BACK -> listOf(Scene.HORIZON - kind.h / 2)
+                Band.RIVER -> steps(RIVER_LOW, RIVER_HIGH).map { it - kind.h / 2 }
+                Band.GROUND -> steps(groundTop(quarter) + kind.h, Scene.HEIGHT - EDGE).map { it - kind.h / 2 }
+            }
+        return ys.flatMap { y -> xs.map { x -> Box(x, y, kind.w, kind.h) } }
+    }
+
+    private fun steps(
+        from: Float,
+        to: Float,
+    ): List<Float> = if (to <= from) listOf(from) else (0..(to - from).toInt()).map { from + it }
+
     /** La bande respecte-t-elle sa place ? (vérifié sur chaque scène, faite main ou générée) */
     fun fits(
         kind: PropKind,

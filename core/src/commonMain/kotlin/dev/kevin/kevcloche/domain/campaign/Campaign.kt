@@ -39,8 +39,15 @@ object Campaign {
     fun level(number: Int): Village {
         require(number >= 1) { "Les scènes commencent à 1" }
         Tutorial.SCENES.getOrNull(number - 1)?.let { return it }
-        return VillageGenerator.generate(params(number), seed(number))
+        return cache.getOrPut(number) {
+            // Les anomalies de la scène précédente passent en dernier : pas de redite d'une scène à l'autre.
+            val previous = if (number - 1 > Tutorial.SCENES.size) level(number - 1).props.mapNotNull { it.oddity }.toSet() else emptySet()
+            VillageGenerator.generate(params(number).copy(avoid = previous), seed(number))
+        }
     }
+
+    /** Les scènes déjà composées (chacune dépend de la précédente : on ne la refait pas). */
+    private val cache = HashMap<Int, Village>()
 
     fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
 
