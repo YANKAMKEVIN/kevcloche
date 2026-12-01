@@ -26,6 +26,7 @@ import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.repository.ProgressRepository
 import dev.kevin.kevcloche.domain.usecase.TodayUseCase
 import dev.kevin.kevcloche.presentation.AppConfig
+import dev.kevin.kevcloche.presentation.home.HomeViewModel
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -168,7 +169,8 @@ class AppJourneyTest {
         tap("accueil")
         waitTag("ecran-accueil")
         assertEquals(listOf(first), progress.run?.moves)
-        assertTrue(exists("jour"))
+        // Le défi du jour n'ouvre qu'après le niveau DAILY_FROM.
+        assertEquals(progress.level > HomeViewModel.DAILY_FROM, exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         tap("indice")
