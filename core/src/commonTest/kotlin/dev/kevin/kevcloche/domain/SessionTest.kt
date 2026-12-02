@@ -6,7 +6,9 @@ import dev.kevin.kevcloche.SAMPLE
 import dev.kevin.kevcloche.TREE
 import dev.kevin.kevcloche.VILLAGER
 import dev.kevin.kevcloche.domain.model.Box
+import dev.kevin.kevcloche.domain.model.Family
 import dev.kevin.kevcloche.domain.model.MoveResult
+import dev.kevin.kevcloche.domain.model.Oddity
 import dev.kevin.kevcloche.domain.model.Scene
 import dev.kevin.kevcloche.domain.model.Status
 import dev.kevin.kevcloche.domain.rules.Rules
@@ -14,6 +16,7 @@ import dev.kevin.kevcloche.domain.session.GameSession
 import dev.kevin.kevcloche.domain.session.HintStep
 import dev.kevin.kevcloche.domain.session.Loupe
 import dev.kevin.kevcloche.domain.session.SavedRun
+import dev.kevin.kevcloche.domain.text.Line
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -53,9 +56,10 @@ class SessionTest {
         // La plus voyante d'abord : le poisson dans le manguier.
         assertEquals(TREE, wide.target)
         assertTrue(wide.loupe.covers(SAMPLE.props[TREE].box))
-        assertTrue(wide.text.contains("pas à sa place"))
+        assertEquals(Line.Zone(Family.PLACE), wide.line)
         val tight = checkNotNull(s.hint())
         assertEquals(HintStep.TIGHT, tight.step)
+        assertEquals(Line.Clue(Oddity.ARBRE_POISSON), tight.line)
         assertEquals(TREE, tight.target)
         assertTrue(tight.loupe.r < wide.loupe.r)
         assertTrue(tight.loupe.covers(SAMPLE.props[TREE].box))

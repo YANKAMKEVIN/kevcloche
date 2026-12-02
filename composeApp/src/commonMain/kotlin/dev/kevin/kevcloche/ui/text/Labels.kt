@@ -48,6 +48,11 @@ import dev.kevin.kevcloche.resources.win_title_4
 import dev.kevin.kevcloche.resources.win_title_5
 import dev.kevin.kevcloche.resources.win_title_6
 import dev.kevin.kevcloche.resources.win_title_7
+import dev.kevin.kevcloche.resources.zone_forme
+import dev.kevin.kevcloche.resources.zone_nombre
+import dev.kevin.kevcloche.resources.zone_ombre
+import dev.kevin.kevcloche.resources.zone_pesanteur
+import dev.kevin.kevcloche.resources.zone_place
 import org.jetbrains.compose.resources.StringResource
 
 /** Nom d'un coin du village (une étape de la campagne). */
@@ -90,6 +95,17 @@ val Family.label: StringResource
             Family.PESANTEUR -> Res.string.family_pesanteur
             Family.NOMBRE -> Res.string.family_nombre
             Family.OMBRE -> Res.string.family_ombre
+        }
+
+/** Première marche de l'indice : la règle enfreinte dans la grande loupe. */
+val Family.zone: StringResource
+    get() =
+        when (this) {
+            Family.PLACE -> Res.string.zone_place
+            Family.FORME -> Res.string.zone_forme
+            Family.PESANTEUR -> Res.string.zone_pesanteur
+            Family.NOMBRE -> Res.string.zone_nombre
+            Family.OMBRE -> Res.string.zone_ombre
         }
 
 /** Nom d'un élément de la scène, pour les lecteurs d'écran. */

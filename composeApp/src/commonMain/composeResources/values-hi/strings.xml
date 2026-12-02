@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">दृश्य %1$d जारी रखें</string>
+    <string name="home_daily_locked">आज का दृश्य, दृश्य %1$d से</string>
+    <string name="home_daily_done">आज का दृश्य पूरा</string>
+    <string name="home_daily_pitch">रोज़ एक गाँव, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d दृश्य बाद संदूक</item>
+        <item quantity="other">%1$d दृश्यों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">बाज़ार</string>
+    <string name="stage_1">आँगन</string>
+    <string name="stage_2">नदी किनारा</string>
+    <string name="stage_3">स्कूल</string>
+    <string name="stage_4">मेला</string>
+    <string name="stage_5">शाम</string>
+
+    <!-- Partie -->
+    <string name="game_level">दृश्य %1$d</string>
+    <string name="game_daily">आज का दृश्य</string>
+    <string name="game_hard">कठिन दृश्य</string>
+    <string name="game_beyond">सफ़र से आगे</string>
+    <string name="game_pause">रोकें</string>
+    <string name="game_scene">गाँव। जो गड़बड़ लगे, उसे छुएँ।</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">अब भी %1$d सितारा मिल सकता है</item>
+        <item quantity="other">अब भी %1$d सितारे मिल सकते हैं</item>
+    </plurals>
+    <string name="tool_hint">लेंस</string>
+    <string name="tool_restart">फिर खेलें</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%2$d में से %1$d घंटियाँ</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">अभी %1$d झूठा अलार्म और चल सकता है</item>
+        <item quantity="other">अभी %1$d झूठे अलार्म और चल सकते हैं</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">एक बादल</string>
+    <string name="prop_oiseaux">कुछ पंछी</string>
+    <string name="prop_maison">एक झोपड़ी</string>
+    <string name="prop_arbre">एक आम का पेड़</string>
+    <string name="prop_palmier">एक नारियल का पेड़</string>
+    <string name="prop_horloge">घड़ी</string>
+    <string name="prop_lampadaire">एक स्ट्रीटलाइट</string>
+    <string name="prop_drapeau">एक झंडा</string>
+    <string name="prop_villageois">एक गाँववाला</string>
+    <string name="prop_chevre">एक बकरी</string>
+    <string name="prop_poule">एक मुर्गी</string>
+    <string name="prop_moto">एक मोटो-टैक्सी</string>
+    <string name="prop_jarre">एक मटका</string>
+    <string name="prop_etal">टमाटर का ठेला</string>
+    <string name="prop_ballon">एक गेंद</string>
+    <string name="prop_pirogue">एक नाव</string>
+    <string name="prop_found">गड़बड़ है, मिल गई</string>
+    <string name="prop_cleared">सामान्य, पहले ही छुआ</string>
+    <string name="prop_hinted">लेंस के अंदर</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">एक चीज़ नामुमकिन है। उसे छुएँ!</string>
+    <string name="lesson_several">इस बार दो चीज़ें गड़बड़ हैं। नीचे की घंटियाँ आपकी खोजें गिनती हैं।</string>
+    <string name="lesson_alerts">ध्यान दें: किसी सामान्य चीज़ को छूना झूठा अलार्म है। तीन के बाद फिर से शुरू करना होगा।</string>
+    <string name="lesson_hint">अटक गए? लेंस पहले बताता है कहाँ ढूँढ़ें, फिर क्या ढूँढ़ें। बिना सीमा, एक सितारे के बदले।</string>
+    <string name="upcoming">दृश्य %1$d: %2$s</string>
+    <string name="feature_pesanteur">उल्टा गुरुत्व</string>
+    <string name="feature_nombre">गिनती जो मेल नहीं खाती</string>
+    <string name="feature_ombre">सूरज की ओर देखती परछाइयाँ</string>
+    <string name="feature_curiosites">अजूबे: अजीब, पर सच</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">यह तो आप पहले ही ढूँढ़ चुके हैं! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">ध्यान दें: बस एक झूठा अलार्म बचा है।</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">अभी %1$d झूठा अलार्म और चल सकता है।</item>
+        <item quantity="other">अभी %1$d झूठे अलार्म और चल सकते हैं।</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$d झूठा अलार्म! गड़बड़ चीज़ नामुमकिन होती है, सिर्फ़ अजीब नहीं। आपकी खोजें बची रहेंगी: फिर से कोशिश करें और ध्यान से देखें।</item>
+        <item quantity="other">%1$d झूठे अलार्म! गड़बड़ चीज़ नामुमकिन होती है, सिर्फ़ अजीब नहीं। आपकी खोजें बची रहेंगी: फिर से कोशिश करें और ध्यान से देखें।</item>
+    </plurals>
+    <string name="zone_place">लेंस में कोई चीज़ अपनी जगह पर नहीं है।</string>
+    <string name="zone_forme">लेंस में किसी चीज़ का आकार नामुमकिन है।</string>
+    <string name="zone_pesanteur">लेंस में कोई चीज़ गुरुत्व को चुनौती दे रही है।</string>
+    <string name="zone_nombre">लेंस में कोई गिनती मेल नहीं खाती।</string>
+    <string name="zone_ombre">लेंस में कोई परछाईं सूरज की बात नहीं मानती।</string>
+    <string name="verdict_flawless">%2$d में से %1$d, एक भी झूठा अलार्म नहीं: तोते जैसी नज़र!</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%2$d में से %1$d, बिना संकेत के, %3$d झूठे अलार्म के साथ।</item>
+        <item quantity="other">%2$d में से %1$d, बिना संकेत के, %3$d झूठे अलार्मों के साथ।</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%2$d में से %1$d, लेंस का %3$d बार इस्तेमाल करके।</item>
+        <item quantity="other">%2$d में से %1$d, लेंस का %3$d बार इस्तेमाल करके।</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">रुका हुआ</string>
+    <string name="pause_saved">आपका दृश्य सहेजा गया है, हर एक स्पर्श के साथ।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">टन-टन!</string>
+    <string name="win_title_1">सब मिल गया!</string>
+    <string name="win_title_2">खूब पकड़ा!</string>
+    <string name="win_title_3">तोते जैसी नज़र!</string>
+    <string name="win_title_4">आपसे कुछ नहीं छिपता!</string>
+    <string name="win_title_5">गाँव की पोल खुल गई!</string>
+    <string name="win_title_6">सारी घंटियाँ बज उठीं!</string>
+    <string name="win_title_7">क्या पैनी नज़र है!</string>
+    <string name="win_praise_3">न लेंस, न दोबारा: जाको भी दंग रह गया।</string>
+    <string name="win_praise_2">लगभग बिना मदद के: शानदार।</string>
+    <string name="win_praise_1">दृश्य पूरा, थोड़ी-सी मदद के साथ।</string>
+    <string name="win_chest_open">संदूक खुल गया! “%1$s” की मुहर आपकी डायरी में जुड़ गई।</string>
+    <string name="win_unlock">अगले दृश्य में: %1$s।</string>
+    <string name="win_seed">आज का बीज: %1$d</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_title">बहुत ज़्यादा झूठे अलार्म!</string>
+    <string name="lost_retry">फिर कोशिश करें (घंटियाँ बची रहेंगी)</string>
+    <string name="lost_restart">दृश्य फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">हर गाँव में पाँच चीज़ें नामुमकिन हैं: पेड़ पर मछली, चौकोर पहिये…</string>
+    <string name="how_2">उन्हें छुएँ: हर एक पर सुनहरा घेरा बनता है और एक घंटी बजती है। जाको बताता है कि गड़बड़ क्या है।</string>
+    <string name="how_3">अजीब पर मुमकिन चीज़ गड़बड़ी नहीं है। बहुत ज़्यादा झूठे अलार्म हुए तो फिर से शुरू, बिना कुछ खोए।</string>
+    <string name="how_4">लेंस पहले बताता है कहाँ ढूँढ़ें, फिर क्या ढूँढ़ें। हमेशा मौजूद, बिना सीमा: बस एक सितारा लगता है।</string>
+    <string name="settings_fair">यहाँ न ज़बरदस्ती के विज्ञापन, न लाइफ़, न इंतज़ार, न अकाउंट। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">सफ़र की डायरी</string>
+    <string name="album_progress">%1$d / %2$d दृश्य</string>
+    <string name="album_locked">दृश्य %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिल गई</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और सफ़र से आगे %1$d दृश्य पूरा किया।</item>
+        <item quantity="other">और सफ़र से आगे %1$d दृश्य पूरे किए।</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">अजूबों की अलमारी</string>
+    <string name="cabinet_pitch">मिली हुई हर गड़बड़ी अपने लेबल के साथ यहाँ आती है।</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">इस खाने में अभी कुछ नहीं।</string>
+    <string name="family_place">जगह से हटकर</string>
+    <string name="family_forme">नामुमकिन आकार</string>
+    <string name="family_pesanteur">उल्टा गुरुत्व</string>
+    <string name="family_nombre">ग़लत गिनती</string>
+    <string name="family_ombre">झूठी परछाइयाँ</string>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

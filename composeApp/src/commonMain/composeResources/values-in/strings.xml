@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan adegan %1$d</string>
+    <string name="home_daily_locked">Adegan harian mulai adegan %1$d</string>
+    <string name="home_daily_done">Adegan harian selesai</string>
+    <string name="home_daily_pitch">Satu desa setiap hari, sama untuk semua orang</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d adegan lagi</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">Pasar</string>
+    <string name="stage_1">Halaman</string>
+    <string name="stage_2">Tepi Sungai</string>
+    <string name="stage_3">Sekolah</string>
+    <string name="stage_4">Pesta</string>
+    <string name="stage_5">Senja</string>
+
+    <!-- Partie -->
+    <string name="game_level">Adegan %1$d</string>
+    <string name="game_daily">Adegan harian</string>
+    <string name="game_hard">Adegan sulit</string>
+    <string name="game_beyond">Di luar perjalanan</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_scene">Desa. Ketuk yang janggal.</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">Masih bisa dapat %1$d bintang</item>
+    </plurals>
+    <string name="tool_hint">Kaca pembesar</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d dari %2$d lonceng</string>
+    <plurals name="counter_alerts">
+        <item quantity="other">Masih boleh %1$d alarm palsu</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">Awan</string>
+    <string name="prop_oiseaux">Burung-burung</string>
+    <string name="prop_maison">Pondok</string>
+    <string name="prop_arbre">Pohon mangga</string>
+    <string name="prop_palmier">Pohon kelapa</string>
+    <string name="prop_horloge">Jam</string>
+    <string name="prop_lampadaire">Lampu jalan</string>
+    <string name="prop_drapeau">Bendera</string>
+    <string name="prop_villageois">Warga desa</string>
+    <string name="prop_chevre">Kambing</string>
+    <string name="prop_poule">Ayam</string>
+    <string name="prop_moto">Ojek</string>
+    <string name="prop_jarre">Tempayan</string>
+    <string name="prop_etal">Lapak tomat</string>
+    <string name="prop_ballon">Bola</string>
+    <string name="prop_pirogue">Perahu</string>
+    <string name="prop_found">janggal, ditemukan</string>
+    <string name="prop_cleared">normal, sudah diketuk</string>
+    <string name="prop_hinted">di dalam kaca pembesar</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Ada satu detail yang mustahil. Ketuk!</string>
+    <string name="lesson_several">Kali ini ada dua yang janggal. Lonceng di bawah menghitung temuanmu.</string>
+    <string name="lesson_alerts">Hati-hati: mengetuk yang normal itu alarm palsu. Setelah tiga kali, kamu mulai lagi.</string>
+    <string name="lesson_hint">Buntu? Kaca pembesar menunjukkan di mana mencari, lalu apa yang dicari. Tanpa batas, ditukar satu bintang.</string>
+    <string name="upcoming">Adegan %1$d: %2$s</string>
+    <string name="feature_pesanteur">gravitasi terbalik</string>
+    <string name="feature_nombre">hitungan yang tidak pas</string>
+    <string name="feature_ombre">bayangan yang menghadap matahari</string>
+    <string name="feature_curiosites">keanehan: aneh, tapi nyata</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">Yang itu sudah kamu temukan! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">Hati-hati: tinggal satu alarm palsu lagi.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="other">Masih boleh %1$d alarm palsu lagi.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="other">%1$d alarm palsu! Yang janggal itu mustahil, bukan sekadar aneh. Temuanmu tetap tersimpan: lanjutkan dan lihat baik-baik.</item>
+    </plurals>
+    <string name="zone_place">Di dalam kaca pembesar, ada sesuatu yang salah tempat.</string>
+    <string name="zone_forme">Di dalam kaca pembesar, ada sesuatu yang bentuknya mustahil.</string>
+    <string name="zone_pesanteur">Di dalam kaca pembesar, ada sesuatu yang melawan gravitasi.</string>
+    <string name="zone_nombre">Di dalam kaca pembesar, ada hitungan yang tidak pas.</string>
+    <string name="zone_ombre">Di dalam kaca pembesar, ada bayangan yang tidak menurut pada matahari.</string>
+    <string name="verdict_flawless">%1$d dari %2$d, tanpa satu pun alarm palsu: mata burung beo!</string>
+    <plurals name="verdict_misses">
+        <item quantity="other">%1$d dari %2$d tanpa petunjuk, dengan %3$d alarm palsu.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="other">%1$d dari %2$d, dengan %3$d kali pakai kaca pembesar.</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Adeganmu tersimpan, ketukan demi ketukan.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Teng teng!</string>
+    <string name="win_title_1">Ketemu semua!</string>
+    <string name="win_title_2">Jeli sekali!</string>
+    <string name="win_title_3">Mata burung beo!</string>
+    <string name="win_title_4">Tak ada yang lolos darimu!</string>
+    <string name="win_title_5">Desa terbongkar!</string>
+    <string name="win_title_6">Lonceng berbunyi semua!</string>
+    <string name="win_title_7">Matamu tajam!</string>
+    <string name="win_praise_3">Tanpa kaca pembesar, tanpa ulang: Jaco pun terpukau.</string>
+    <string name="win_praise_2">Hampir tanpa bantuan: hebat.</string>
+    <string name="win_praise_1">Adegan selesai, dengan sedikit bantuan.</string>
+    <string name="win_chest_open">Peti terbuka! Stempel “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di adegan berikutnya: %1$s.</string>
+    <string name="win_seed">Kode hari ini: %1$d</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Terlalu banyak alarm palsu!</string>
+    <string name="lost_retry">Lanjutkan (loncengmu tetap ada)</string>
+    <string name="lost_restart">Ulangi adegan</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Di setiap desa, ada lima hal yang mustahil: ikan di pohon, roda kotak…</string>
+    <string name="how_2">Ketuk semuanya: masing-masing dilingkari emas dan membunyikan lonceng. Jaco menjelaskan kenapa itu janggal.</string>
+    <string name="how_3">Hal yang aneh tapi mungkin bukan anomali. Terlalu banyak alarm palsu, kamu mulai lagi tanpa kehilangan apa pun.</string>
+    <string name="how_4">Kaca pembesar menunjukkan di mana mencari, lalu apa yang dicari. Selalu ada, tanpa batas: cuma seharga satu bintang.</string>
+    <string name="settings_fair">Di sini tidak ada iklan paksa, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk sekali lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">Buku perjalanan</string>
+    <string name="album_progress">%1$d / %2$d adegan</string>
+    <string name="album_locked">Terbuka di adegan %1$d</string>
+    <string name="album_stamp_done">Stempel didapat</string>
+    <string name="album_stamp_todo">Stempel belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d adegan selesai di luar perjalanan.</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Lemari keanehan</string>
+    <string name="cabinet_pitch">Setiap anomali yang kamu temukan masuk ke sini dengan labelnya.</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">Rak ini masih kosong.</string>
+    <string name="family_place">Salah tempat</string>
+    <string name="family_forme">Bentuk mustahil</string>
+    <string name="family_pesanteur">Gravitasi terbalik</string>
+    <string name="family_nombre">Hitungan salah</string>
+    <string name="family_ombre">Bayangan pembohong</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

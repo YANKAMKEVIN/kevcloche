@@ -61,6 +61,7 @@ import dev.kevin.kevcloche.ui.components.OutlinedText
 import dev.kevin.kevcloche.ui.components.Panel
 import dev.kevin.kevcloche.ui.components.ProgressPill
 import dev.kevin.kevcloche.ui.text.label
+import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.text.stageName
 import dev.kevin.kevcloche.ui.text.victoryTitle
 import dev.kevin.kevcloche.ui.theme.ClocheColors
@@ -189,7 +190,7 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
     Text(
-        overlay.verdict,
+        overlay.verdict.spoken(),
         style = ClocheTheme.type.body,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().testTag("verdict"),

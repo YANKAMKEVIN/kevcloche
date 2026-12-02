@@ -25,6 +25,7 @@ import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import dev.kevin.kevcloche.ui.theme.Dimens
 import dev.kevin.kevcloche.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LocalAppLanguage
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -64,7 +65,8 @@ private fun Shelf(shelf: Cabinet.Shelf) {
         if (shelf.seen.isEmpty()) {
             Text(stringResource(Res.string.cabinet_empty), style = ClocheTheme.type.label)
         } else {
-            Text(shelf.seen.joinToString(" · ") { Cabinet.title(it) }, style = ClocheTheme.type.body)
+            val language = LocalAppLanguage.current
+            Text(shelf.seen.joinToString(" · ") { Cabinet.title(it, language) }, style = ClocheTheme.type.body)
         }
     }
 }

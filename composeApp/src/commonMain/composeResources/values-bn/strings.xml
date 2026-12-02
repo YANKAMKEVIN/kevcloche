@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">দৃশ্য %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">আজকের দৃশ্য, দৃশ্য %1$d থেকে</string>
+    <string name="home_daily_done">আজকের দৃশ্য সম্পূর্ণ</string>
+    <string name="home_daily_pitch">রোজ একটা গ্রাম, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি দৃশ্য পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি দৃশ্য পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">হাট</string>
+    <string name="stage_1">উঠোন</string>
+    <string name="stage_2">নদীর পাড়</string>
+    <string name="stage_3">স্কুল</string>
+    <string name="stage_4">উৎসব</string>
+    <string name="stage_5">সন্ধ্যা</string>
+
+    <!-- Partie -->
+    <string name="game_level">দৃশ্য %1$d</string>
+    <string name="game_daily">আজকের দৃশ্য</string>
+    <string name="game_hard">কঠিন দৃশ্য</string>
+    <string name="game_beyond">সফরের বাইরে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_scene">গ্রাম। যা গোলমেলে লাগে, ছুঁয়ে দিন।</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">এখনো %1$dটি তারা পাওয়া সম্ভব</item>
+        <item quantity="other">এখনো %1$dটি তারা পাওয়া সম্ভব</item>
+    </plurals>
+    <string name="tool_hint">লেন্স</string>
+    <string name="tool_restart">আবার খেলুন</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%2$dটির মধ্যে %1$dটি ঘণ্টা</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">আরও %1$dটি ভুল সংকেত চলবে</item>
+        <item quantity="other">আরও %1$dটি ভুল সংকেত চলবে</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">একটি মেঘ</string>
+    <string name="prop_oiseaux">কয়েকটি পাখি</string>
+    <string name="prop_maison">একটি কুঁড়েঘর</string>
+    <string name="prop_arbre">একটি আমগাছ</string>
+    <string name="prop_palmier">একটি নারকেল গাছ</string>
+    <string name="prop_horloge">ঘড়ি</string>
+    <string name="prop_lampadaire">একটি ল্যাম্পপোস্ট</string>
+    <string name="prop_drapeau">একটি পতাকা</string>
+    <string name="prop_villageois">একজন গ্রামবাসী</string>
+    <string name="prop_chevre">একটি ছাগল</string>
+    <string name="prop_poule">একটি মুরগি</string>
+    <string name="prop_moto">একটি মোটো-ট্যাক্সি</string>
+    <string name="prop_jarre">একটি কলসি</string>
+    <string name="prop_etal">টমেটোর দোকান</string>
+    <string name="prop_ballon">একটি বল</string>
+    <string name="prop_pirogue">একটি নৌকা</string>
+    <string name="prop_found">গোলমেলে, পাওয়া গেছে</string>
+    <string name="prop_cleared">স্বাভাবিক, আগেই ছোঁয়া হয়েছে</string>
+    <string name="prop_hinted">লেন্সের ভেতরে</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">একটা জিনিস অসম্ভব। ওটা ছুঁয়ে দিন!</string>
+    <string name="lesson_several">এবার দুটো জিনিস গোলমেলে। নিচের ঘণ্টাগুলো আপনার খুঁজে পাওয়া গোনে।</string>
+    <string name="lesson_alerts">সাবধান: স্বাভাবিক কিছু ছুঁলে সেটা ভুল সংকেত। তিনবার হলে আবার শুরু।</string>
+    <string name="lesson_hint">আটকে গেছেন? লেন্স আগে বলে কোথায় খুঁজবেন, তারপর কী খুঁজবেন। যতবার খুশি, একটি তারার বদলে।</string>
+    <string name="upcoming">দৃশ্য %1$d: %2$s</string>
+    <string name="feature_pesanteur">উল্টো মাধ্যাকর্ষণ</string>
+    <string name="feature_nombre">যে হিসাব মেলে না</string>
+    <string name="feature_ombre">সূর্যের দিকে তাকানো ছায়া</string>
+    <string name="feature_curiosites">আজব জিনিস: অদ্ভুত, কিন্তু সত্যি</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">এটা তো আপনি আগেই খুঁজে পেয়েছেন! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">সাবধান: আর মাত্র একটি ভুল সংকেত বাকি।</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">আরও %1$dটি ভুল সংকেত চলবে।</item>
+        <item quantity="other">আরও %1$dটি ভুল সংকেত চলবে।</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$dটি ভুল সংকেত! গোলমেলে জিনিস অসম্ভব হয়, শুধু অদ্ভুত নয়। যা পেয়েছেন তা থাকবে: আবার চেষ্টা করুন, ভালো করে দেখুন।</item>
+        <item quantity="other">%1$dটি ভুল সংকেত! গোলমেলে জিনিস অসম্ভব হয়, শুধু অদ্ভুত নয়। যা পেয়েছেন তা থাকবে: আবার চেষ্টা করুন, ভালো করে দেখুন।</item>
+    </plurals>
+    <string name="zone_place">লেন্সের ভেতরে একটা জিনিস তার জায়গায় নেই।</string>
+    <string name="zone_forme">লেন্সের ভেতরে একটা জিনিসের আকার অসম্ভব।</string>
+    <string name="zone_pesanteur">লেন্সের ভেতরে একটা জিনিস মাধ্যাকর্ষণ মানছে না।</string>
+    <string name="zone_nombre">লেন্সের ভেতরে একটা হিসাব মিলছে না।</string>
+    <string name="zone_ombre">লেন্সের ভেতরে একটা ছায়া সূর্যের কথা শুনছে না।</string>
+    <string name="verdict_flawless">%2$dটির মধ্যে %1$dটি, একটিও ভুল সংকেত নেই: টিয়ার মতো চোখ!</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি, কোনো সংকেত ছাড়াই, %3$dটি ভুল সংকেতসহ।</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি, কোনো সংকেত ছাড়াই, %3$dটি ভুল সংকেতসহ।</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি, লেন্সে %3$d বার চোখ রেখে।</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি, লেন্সে %3$d বার চোখ রেখে।</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার দৃশ্য সংরক্ষিত, প্রতিটি ছোঁয়াসহ।</string>
+    <string name="pause_resume">আবার শুরু করুন</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">ঢং ঢং!</string>
+    <string name="win_title_1">সব পাওয়া গেছে!</string>
+    <string name="win_title_2">দারুণ ধরেছেন!</string>
+    <string name="win_title_3">টিয়ার চোখ!</string>
+    <string name="win_title_4">আপনার চোখ এড়ায় না কিছুই!</string>
+    <string name="win_title_5">গ্রামের মুখোশ খুলে গেল!</string>
+    <string name="win_title_6">সব ঘণ্টা বাজল!</string>
+    <string name="win_title_7">কী তীক্ষ্ণ চোখ!</string>
+    <string name="win_praise_3">লেন্স নেই, আবার চেষ্টাও নেই: জাকোও তাক লেগে গেছে।</string>
+    <string name="win_praise_2">প্রায় কোনো সাহায্য ছাড়াই: দারুণ খেলেছেন।</string>
+    <string name="win_praise_1">দৃশ্য সম্পূর্ণ, একটু সাহায্য নিয়ে।</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিলমোহর আপনার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের দৃশ্যে: %1$s।</string>
+    <string name="win_seed">আজকের বীজ: %1$d</string>
+    <string name="win_continue">এগিয়ে চলুন</string>
+
+    <!-- Échec -->
+    <string name="lost_title">অনেক বেশি ভুল সংকেত!</string>
+    <string name="lost_retry">আবার চেষ্টা করুন (ঘণ্টাগুলো থাকবে)</string>
+    <string name="lost_restart">দৃশ্যটি নতুন করে শুরু করুন</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">প্রতিটি গ্রামে পাঁচটা জিনিস অসম্ভব: গাছে মাছ, চৌকো চাকা…</string>
+    <string name="how_2">ওগুলো ছুঁয়ে দিন: প্রতিটির চারপাশে সোনালি বৃত্ত আসে আর একটা ঘণ্টা বাজে। জাকো বুঝিয়ে দেয় গোলমালটা কোথায়।</string>
+    <string name="how_3">অদ্ভুত কিন্তু সম্ভব জিনিস অসংগতি নয়। অনেক বেশি ভুল সংকেত হলে আবার শুরু, কিছুই না হারিয়ে।</string>
+    <string name="how_4">লেন্স আগে বলে কোথায় খুঁজবেন, তারপর কী খুঁজবেন। সবসময় আছে, যতবার খুশি: খরচ মাত্র একটি তারা।</string>
+    <string name="settings_fair">এখানে জোর করে বিজ্ঞাপন নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">সফরের খাতা</string>
+    <string name="album_progress">%1$d / %2$dটি দৃশ্য</string>
+    <string name="album_locked">দৃশ্য %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিলমোহর পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিলমোহর জিততে হবে</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা টানা জয়: %1$d দিন</item>
+        <item quantity="other">সেরা টানা জয়: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর সফরের বাইরে %1$dটি দৃশ্য সম্পূর্ণ।</item>
+        <item quantity="other">আর সফরের বাইরে %1$dটি দৃশ্য সম্পূর্ণ।</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">আজব জিনিসের আলমারি</string>
+    <string name="cabinet_pitch">খুঁজে পাওয়া প্রতিটি অসংগতি তার লেবেলসহ এখানে জায়গা পায়।</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">এই তাকে এখনো কিছু নেই।</string>
+    <string name="family_place">জায়গার বাইরে</string>
+    <string name="family_forme">অসম্ভব আকার</string>
+    <string name="family_pesanteur">উল্টো মাধ্যাকর্ষণ</string>
+    <string name="family_nombre">ভুল হিসাব</string>
+    <string name="family_ombre">মিথ্যুক ছায়া</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

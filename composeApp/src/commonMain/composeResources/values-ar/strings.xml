@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المشهد %1$d</string>
+    <string name="home_daily_locked">مشهد اليوم يبدأ من المشهد %1$d</string>
+    <string name="home_daily_done">تم إنجاز مشهد اليوم</string>
+    <string name="home_daily_pitch">قرية كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مشهد</item>
+        <item quantity="one">صندوق بعد مشهد واحد</item>
+        <item quantity="two">صندوق بعد مشهدين</item>
+        <item quantity="few">صندوق بعد %1$d مشاهد</item>
+        <item quantity="many">صندوق بعد %1$d مشهدًا</item>
+        <item quantity="other">صندوق بعد %1$d مشهد</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد على التوالي</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">السوق</string>
+    <string name="stage_1">الفناء</string>
+    <string name="stage_2">ضفة النهر</string>
+    <string name="stage_3">المدرسة</string>
+    <string name="stage_4">العيد</string>
+    <string name="stage_5">المساء</string>
+
+    <!-- Partie -->
+    <string name="game_level">المشهد %1$d</string>
+    <string name="game_daily">مشهد اليوم</string>
+    <string name="game_hard">مشهد صعب</string>
+    <string name="game_beyond">خارج الجولة</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_scene">القرية. المس ما ليس في محلّه.</string>
+    <plurals name="game_stars_left">
+        <item quantity="zero">ما زال بإمكانك نيل %1$d نجمة</item>
+        <item quantity="one">ما زال بإمكانك نيل نجمة واحدة</item>
+        <item quantity="two">ما زال بإمكانك نيل نجمتين</item>
+        <item quantity="few">ما زال بإمكانك نيل %1$d نجوم</item>
+        <item quantity="many">ما زال بإمكانك نيل %1$d نجمة</item>
+        <item quantity="other">ما زال بإمكانك نيل %1$d نجمة</item>
+    </plurals>
+    <string name="tool_hint">العدسة</string>
+    <string name="tool_restart">إعادة اللعب</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">الأجراس: %1$d من %2$d</string>
+    <plurals name="counter_alerts">
+        <item quantity="zero">ما زال مسموحًا بـ%1$d إنذار كاذب</item>
+        <item quantity="one">ما زال مسموحًا بإنذار كاذب واحد</item>
+        <item quantity="two">ما زال مسموحًا بإنذارين كاذبين</item>
+        <item quantity="few">ما زال مسموحًا بـ%1$d إنذارات كاذبة</item>
+        <item quantity="many">ما زال مسموحًا بـ%1$d إنذارًا كاذبًا</item>
+        <item quantity="other">ما زال مسموحًا بـ%1$d إنذار كاذب</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">غيمة</string>
+    <string name="prop_oiseaux">طيور</string>
+    <string name="prop_maison">كوخ</string>
+    <string name="prop_arbre">شجرة مانجو</string>
+    <string name="prop_palmier">نخلة جوز الهند</string>
+    <string name="prop_horloge">الساعة</string>
+    <string name="prop_lampadaire">عمود إنارة</string>
+    <string name="prop_drapeau">علم</string>
+    <string name="prop_villageois">أحد السكان</string>
+    <string name="prop_chevre">ماعز</string>
+    <string name="prop_poule">دجاجة</string>
+    <string name="prop_moto">دراجة أجرة</string>
+    <string name="prop_jarre">جرّة ماء</string>
+    <string name="prop_etal">بسطة طماطم</string>
+    <string name="prop_ballon">كرة</string>
+    <string name="prop_pirogue">زورق</string>
+    <string name="prop_found">ليس في محلّه، تم العثور عليه</string>
+    <string name="prop_cleared">طبيعي، تم لمسه</string>
+    <string name="prop_hinted">داخل العدسة</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">هناك تفصيل مستحيل. المسه!</string>
+    <string name="lesson_several">هذه المرة هناك شيئان ليسا في محلّهما. الأجراس في الأسفل تعدّ ما وجدته.</string>
+    <string name="lesson_alerts">انتبه: لمس شيء طبيعي إنذار كاذب. بعد ثلاثة، تبدأ من جديد.</string>
+    <string name="lesson_hint">عالق؟ العدسة تريك أين تبحث، ثم عمّا تبحث. بلا حدود، مقابل نجمة واحدة.</string>
+    <string name="upcoming">المشهد %1$d: %2$s</string>
+    <string name="feature_pesanteur">الجاذبية المقلوبة</string>
+    <string name="feature_nombre">الأعداد التي لا تستقيم</string>
+    <string name="feature_ombre">الظلال التي تنظر إلى الشمس</string>
+    <string name="feature_curiosites">الغرائب: غريبة، لكنها حقيقية</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">هذا وجدته من قبل! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">انتبه: لم يبقَ إلا إنذار كاذب واحد.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="zero">ما زال مسموحًا بـ%1$d إنذار كاذب.</item>
+        <item quantity="one">ما زال مسموحًا بإنذار كاذب واحد.</item>
+        <item quantity="two">ما زال مسموحًا بإنذارين كاذبين.</item>
+        <item quantity="few">ما زال مسموحًا بـ%1$d إنذارات كاذبة.</item>
+        <item quantity="many">ما زال مسموحًا بـ%1$d إنذارًا كاذبًا.</item>
+        <item quantity="other">ما زال مسموحًا بـ%1$d إنذار كاذب.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="zero">%1$d إنذار كاذب! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+        <item quantity="one">إنذار كاذب واحد! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+        <item quantity="two">إنذاران كاذبان! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+        <item quantity="few">%1$d إنذارات كاذبة! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+        <item quantity="many">%1$d إنذارًا كاذبًا! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+        <item quantity="other">%1$d إنذار كاذب! ما ليس في محلّه مستحيل، لا مجرد غريب. ما وجدته باقٍ: تابع وانظر جيدًا.</item>
+    </plurals>
+    <string name="zone_place">في العدسة شيء ليس في مكانه.</string>
+    <string name="zone_forme">في العدسة شيء شكله مستحيل.</string>
+    <string name="zone_pesanteur">في العدسة شيء يتحدّى الجاذبية.</string>
+    <string name="zone_nombre">في العدسة عدد لا يستقيم.</string>
+    <string name="zone_ombre">في العدسة ظل لا يطيع الشمس.</string>
+    <string name="verdict_flawless">%1$d من %2$d، دون إنذار كاذب واحد: عين ببغاء!</string>
+    <plurals name="verdict_misses">
+        <item quantity="zero">%1$d من %2$d دون تلميح، مع %3$d إنذار كاذب.</item>
+        <item quantity="one">%1$d من %2$d دون تلميح، مع إنذار كاذب واحد.</item>
+        <item quantity="two">%1$d من %2$d دون تلميح، مع إنذارين كاذبين.</item>
+        <item quantity="few">%1$d من %2$d دون تلميح، مع %3$d إنذارات كاذبة.</item>
+        <item quantity="many">%1$d من %2$d دون تلميح، مع %3$d إنذارًا كاذبًا.</item>
+        <item quantity="other">%1$d من %2$d دون تلميح، مع %3$d إنذار كاذب.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="zero">%1$d من %2$d، مع %3$d نظرة بالعدسة.</item>
+        <item quantity="one">%1$d من %2$d، مع نظرة واحدة بالعدسة.</item>
+        <item quantity="two">%1$d من %2$d، مع نظرتين بالعدسة.</item>
+        <item quantity="few">%1$d من %2$d، مع %3$d نظرات بالعدسة.</item>
+        <item quantity="many">%1$d من %2$d، مع %3$d نظرةً بالعدسة.</item>
+        <item quantity="other">%1$d من %2$d، مع %3$d نظرة بالعدسة.</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">مشهدك محفوظ، لمسة بلمسة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">دن دن!</string>
+    <string name="win_title_1">وجدت كل شيء!</string>
+    <string name="win_title_2">أحسنت الملاحظة!</string>
+    <string name="win_title_3">عين ببغاء!</string>
+    <string name="win_title_4">لا شيء يفوتك!</string>
+    <string name="win_title_5">انكشف سرّ القرية!</string>
+    <string name="win_title_6">الأجراس كلها تقرع!</string>
+    <string name="win_title_7">يا لها من عين!</string>
+    <string name="win_praise_3">بلا عدسة ولا إعادة: حتى جاكو انبهر.</string>
+    <string name="win_praise_2">تقريبًا بلا مساعدة: أحسنت.</string>
+    <string name="win_praise_1">نجحت في المشهد، مع قليل من المساعدة.</string>
+    <string name="win_chest_open">انفتح الصندوق! ختم «%1$s» ينضم إلى دفترك.</string>
+    <string name="win_unlock">في المشهد التالي: %1$s.</string>
+    <string name="win_seed">بذرة اليوم: %1$d</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">إنذارات كاذبة كثيرة!</string>
+    <string name="lost_retry">المتابعة (أجراسك باقية)</string>
+    <string name="lost_restart">إعادة المشهد من البداية</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">في كل قرية خمسة أشياء مستحيلة: سمكة في شجرة، عجلات مربعة…</string>
+    <string name="how_2">المسها: كل واحد منها تحيط به دائرة ذهبية ويقرع جرسًا. جاكو يشرح لك لماذا ليس في محلّه.</string>
+    <string name="how_3">الشيء الغريب لكن الممكن ليس شذوذًا. مع إنذارات كاذبة كثيرة تبدأ من جديد، دون أن تخسر شيئًا.</string>
+    <string name="how_4">العدسة تريك أين تبحث، ثم عمّا تبحث. موجودة دائمًا وبلا حدود: ثمنها نجمة واحدة فقط.</string>
+    <string name="settings_fair">لا إعلانات مفروضة هنا، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">دفتر الجولة</string>
+    <string name="album_progress">%1$d / %2$d مشهدًا</string>
+    <string name="album_locked">يُفتح في المشهد %1$d</string>
+    <string name="album_stamp_done">تم نيل الختم</string>
+    <string name="album_stamp_todo">ختم ينتظر الفوز</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مشهد ناجح خارج الجولة.</item>
+        <item quantity="one">ومشهد واحد ناجح خارج الجولة.</item>
+        <item quantity="two">ومشهدان ناجحان خارج الجولة.</item>
+        <item quantity="few">و%1$d مشاهد ناجحة خارج الجولة.</item>
+        <item quantity="many">و%1$d مشهدًا ناجحًا خارج الجولة.</item>
+        <item quantity="other">و%1$d مشهد ناجح خارج الجولة.</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">خزانة الغرائب</string>
+    <string name="cabinet_pitch">كل شذوذ تجده يدخل هنا مع بطاقته.</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">لا شيء على هذا الرف بعد.</string>
+    <string name="family_place">ليس في مكانه</string>
+    <string name="family_forme">أشكال مستحيلة</string>
+    <string name="family_pesanteur">جاذبية مقلوبة</string>
+    <string name="family_nombre">أعداد خاطئة</string>
+    <string name="family_ombre">ظلال كاذبة</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

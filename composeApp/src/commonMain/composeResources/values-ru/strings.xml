@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить сцену %1$d</string>
+    <string name="home_daily_locked">Сцена дня — со сцены %1$d</string>
+    <string name="home_daily_done">Сцена дня пройдена</string>
+    <string name="home_daily_pitch">Одна деревня в день, одна для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d сцену</item>
+        <item quantity="few">Сундук через %1$d сцены</item>
+        <item quantity="many">Сундук через %1$d сцен</item>
+        <item quantity="other">Сундук через %1$d сцены</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">Рынок</string>
+    <string name="stage_1">Двор</string>
+    <string name="stage_2">Берег реки</string>
+    <string name="stage_3">Школа</string>
+    <string name="stage_4">Праздник</string>
+    <string name="stage_5">Вечер</string>
+
+    <!-- Partie -->
+    <string name="game_level">Сцена %1$d</string>
+    <string name="game_daily">Сцена дня</string>
+    <string name="game_hard">Трудная сцена</string>
+    <string name="game_beyond">Вне маршрута</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_scene">Деревня. Коснись того, что не так.</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ещё можно получить %1$d звезду</item>
+        <item quantity="few">Ещё можно получить %1$d звезды</item>
+        <item quantity="many">Ещё можно получить %1$d звёзд</item>
+        <item quantity="other">Ещё можно получить %1$d звезды</item>
+    </plurals>
+    <string name="tool_hint">Лупа</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d колоколов из %2$d</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">Ещё можно %1$d ложную тревогу</item>
+        <item quantity="few">Ещё можно %1$d ложные тревоги</item>
+        <item quantity="many">Ещё можно %1$d ложных тревог</item>
+        <item quantity="other">Ещё можно %1$d ложной тревоги</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">Облако</string>
+    <string name="prop_oiseaux">Птицы</string>
+    <string name="prop_maison">Хижина</string>
+    <string name="prop_arbre">Манговое дерево</string>
+    <string name="prop_palmier">Пальма</string>
+    <string name="prop_horloge">Часы</string>
+    <string name="prop_lampadaire">Фонарь</string>
+    <string name="prop_drapeau">Флаг</string>
+    <string name="prop_villageois">Житель</string>
+    <string name="prop_chevre">Коза</string>
+    <string name="prop_poule">Курица</string>
+    <string name="prop_moto">Мототакси</string>
+    <string name="prop_jarre">Кувшин</string>
+    <string name="prop_etal">Прилавок с помидорами</string>
+    <string name="prop_ballon">Мяч</string>
+    <string name="prop_pirogue">Пирога</string>
+    <string name="prop_found">что-то не так, найдено</string>
+    <string name="prop_cleared">нормально, уже проверено</string>
+    <string name="prop_hinted">в лупе</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Одна деталь невозможна. Коснись её!</string>
+    <string name="lesson_several">На этот раз не так две вещи. Колокола внизу считают твои находки.</string>
+    <string name="lesson_alerts">Осторожно: коснуться нормальной вещи — это ложная тревога. После трёх начнёшь заново.</string>
+    <string name="lesson_hint">Застрял? Лупа покажет, где искать, а потом — что искать. Без ограничений, за одну звезду.</string>
+    <string name="upcoming">Сцена %1$d: %2$s</string>
+    <string name="feature_pesanteur">тяготение наоборот</string>
+    <string name="feature_nombre">неверный счёт</string>
+    <string name="feature_ombre">тени, глядящие на солнце</string>
+    <string name="feature_curiosites">диковинки: странно, но правда</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">Это ты уже нашёл! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">Осторожно: осталась всего одна ложная тревога.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">Можно ещё %1$d ложную тревогу.</item>
+        <item quantity="few">Можно ещё %1$d ложные тревоги.</item>
+        <item quantity="many">Можно ещё %1$d ложных тревог.</item>
+        <item quantity="other">Можно ещё %1$d ложной тревоги.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$d ложная тревога! То, что не так, — невозможно, а не просто странно. Находки сохранены: продолжай и смотри внимательно.</item>
+        <item quantity="few">%1$d ложные тревоги! То, что не так, — невозможно, а не просто странно. Находки сохранены: продолжай и смотри внимательно.</item>
+        <item quantity="many">%1$d ложных тревог! То, что не так, — невозможно, а не просто странно. Находки сохранены: продолжай и смотри внимательно.</item>
+        <item quantity="other">%1$d ложной тревоги! То, что не так, — невозможно, а не просто странно. Находки сохранены: продолжай и смотри внимательно.</item>
+    </plurals>
+    <string name="zone_place">В лупе что-то не на своём месте.</string>
+    <string name="zone_forme">В лупе у чего-то невозможная форма.</string>
+    <string name="zone_pesanteur">В лупе что-то бросает вызов тяготению.</string>
+    <string name="zone_nombre">В лупе что-то не сходится в счёте.</string>
+    <string name="zone_ombre">В лупе тень не слушается солнца.</string>
+    <string name="verdict_flawless">%1$d из %2$d без единой ложной тревоги: глаз как у попугая!</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%1$d из %2$d без подсказок, с %3$d ложной тревогой.</item>
+        <item quantity="few">%1$d из %2$d без подсказок, с %3$d ложными тревогами.</item>
+        <item quantity="many">%1$d из %2$d без подсказок, с %3$d ложными тревогами.</item>
+        <item quantity="other">%1$d из %2$d без подсказок, с %3$d ложной тревоги.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%1$d из %2$d, с лупой: %3$d взгляд.</item>
+        <item quantity="few">%1$d из %2$d, с лупой: %3$d взгляда.</item>
+        <item quantity="many">%1$d из %2$d, с лупой: %3$d взглядов.</item>
+        <item quantity="other">%1$d из %2$d, с лупой: %3$d взгляда.</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя сцена сохранена — каждое касание.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Динь-дон!</string>
+    <string name="win_title_1">Всё найдено!</string>
+    <string name="win_title_2">Зоркий глаз!</string>
+    <string name="win_title_3">Глаз попугая!</string>
+    <string name="win_title_4">От тебя ничего не скроешь!</string>
+    <string name="win_title_5">Деревня разоблачена!</string>
+    <string name="win_title_6">Полный перезвон!</string>
+    <string name="win_title_7">Вот это глаз!</string>
+    <string name="win_praise_3">Без лупы и без повторов: даже Жако потерял дар речи.</string>
+    <string name="win_praise_2">Почти без помощи: отличная игра.</string>
+    <string name="win_praise_1">Сцена пройдена, с небольшой подсказкой.</string>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">В следующей сцене: %1$s.</string>
+    <string name="win_seed">Зерно дня: %1$d</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Слишком много ложных тревог!</string>
+    <string name="lost_retry">Продолжить (колокола остаются)</string>
+    <string name="lost_restart">Начать сцену заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">В каждой деревне пять невозможных вещей: рыба на дереве, квадратные колёса…</string>
+    <string name="how_2">Касайся их: каждая обводится золотом, и звенит колокол. Жако объяснит, что не так.</string>
+    <string name="how_3">Странная, но возможная вещь — не аномалия. Слишком много ложных тревог — и начнёшь заново, ничего не потеряв.</string>
+    <string name="how_4">Лупа покажет, где искать, а потом — что искать. Всегда под рукой, без ограничений: стоит всего одну звезду.</string>
+    <string name="settings_fair">Здесь нет навязчивой рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">Блокнот путешествия</string>
+    <string name="album_progress">%1$d / %2$d сцен</string>
+    <string name="album_locked">Откроется на сцене %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d сцена пройдена вне маршрута.</item>
+        <item quantity="few">И ещё %1$d сцены пройдены вне маршрута.</item>
+        <item quantity="many">И ещё %1$d сцен пройдено вне маршрута.</item>
+        <item quantity="other">И ещё %1$d сцены пройдено вне маршрута.</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Кабинет диковин</string>
+    <string name="cabinet_pitch">Каждая найденная аномалия попадает сюда со своей этикеткой.</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">На этой полке пока пусто.</string>
+    <string name="family_place">Не на своём месте</string>
+    <string name="family_forme">Невозможные формы</string>
+    <string name="family_pesanteur">Тяготение наоборот</string>
+    <string name="family_nombre">Неверный счёт</string>
+    <string name="family_ombre">Лживые тени</string>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>
