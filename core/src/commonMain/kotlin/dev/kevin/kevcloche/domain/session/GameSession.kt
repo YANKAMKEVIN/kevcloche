@@ -7,6 +7,7 @@ import dev.kevin.kevcloche.domain.model.Status
 import dev.kevin.kevcloche.domain.model.Village
 import dev.kevin.kevcloche.domain.rules.Rules
 import dev.kevin.kevcloche.domain.text.Explain
+import dev.kevin.kevcloche.domain.text.Line
 
 /** Les marches de l'indice : la grande loupe et la famille de règle, puis la loupe resserrée et quoi regarder. */
 enum class HintStep { WIDE, TIGHT }
@@ -14,7 +15,7 @@ enum class HintStep { WIDE, TIGHT }
 /** Un indice qui explique le raisonnement ; [loupe] entoure la zone où chercher l'élément [target]. */
 data class Hint(
     val step: HintStep,
-    val text: String,
+    val line: Line,
     val target: Int,
     val loupe: Circle,
 )

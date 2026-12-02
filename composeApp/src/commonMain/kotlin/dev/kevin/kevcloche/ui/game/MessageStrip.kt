@@ -34,6 +34,7 @@ import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.text.label
+import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.text.text
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
@@ -104,12 +105,12 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        hint != null -> Message(hint.text, ClocheColors.Gold, ClocheIcons.Hint, Mood.THINK, dismiss = true)
+        hint != null -> Message(hint.line.spoken(), ClocheColors.Gold, ClocheIcons.Hint, Mood.THINK, dismiss = true)
         note != null ->
             when (note.tone) {
-                Tone.GOOD -> Message(note.text, ClocheColors.Gold, ClocheIcons.BellFull, Mood.CHEER)
-                Tone.WARN -> Message(note.text, ClocheColors.Danger, ClocheIcons.Alert, Mood.MOCK)
-                Tone.INFO -> Message(note.text, ClocheColors.Line, null, Mood.HAPPY)
+                Tone.GOOD -> Message(note.line.spoken(), ClocheColors.Gold, ClocheIcons.BellFull, Mood.CHEER)
+                Tone.WARN -> Message(note.line.spoken(), ClocheColors.Danger, ClocheIcons.Alert, Mood.MOCK)
+                Tone.INFO -> Message(note.line.spoken(), ClocheColors.Line, null, Mood.HAPPY)
             }
         lesson != null -> Message(stringResource(lesson.text), ClocheColors.Gold, null, Mood.HAPPY)
         upcoming != null ->

@@ -4,6 +4,7 @@ import dev.kevin.kevcloche.domain.campaign.Feature
 import dev.kevin.kevcloche.domain.campaign.Lesson
 import dev.kevin.kevcloche.domain.model.HuntState
 import dev.kevin.kevcloche.domain.session.Hint
+import dev.kevin.kevcloche.domain.text.Line
 
 /** Ce qu'on joue : une scène de la campagne, ou la scène du jour. */
 sealed interface GameMode {
@@ -27,7 +28,7 @@ sealed interface Overlay {
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
         /** La phrase qui nomme la performance. */
-        val verdict: String,
+        val verdict: Line.Verdict,
         /** Scènes restantes avant le prochain coffre (campagne seulement). */
         val toChest: Int,
         /** Coin du village dont le coffre vient de s'ouvrir, ou -1. */
@@ -42,7 +43,7 @@ sealed interface Overlay {
 
     /** Trop de fausses alertes : [reason] rappelle la règle. */
     data class Lost(
-        val reason: String,
+        val reason: Line,
     ) : Overlay
 }
 
@@ -51,7 +52,7 @@ enum class Tone { INFO, GOOD, WARN }
 
 /** Une réplique de Jaco dans le bandeau ; [stamp] change à chaque fois pour rejouer l'effet. */
 data class Note(
-    val text: String,
+    val line: Line,
     val tone: Tone,
     val stamp: Int,
 )

@@ -34,8 +34,10 @@ import dev.kevin.kevcloche.resources.how_2
 import dev.kevin.kevcloche.resources.how_3
 import dev.kevin.kevcloche.resources.how_4
 import dev.kevin.kevcloche.resources.how_title
+import dev.kevin.kevcloche.resources.language_device
 import dev.kevin.kevcloche.resources.settings_fair
 import dev.kevin.kevcloche.resources.settings_haptics
+import dev.kevin.kevcloche.resources.settings_language
 import dev.kevin.kevcloche.resources.settings_music
 import dev.kevin.kevcloche.resources.settings_reset
 import dev.kevin.kevcloche.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevcloche.ui.components.Panel
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import dev.kevin.kevcloche.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = ClocheColors.Action, checkedThumbColor = ClocheColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = ClocheTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), ClocheTheme.type.bodyStrong, ClocheColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = ClocheTheme.type.heading, modifier = Modifier.semantics { heading() })

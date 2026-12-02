@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 幕</string>
+    <string name="home_daily_locked">第 %1$d 幕起开放每日一幕</string>
+    <string name="home_daily_done">今日一幕已完成</string>
+    <string name="home_daily_pitch">每天一个村子，人人都一样</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 幕开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">集市</string>
+    <string name="stage_1">院子</string>
+    <string name="stage_2">河边</string>
+    <string name="stage_3">学校</string>
+    <string name="stage_4">节日</string>
+    <string name="stage_5">傍晚</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 幕</string>
+    <string name="game_daily">每日一幕</string>
+    <string name="game_hard">困难一幕</string>
+    <string name="game_beyond">旅程之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_scene">村子。点一下不对劲的地方。</string>
+    <plurals name="game_stars_left">
+        <item quantity="other">还能拿 %1$d 颗星</item>
+    </plurals>
+    <string name="tool_hint">放大镜</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d / %2$d 个铃铛</string>
+    <plurals name="counter_alerts">
+        <item quantity="other">还能误报 %1$d 次</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">一朵云</string>
+    <string name="prop_oiseaux">一群鸟</string>
+    <string name="prop_maison">一间小屋</string>
+    <string name="prop_arbre">一棵芒果树</string>
+    <string name="prop_palmier">一棵椰子树</string>
+    <string name="prop_horloge">大钟</string>
+    <string name="prop_lampadaire">一盏路灯</string>
+    <string name="prop_drapeau">一面旗子</string>
+    <string name="prop_villageois">一位村民</string>
+    <string name="prop_chevre">一只山羊</string>
+    <string name="prop_poule">一只母鸡</string>
+    <string name="prop_moto">一辆摩的</string>
+    <string name="prop_jarre">一个陶罐</string>
+    <string name="prop_etal">一个番茄摊</string>
+    <string name="prop_ballon">一个足球</string>
+    <string name="prop_pirogue">一条独木舟</string>
+    <string name="prop_found">不对劲，已找到</string>
+    <string name="prop_cleared">正常，已点过</string>
+    <string name="prop_hinted">在放大镜里</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">有个细节是不可能的。点它！</string>
+    <string name="lesson_several">这次有两处不对劲。下方的铃铛会记下你找到了几处。</string>
+    <string name="lesson_alerts">小心：点到正常的东西就是误报。误报三次就要重来。</string>
+    <string name="lesson_hint">卡住了？放大镜先告诉你在哪儿找，再告诉你找什么。不限次数，每次花一颗星。</string>
+    <string name="upcoming">第 %1$d 幕：%2$s</string>
+    <string name="feature_pesanteur">颠倒的重力</string>
+    <string name="feature_nombre">数目不对</string>
+    <string name="feature_ombre">朝着太阳的影子</string>
+    <string name="feature_curiosites">怪事：奇怪，但是真的</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">这个你已经找到啦！%1$s</string>
+    <string name="jaco_then">%1$s%2$s</string>
+    <string name="jaco_last_alert">小心：只剩最后一次误报机会了。</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="other">还能误报 %1$d 次。</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="other">误报 %1$d 次！不对劲的东西是不可能的，不只是奇怪。找到的都还在：继续，仔细看。</item>
+    </plurals>
+    <string name="zone_place">放大镜里，有样东西不在该在的地方。</string>
+    <string name="zone_forme">放大镜里，有样东西形状不可能。</string>
+    <string name="zone_pesanteur">放大镜里，有样东西违反了重力。</string>
+    <string name="zone_nombre">放大镜里，有个数目不对。</string>
+    <string name="zone_ombre">放大镜里，有个影子不听太阳的话。</string>
+    <string name="verdict_flawless">%1$d / %2$d，一次误报都没有：鹦鹉般的眼力！</string>
+    <plurals name="verdict_misses">
+        <item quantity="other">%1$d / %2$d，没用提示，误报 %3$d 次。</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="other">%1$d / %2$d，用了 %3$d 次放大镜。</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的这一幕已保存，每一下都记着。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">叮咚！</string>
+    <string name="win_title_1">全找到了！</string>
+    <string name="win_title_2">好眼力！</string>
+    <string name="win_title_3">鹦鹉眼！</string>
+    <string name="win_title_4">什么都逃不过你！</string>
+    <string name="win_title_5">村子被看穿了！</string>
+    <string name="win_title_6">铃声齐鸣！</string>
+    <string name="win_title_7">眼睛真尖！</string>
+    <string name="win_praise_3">没用放大镜也没重来：连雅科都服了。</string>
+    <string name="win_praise_2">几乎没靠帮忙：玩得好。</string>
+    <string name="win_praise_1">这一幕完成了，稍微帮了一把。</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”印章收进你的手册。</string>
+    <string name="win_unlock">下一幕：%1$s。</string>
+    <string name="win_seed">今日种子：%1$d</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">误报太多了！</string>
+    <string name="lost_retry">继续（铃铛都还在）</string>
+    <string name="lost_restart">重新开始这一幕</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">每个村子里都有五样不可能的东西：树上的鱼、方形的轮子……</string>
+    <string name="how_2">点它们：每找到一样，就会被金圈圈住，敲响一只铃铛。雅科会告诉你哪里不对劲。</string>
+    <string name="how_3">奇怪但可能的东西不算异常。误报太多就要重来，但什么都不会丢。</string>
+    <string name="how_4">放大镜先告诉你在哪儿找，再告诉你找什么。随时可用，不限次数：只花一颗星。</string>
+    <string name="settings_fair">这里没有强制广告，没有体力，不用等待，不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次清除全部</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">巡游手册</string>
+    <string name="album_progress">%1$d / %2$d 幕</string>
+    <string name="album_locked">第 %1$d 幕开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待赢取的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外还完成了旅程之外的 %1$d 幕。</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">怪事陈列柜</string>
+    <string name="cabinet_pitch">每找到一种异常，就贴上标签放进来。</string>
+    <string name="cabinet_shelf">%1$s：%2$d / %3$d</string>
+    <string name="cabinet_empty">这层架子还空着。</string>
+    <string name="family_place">不在其位</string>
+    <string name="family_forme">不可能的形状</string>
+    <string name="family_pesanteur">颠倒的重力</string>
+    <string name="family_nombre">数目不对</string>
+    <string name="family_ombre">说谎的影子</string>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

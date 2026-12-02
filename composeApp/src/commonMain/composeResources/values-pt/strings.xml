@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar a cena %1$d</string>
+    <string name="home_daily_locked">Cena do dia a partir da cena %1$d</string>
+    <string name="home_daily_done">Cena do dia concluída</string>
+    <string name="home_daily_pitch">Uma aldeia por dia, a mesma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d cena</item>
+        <item quantity="other">Baú em %1$d cenas</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">O Mercado</string>
+    <string name="stage_1">O Pátio</string>
+    <string name="stage_2">A Beira do rio</string>
+    <string name="stage_3">A Escola</string>
+    <string name="stage_4">A Festa</string>
+    <string name="stage_5">A Noite</string>
+
+    <!-- Partie -->
+    <string name="game_level">Cena %1$d</string>
+    <string name="game_daily">Cena do dia</string>
+    <string name="game_hard">Cena difícil</string>
+    <string name="game_beyond">Fora da volta</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_scene">A aldeia. Toca no que não bate certo.</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">Ainda %1$d estrela possível</item>
+        <item quantity="other">Ainda %1$d estrelas possíveis</item>
+    </plurals>
+    <string name="tool_hint">Lupa</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d sinos de %2$d</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">Ainda %1$d alarme falso permitido</item>
+        <item quantity="other">Ainda %1$d alarmes falsos permitidos</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">Uma nuvem</string>
+    <string name="prop_oiseaux">Pássaros</string>
+    <string name="prop_maison">Uma cabana</string>
+    <string name="prop_arbre">Uma mangueira</string>
+    <string name="prop_palmier">Uma palmeira</string>
+    <string name="prop_horloge">O relógio</string>
+    <string name="prop_lampadaire">Um poste de luz</string>
+    <string name="prop_drapeau">Uma bandeira</string>
+    <string name="prop_villageois">Um morador</string>
+    <string name="prop_chevre">Uma cabra</string>
+    <string name="prop_poule">Uma galinha</string>
+    <string name="prop_moto">Um mototáxi</string>
+    <string name="prop_jarre">Um pote de água</string>
+    <string name="prop_etal">Uma banca de tomates</string>
+    <string name="prop_ballon">Uma bola</string>
+    <string name="prop_pirogue">Uma piroga</string>
+    <string name="prop_found">não bate certo, encontrado</string>
+    <string name="prop_cleared">normal, já tocado</string>
+    <string name="prop_hinted">dentro da lupa</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">Há um detalhe impossível. Toca nele!</string>
+    <string name="lesson_several">Desta vez, há duas coisas que não batem certo. Os sinos lá em baixo contam as tuas descobertas.</string>
+    <string name="lesson_alerts">Atenção: tocar numa coisa normal é um alarme falso. Ao terceiro, recomeças.</string>
+    <string name="lesson_hint">Encravado? A lupa mostra onde procurar e depois o que procurar. Sem limite, em troca de uma estrela.</string>
+    <string name="upcoming">Cena %1$d: %2$s</string>
+    <string name="feature_pesanteur">a gravidade ao contrário</string>
+    <string name="feature_nombre">as contas que não batem certo</string>
+    <string name="feature_ombre">as sombras que olham para o sol</string>
+    <string name="feature_curiosites">as curiosidades: estranhas, mas verdadeiras</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">Esse já encontraste! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">Atenção: só resta um alarme falso.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">Ainda %1$d alarme falso permitido.</item>
+        <item quantity="other">Ainda %1$d alarmes falsos permitidos.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$d alarme falso! O que não bate certo é impossível, não apenas curioso. As tuas descobertas ficam: retoma e olha bem.</item>
+        <item quantity="other">%1$d alarmes falsos! O que não bate certo é impossível, não apenas curioso. As tuas descobertas ficam: retoma e olha bem.</item>
+    </plurals>
+    <string name="zone_place">Na lupa, há uma coisa fora do lugar.</string>
+    <string name="zone_forme">Na lupa, há uma coisa com uma forma impossível.</string>
+    <string name="zone_pesanteur">Na lupa, há uma coisa que desafia a gravidade.</string>
+    <string name="zone_nombre">Na lupa, há uma conta que não bate certo.</string>
+    <string name="zone_ombre">Na lupa, há uma sombra que não obedece ao sol.</string>
+    <string name="verdict_flawless">%1$d de %2$d, sem um único alarme falso: olho de papagaio!</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%1$d de %2$d sem dicas, com %3$d alarme falso.</item>
+        <item quantity="other">%1$d de %2$d sem dicas, com %3$d alarmes falsos.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%1$d de %2$d, com %3$d espreitadela de lupa.</item>
+        <item quantity="other">%1$d de %2$d, com %3$d espreitadelas de lupa.</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A tua cena está guardada, toque a toque.</string>
+    <string name="pause_resume">Retomar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Dlim-dlom!</string>
+    <string name="win_title_1">Tudo encontrado!</string>
+    <string name="win_title_2">Bem visto!</string>
+    <string name="win_title_3">Olho de papagaio!</string>
+    <string name="win_title_4">Nada te escapa!</string>
+    <string name="win_title_5">Aldeia desmascarada!</string>
+    <string name="win_title_6">Carrilhão completo!</string>
+    <string name="win_title_7">Que olho!</string>
+    <string name="win_praise_3">Sem lupa nem recomeço: até o Jaco ficou de boca aberta.</string>
+    <string name="win_praise_2">Quase sem ajuda: bem jogado.</string>
+    <string name="win_praise_1">Cena concluída, com uma ajudinha.</string>
+    <string name="win_chest_open">Baú aberto! O carimbo «%1$s» junta-se ao teu caderno.</string>
+    <string name="win_unlock">Na próxima cena: %1$s.</string>
+    <string name="win_seed">Semente do dia: %1$d</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Alarmes falsos demais!</string>
+    <string name="lost_retry">Retomar (os teus sinos ficam)</string>
+    <string name="lost_restart">Recomeçar a cena</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Definições</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Em cada aldeia há cinco coisas impossíveis: um peixe numa árvore, rodas quadradas…</string>
+    <string name="how_2">Toca nelas: cada uma ganha um contorno dourado e faz tocar um sino. O Jaco explica-te porque não bate certo.</string>
+    <string name="how_3">Uma coisa estranha mas possível não é uma anomalia. Com alarmes falsos demais, recomeças, sem perder nada.</string>
+    <string name="how_4">A lupa mostra onde procurar e depois o que procurar. Sempre disponível, sem limite: custa só uma estrela.</string>
+    <string name="settings_fair">Aqui não há anúncios obrigatórios, nem vidas, nem esperas, nem contas. Tudo funciona sem ligação.</string>
+    <string name="settings_reset">Apagar o meu progresso</string>
+    <string name="settings_reset_confirm">Toca outra vez para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">Caderno da volta</string>
+    <string name="album_progress">%1$d / %2$d cenas</string>
+    <string name="album_locked">Abre na cena %1$d</string>
+    <string name="album_stamp_done">Carimbo obtido</string>
+    <string name="album_stamp_todo">Carimbo por ganhar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d cena concluída fora da volta.</item>
+        <item quantity="other">E %1$d cenas concluídas fora da volta.</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Gabinete de curiosidades</string>
+    <string name="cabinet_pitch">Cada anomalia encontrada entra aqui com a sua etiqueta.</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">Ainda nada nesta prateleira.</string>
+    <string name="family_place">Fora do lugar</string>
+    <string name="family_forme">Formas impossíveis</string>
+    <string name="family_pesanteur">Gravidade ao contrário</string>
+    <string name="family_nombre">Contas erradas</string>
+    <string name="family_ombre">Sombras mentirosas</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

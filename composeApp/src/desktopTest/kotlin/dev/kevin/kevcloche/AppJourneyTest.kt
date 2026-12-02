@@ -30,6 +30,8 @@ import dev.kevin.kevcloche.domain.repository.ProgressRepository
 import dev.kevin.kevcloche.domain.usecase.TodayUseCase
 import dev.kevin.kevcloche.presentation.AppConfig
 import dev.kevin.kevcloche.presentation.home.HomeViewModel
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -57,10 +59,12 @@ class AppJourneyTest {
     @BeforeTest
     fun start() {
         stopKoin()
+        // La machine de CI est en anglais : le parcours se joue dans la langue d'origine du jeu.
+        val store = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(store, NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )

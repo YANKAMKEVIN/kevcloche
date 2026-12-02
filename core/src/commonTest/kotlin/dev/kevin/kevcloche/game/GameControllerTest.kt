@@ -11,6 +11,7 @@ import dev.kevin.kevcloche.domain.model.Status
 import dev.kevin.kevcloche.domain.rules.Rules
 import dev.kevin.kevcloche.domain.session.HintStep
 import dev.kevin.kevcloche.domain.text.Explain
+import dev.kevin.kevcloche.domain.text.Line
 import dev.kevin.kevcloche.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevcloche.domain.usecase.RecordSeenUseCase
@@ -109,7 +110,7 @@ class GameControllerTest {
             assertEquals(9, won.toChest)
             assertEquals(-1, won.chest)
             assertEquals(-1L, won.seed)
-            assertTrue(won.verdict.startsWith("1 sur 1"))
+            assertEquals(Line.Verdict(total = 1, misses = 0, hints = 0), won.verdict)
             assertEquals(
                 Tone.GOOD,
                 c.state.value.note
@@ -133,10 +134,12 @@ class GameControllerTest {
                 c.state.value.note
                     ?.tone,
             )
-            assertTrue(
-                c.state.value.note!!
-                    .text
-                    .endsWith("Encore 2 fausses alertes permises."),
+            assertEquals(
+                2,
+                assertIs<Line.Missed>(
+                    c.state.value.note
+                        ?.line,
+                ).left,
             )
             assertEquals(1, c.state.value.game.alarms)
             assertEquals(3, c.state.value.stars)
@@ -152,7 +155,7 @@ class GameControllerTest {
             assertEquals(
                 Explain.found(three, odd[0]),
                 c.state.value.note
-                    ?.text,
+                    ?.line,
             )
             assertEquals(
                 listOf(normal[0], odd[0]),
@@ -268,7 +271,7 @@ class GameControllerTest {
             assertEquals(0, won.chest)
             assertEquals(0, won.toChest)
             assertEquals(Feature.PESANTEUR, won.unlocks)
-            assertEquals(Rules.initial(c.village).total, won.verdict.substringBefore(' ').toInt())
+            assertEquals(Rules.initial(c.village).total, won.verdict.total)
         }
 
     @Test

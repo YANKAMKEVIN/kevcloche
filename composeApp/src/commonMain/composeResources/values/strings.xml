@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Ça\ncloche</string>
+    <string name="app_title" translatable="false">Ça\ncloche</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -82,6 +82,33 @@
     <string name="feature_ombre">les ombres qui regardent le soleil</string>
     <string name="feature_curiosites">les curiosités : bizarres, mais vraies</string>
 
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">Celui-là, tu l’as déjà trouvé ! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">Attention : plus qu’une fausse alerte permise.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">Encore %1$d fausse alerte permise.</item>
+        <item quantity="other">Encore %1$d fausses alertes permises.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$d fausse alerte ! Ce qui cloche est impossible, pas seulement curieux. Tes trouvailles restent : reprends et regarde bien.</item>
+        <item quantity="other">%1$d fausses alertes ! Ce qui cloche est impossible, pas seulement curieux. Tes trouvailles restent : reprends et regarde bien.</item>
+    </plurals>
+    <string name="zone_place">Dans la loupe, une chose n’est pas à sa place.</string>
+    <string name="zone_forme">Dans la loupe, une chose a une forme impossible.</string>
+    <string name="zone_pesanteur">Dans la loupe, une chose défie la pesanteur.</string>
+    <string name="zone_nombre">Dans la loupe, un compte ne tombe pas juste.</string>
+    <string name="zone_ombre">Dans la loupe, une ombre n’obéit pas au soleil.</string>
+    <string name="verdict_flawless">%1$d sur %2$d, sans une seule fausse alerte : un œil de perroquet !</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%1$d sur %2$d sans indice, avec %3$d fausse alerte.</item>
+        <item quantity="other">%1$d sur %2$d sans indice, avec %3$d fausses alertes.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%1$d sur %2$d, avec %3$d coup de loupe.</item>
+        <item quantity="other">%1$d sur %2$d, avec %3$d coups de loupe.</item>
+    </plurals>
+
     <!-- Pause -->
     <string name="pause_title">Pause</string>
     <string name="pause_saved">Ta scène est gardée, toucher par toucher.</string>
@@ -151,4 +178,6 @@
     <string name="family_pesanteur">Pesanteur à l’envers</string>
     <string name="family_nombre">Comptes faux</string>
     <string name="family_ombre">Ombres menteuses</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

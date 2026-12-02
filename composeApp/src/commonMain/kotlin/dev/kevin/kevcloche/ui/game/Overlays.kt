@@ -36,6 +36,7 @@ import dev.kevin.kevcloche.ui.components.ButtonStyle
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.components.Panel
+import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
 import dev.kevin.kevcloche.ui.theme.Dimens
@@ -131,7 +132,7 @@ fun LostOverlay(
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    overlay.reason,
+                    overlay.reason.spoken(),
                     style = ClocheTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s).testTag("echec-raison"),

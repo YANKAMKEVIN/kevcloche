@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume scene %1$d</string>
+    <string name="home_daily_locked">Daily scene from scene %1$d</string>
+    <string name="home_daily_done">Daily scene complete</string>
+    <string name="home_daily_pitch">One village a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d scene</item>
+        <item quantity="other">Chest in %1$d scenes</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Coins du village (étapes de la campagne) -->
+    <string name="stage_0">The Market</string>
+    <string name="stage_1">The Courtyard</string>
+    <string name="stage_2">The Riverside</string>
+    <string name="stage_3">The School</string>
+    <string name="stage_4">The Festival</string>
+    <string name="stage_5">The Evening</string>
+
+    <!-- Partie -->
+    <string name="game_level">Scene %1$d</string>
+    <string name="game_daily">Daily scene</string>
+    <string name="game_hard">Tough scene</string>
+    <string name="game_beyond">Beyond the tour</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_scene">The village. Tap whatever’s off.</string>
+    <plurals name="game_stars_left">
+        <item quantity="one">%1$d star still possible</item>
+        <item quantity="other">%1$d stars still possible</item>
+    </plurals>
+    <string name="tool_hint">Magnifier</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Compteur -->
+    <string name="counter_bells">%1$d of %2$d bells</string>
+    <plurals name="counter_alerts">
+        <item quantity="one">%1$d false alarm still allowed</item>
+        <item quantity="other">%1$d false alarms still allowed</item>
+    </plurals>
+
+    <!-- Éléments de la scène (lecteurs d’écran) -->
+    <string name="prop_nuage">A cloud</string>
+    <string name="prop_oiseaux">Some birds</string>
+    <string name="prop_maison">A hut</string>
+    <string name="prop_arbre">A mango tree</string>
+    <string name="prop_palmier">A palm tree</string>
+    <string name="prop_horloge">The clock</string>
+    <string name="prop_lampadaire">A streetlight</string>
+    <string name="prop_drapeau">A flag</string>
+    <string name="prop_villageois">A villager</string>
+    <string name="prop_chevre">A goat</string>
+    <string name="prop_poule">A hen</string>
+    <string name="prop_moto">A moto-taxi</string>
+    <string name="prop_jarre">A water jar</string>
+    <string name="prop_etal">A tomato stall</string>
+    <string name="prop_ballon">A ball</string>
+    <string name="prop_pirogue">A canoe</string>
+    <string name="prop_found">something’s off, found</string>
+    <string name="prop_cleared">normal, already tapped</string>
+    <string name="prop_hinted">in the magnifier</string>
+
+    <!-- Bandeau -->
+    <string name="lesson_tap">One detail is impossible. Tap it!</string>
+    <string name="lesson_several">Two things are off this time. The bells at the bottom count what you’ve found.</string>
+    <string name="lesson_alerts">Careful: tapping something normal is a false alarm. After three, you start over.</string>
+    <string name="lesson_hint">Stuck? The magnifier shows where to look, then what to look for. Unlimited, for one star.</string>
+    <string name="upcoming">Scene %1$d: %2$s</string>
+    <string name="feature_pesanteur">gravity turned upside down</string>
+    <string name="feature_nombre">counts that don’t add up</string>
+    <string name="feature_ombre">shadows that face the sun</string>
+    <string name="feature_curiosites">oddities: strange, but true</string>
+
+    <!-- Répliques de Jaco autour des blagues (les blagues elles-mêmes vivent dans core, une table par langue) -->
+    <string name="jaco_known">You’ve already found that one! %1$s</string>
+    <string name="jaco_then">%1$s %2$s</string>
+    <string name="jaco_last_alert">Careful: only one false alarm left.</string>
+    <plurals name="jaco_alerts_left">
+        <item quantity="one">%1$d more false alarm allowed.</item>
+        <item quantity="other">%1$d more false alarms allowed.</item>
+    </plurals>
+    <plurals name="jaco_lost">
+        <item quantity="one">%1$d false alarm! What’s off is impossible, not just strange. Your finds are kept: try again and look closely.</item>
+        <item quantity="other">%1$d false alarms! What’s off is impossible, not just strange. Your finds are kept: try again and look closely.</item>
+    </plurals>
+    <string name="zone_place">In the magnifier, something is out of place.</string>
+    <string name="zone_forme">In the magnifier, something has an impossible shape.</string>
+    <string name="zone_pesanteur">In the magnifier, something defies gravity.</string>
+    <string name="zone_nombre">In the magnifier, a count doesn’t add up.</string>
+    <string name="zone_ombre">In the magnifier, a shadow is ignoring the sun.</string>
+    <string name="verdict_flawless">%1$d out of %2$d, without a single false alarm: a parrot’s eye!</string>
+    <plurals name="verdict_misses">
+        <item quantity="one">%1$d out of %2$d without a hint, with %3$d false alarm.</item>
+        <item quantity="other">%1$d out of %2$d without a hint, with %3$d false alarms.</item>
+    </plurals>
+    <plurals name="verdict_hints">
+        <item quantity="one">%1$d out of %2$d, with %3$d look through the magnifier.</item>
+        <item quantity="other">%1$d out of %2$d, with %3$d looks through the magnifier.</item>
+    </plurals>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your scene is saved, tap by tap.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Ding dong!</string>
+    <string name="win_title_1">Found them all!</string>
+    <string name="win_title_2">Well spotted!</string>
+    <string name="win_title_3">Parrot eyes!</string>
+    <string name="win_title_4">Nothing gets past you!</string>
+    <string name="win_title_5">Village unmasked!</string>
+    <string name="win_title_6">Full peal!</string>
+    <string name="win_title_7">What an eye!</string>
+    <string name="win_praise_3">No magnifier, no retry: even Jaco is impressed.</string>
+    <string name="win_praise_2">Almost no help: well played.</string>
+    <string name="win_praise_1">Scene complete, with a little help.</string>
+    <string name="win_chest_open">Chest open! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">In the next scene: %1$s.</string>
+    <string name="win_seed">Seed of the day: %1$d</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Too many false alarms!</string>
+    <string name="lost_retry">Try again (your bells stay)</string>
+    <string name="lost_restart">Restart the scene</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">In every village, five things are impossible: a fish in a tree, square wheels…</string>
+    <string name="how_2">Tap them: each one gets a golden ring and rings a bell. Jaco tells you why it’s off.</string>
+    <string name="how_3">Something strange but possible isn’t an anomaly. Too many false alarms and you start over, without losing anything.</string>
+    <string name="how_4">The magnifier shows where to look, then what to look for. Always there, unlimited: it just costs one star.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet de tournée -->
+    <string name="album_title">Tour notebook</string>
+    <string name="album_progress">%1$d / %2$d scenes</string>
+    <string name="album_locked">Opens at scene %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to win</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d scene completed beyond the tour.</item>
+        <item quantity="other">And %1$d scenes completed beyond the tour.</item>
+    </plurals>
+
+    <!-- Cabinet des bizarreries -->
+    <string name="cabinet_title">Cabinet of oddities</string>
+    <string name="cabinet_pitch">Every anomaly you find goes in, with its label.</string>
+    <string name="cabinet_shelf">%1$s: %2$d / %3$d</string>
+    <string name="cabinet_empty">Nothing on this shelf yet.</string>
+    <string name="family_place">Out of place</string>
+    <string name="family_forme">Impossible shapes</string>
+    <string name="family_pesanteur">Upside-down gravity</string>
+    <string name="family_nombre">Wrong counts</string>
+    <string name="family_ombre">Lying shadows</string>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
