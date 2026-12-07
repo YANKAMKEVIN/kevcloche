@@ -12,8 +12,8 @@
         <item quantity="other">%1$d ستارے</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">%1$d منظر بعد صندوق</item>
-        <item quantity="other">%1$d مناظر بعد صندوق</item>
+        <item quantity="one">%1$d صفحے بعد اگلا شمارہ</item>
+        <item quantity="other">%1$d صفحات بعد اگلا شمارہ</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">مسلسل %1$d دن</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">نہ عدسہ، نہ دوبارہ: جاکو بھی دنگ رہ گیا۔</string>
     <string name="win_praise_2">تقریباً بغیر مدد کے: شاندار۔</string>
     <string name="win_praise_1">منظر مکمل، تھوڑی سی مدد کے ساتھ۔</string>
-    <string name="win_chest_open">صندوق کھل گیا! “%1$s” کی مہر آپ کی ڈائری میں شامل ہو گئی۔</string>
+    <string name="win_chest_open">نیا شمارہ! “%1$s” کی مہر آپ کی ڈائری میں شامل ہو گئی۔</string>
     <string name="win_unlock">اگلے منظر میں: %1$s۔</string>
     <string name="win_seed">آج کا بیج: %1$d</string>
     <string name="win_continue">آگے بڑھیں</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">جھوٹے سائے</string>
     <string name="settings_language">زبان</string>
     <string name="language_device">فون کی زبان</string>
+    <string name="home_play">غلطی ڈھونڈیں</string>
+    <string name="home_issue">شمارہ %1$d · %2$s</string>
+    <string name="home_games">فرق ڈھونڈیں</string>
+    <string name="win_kicker">خصوصی شمارہ</string>
 </resources>

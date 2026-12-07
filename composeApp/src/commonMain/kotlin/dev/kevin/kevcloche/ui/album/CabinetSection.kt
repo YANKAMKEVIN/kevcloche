@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -47,13 +45,12 @@ fun CabinetSection(shelves: List<Cabinet.Shelf>) {
 
 @Composable
 private fun Shelf(shelf: Cabinet.Shelf) {
-    val shape = RoundedCornerShape(Dimens.cardRadius)
+    val complete = shelf.seen.size == shelf.total
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(ClocheColors.Paper)
-            .border(Dimens.border, if (shelf.seen.size == shelf.total) ClocheColors.Gold else ClocheColors.Line, shape)
+            .background(ClocheColors.Newsprint)
+            .border(if (complete) Dimens.frame else Dimens.rule, if (complete) ClocheColors.PressRed else ClocheColors.PressBlack)
             .padding(Spacing.m)
             .testTag("etagere-${shelf.family.name.lowercase()}"),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),

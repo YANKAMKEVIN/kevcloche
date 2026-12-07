@@ -11,7 +11,7 @@
         <item quantity="other">%1$d 颗星</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="other">再过 %1$d 幕开宝箱</item>
+        <item quantity="other">再过 %1$d 页出下一期</item>
     </plurals>
     <plurals name="streak">
         <item quantity="other">连续 %1$d 天</item>
@@ -118,7 +118,7 @@
     <string name="win_praise_3">没用放大镜也没重来：连雅科都服了。</string>
     <string name="win_praise_2">几乎没靠帮忙：玩得好。</string>
     <string name="win_praise_1">这一幕完成了，稍微帮了一把。</string>
-    <string name="win_chest_open">宝箱打开了！“%1$s”印章收进你的手册。</string>
+    <string name="win_chest_open">新一期出版了！“%1$s”印章收进你的手册。</string>
     <string name="win_unlock">下一幕：%1$s。</string>
     <string name="win_seed">今日种子：%1$d</string>
     <string name="win_continue">继续</string>
@@ -168,4 +168,8 @@
     <string name="family_ombre">说谎的影子</string>
     <string name="settings_language">语言</string>
     <string name="language_device">手机语言</string>
+    <string name="home_play">找出错处</string>
+    <string name="home_issue">第 %1$d 期 · %2$s</string>
+    <string name="home_games">找不同</string>
+    <string name="win_kicker">号外</string>
 </resources>

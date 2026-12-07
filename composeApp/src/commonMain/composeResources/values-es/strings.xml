@@ -12,8 +12,8 @@
         <item quantity="other">%1$d estrellas</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Cofre en %1$d escena</item>
-        <item quantity="other">Cofre en %1$d escenas</item>
+        <item quantity="one">Próximo número en %1$d página</item>
+        <item quantity="other">Próximo número en %1$d páginas</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d día seguido</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">Sin lupa ni repetir: hasta Jaco se ha quedado boquiabierto.</string>
     <string name="win_praise_2">Casi sin ayuda: bien jugado.</string>
     <string name="win_praise_1">Escena superada, con una ayudita.</string>
-    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se une a tu cuaderno.</string>
+    <string name="win_chest_open">¡Nuevo número! El sello «%1$s» se une a tu cuaderno.</string>
     <string name="win_unlock">En la siguiente escena: %1$s.</string>
     <string name="win_seed">Semilla del día: %1$d</string>
     <string name="win_continue">Continuar</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">Sombras mentirosas</string>
     <string name="settings_language">Idioma</string>
     <string name="language_device">Idioma del teléfono</string>
+    <string name="home_play">Buscar el error</string>
+    <string name="home_issue">N.º %1$d · %2$s</string>
+    <string name="home_games">Las diferencias</string>
+    <string name="win_kicker">Edición especial</string>
 </resources>

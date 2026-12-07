@@ -14,10 +14,10 @@
         <item quantity="other">%1$d звезды</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Сундук через %1$d сцену</item>
-        <item quantity="few">Сундук через %1$d сцены</item>
-        <item quantity="many">Сундук через %1$d сцен</item>
-        <item quantity="other">Сундук через %1$d сцены</item>
+        <item quantity="one">Следующий номер через %1$d страницу</item>
+        <item quantity="few">Следующий номер через %1$d страницы</item>
+        <item quantity="many">Следующий номер через %1$d страниц</item>
+        <item quantity="other">Следующий номер через %1$d страницы</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d день подряд</item>
@@ -145,7 +145,7 @@
     <string name="win_praise_3">Без лупы и без повторов: даже Жако потерял дар речи.</string>
     <string name="win_praise_2">Почти без помощи: отличная игра.</string>
     <string name="win_praise_1">Сцена пройдена, с небольшой подсказкой.</string>
-    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» попадает в твой блокнот.</string>
+    <string name="win_chest_open">Новый номер! Штамп «%1$s» попадает в твой блокнот.</string>
     <string name="win_unlock">В следующей сцене: %1$s.</string>
     <string name="win_seed">Зерно дня: %1$d</string>
     <string name="win_continue">Дальше</string>
@@ -201,4 +201,8 @@
     <string name="family_ombre">Лживые тени</string>
     <string name="settings_language">Язык</string>
     <string name="language_device">Язык телефона</string>
+    <string name="home_play">Найти ошибку</string>
+    <string name="home_issue">№ %1$d · %2$s</string>
+    <string name="home_games">Найди отличия</string>
+    <string name="win_kicker">Спецвыпуск</string>
 </resources>

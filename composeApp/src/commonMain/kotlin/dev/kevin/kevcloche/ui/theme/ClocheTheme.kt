@@ -6,23 +6,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : crème, encre brune, indigo pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : papier journal, encre noire, rouge et bleu d'imprimerie ; Material 3 pour les composants système. */
 @Composable
 fun ClocheTheme(content: @Composable () -> Unit) {
     val scheme =
         lightColorScheme(
-            primary = ClocheColors.Action,
-            onPrimary = ClocheColors.White,
-            secondary = ClocheColors.Gold,
-            onSecondary = ClocheColors.Ink,
-            background = ClocheColors.Cream,
-            onBackground = ClocheColors.Ink,
-            surface = ClocheColors.Paper,
-            onSurface = ClocheColors.Ink,
-            surfaceVariant = ClocheColors.CreamDeep,
-            onSurfaceVariant = ClocheColors.InkSoft,
-            outline = ClocheColors.Line,
-            error = ClocheColors.Danger,
+            primary = ClocheColors.PressBlue,
+            onPrimary = ClocheColors.Newsprint,
+            secondary = ClocheColors.PressRed,
+            onSecondary = ClocheColors.Newsprint,
+            background = ClocheColors.Newsprint,
+            onBackground = ClocheColors.PressBlack,
+            surface = ClocheColors.Newsprint,
+            onSurface = ClocheColors.PressBlack,
+            surfaceVariant = ClocheColors.NewsprintDeep,
+            onSurfaceVariant = ClocheColors.PressGrey,
+            outline = ClocheColors.PressBlack,
+            error = ClocheColors.PressRed,
         )
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(LocalClocheTypography provides clocheTypography(), content = content)

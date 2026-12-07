@@ -41,7 +41,41 @@ class PaletteTest {
         }
     }
 
+    @Test
+    fun `la page de journal - textes en noir gris ou bleu sur papier journal - papier reserve dans le noir`() {
+        val pairs =
+            listOf(
+                "encre noire sur papier journal" to (ClocheColors.PressBlack to ClocheColors.Newsprint),
+                "légende grise sur papier journal" to (ClocheColors.PressGrey to ClocheColors.Newsprint),
+                "bleu d'imprimerie sur papier journal" to (ClocheColors.PressBlue to ClocheColors.Newsprint),
+                "papier réservé dans le bandeau noir de la rubrique" to (ClocheColors.Newsprint to ClocheColors.PressBlack),
+                "renvoi en papier sur le voile d'encre" to (ClocheColors.Newsprint to ClocheColors.PressScrimSolid),
+                "encre noire sur page à l'ombre" to (ClocheColors.PressBlack to ClocheColors.NewsprintDeep),
+                "légende grise sur page à l'ombre" to (ClocheColors.PressGrey to ClocheColors.NewsprintDeep),
+            )
+        pairs.forEach { (name, colors) ->
+            val ratio = ColorMath.contrast(argb(colors.first), argb(colors.second))
+            assertTrue(ratio >= TEXT_CONTRAST, "$name : $ratio")
+        }
+    }
+
+    @Test
+    fun `les signes imprimes se detachent du papier - le rouge ne sert qu'aux signes`() {
+        val pairs =
+            listOf(
+                "étoile rouge et cadre rouge du coupon" to ClocheColors.PressRed,
+                "filet noir" to ClocheColors.PressBlack,
+                "plaque bleue" to ClocheColors.PressBlue,
+                "cloche trouvée" to ClocheColors.GoldDeep,
+            )
+        pairs.forEach { (name, color) ->
+            val ratio = ColorMath.contrast(argb(color), argb(ClocheColors.Newsprint))
+            assertTrue(ratio >= SIGN_CONTRAST, "$name : $ratio")
+        }
+    }
+
     private companion object {
         const val TEXT_CONTRAST = 4.5
+        const val SIGN_CONTRAST = 3.0
     }
 }

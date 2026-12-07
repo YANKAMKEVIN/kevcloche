@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -46,7 +44,7 @@ import dev.kevin.kevcloche.resources.back
 import dev.kevin.kevcloche.resources.stars
 import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.MenuScaffold
-import dev.kevin.kevcloche.ui.components.ProgressPill
+import dev.kevin.kevcloche.ui.components.PageTally
 import dev.kevin.kevcloche.ui.text.stageName
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
@@ -63,8 +61,9 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
 }
 
 /**
- * Le carnet de tournée : une page par coin du village, tamponnée quand ses dix scènes sont gagnées,
- * puis le cabinet des bizarreries, où chaque anomalie déjà trouvée garde son étiquette.
+ * Le carnet de tournée : une coupure par coin du village (ses dix pages, noircies une fois gagnées),
+ * tamponnée quand ses dix scènes sont gagnées, puis le cabinet des bizarreries, où chaque anomalie déjà
+ * trouvée garde son étiquette.
  */
 @Composable
 fun AlbumScreenContent(
@@ -93,13 +92,11 @@ fun AlbumScreenContent(
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) ClocheColors.Paper else ClocheColors.CreamDeep)
-            .border(Dimens.border, if (card.current) ClocheColors.Action else ClocheColors.Line, shape)
+            .background(if (reached) ClocheColors.Newsprint else ClocheColors.NewsprintDeep)
+            .border(if (card.current) Dimens.frame else Dimens.rule, if (card.current) ClocheColors.PressBlue else ClocheColors.PressBlack)
             .padding(Spacing.m)
             .testTag("coin-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -109,7 +106,7 @@ private fun Stage(card: StageCard) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(stageName(card.index)), style = ClocheTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                PageTally(card.won, Campaign.STAGE)
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
@@ -144,7 +141,7 @@ private fun Stamp(card: StageCard) {
                 drawCircle(ink, r * CLAPPER, Offset(c.x, c.y + r * BELL_FOOT + r * CLAPPER))
             }
         } else {
-            Icon(ClocheIcons.Lock, contentDescription = null, tint = ClocheColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(ClocheIcons.Lock, contentDescription = null, tint = ClocheColors.PressGrey, modifier = Modifier.size(Dimens.icon))
         }
     }
 }

@@ -52,4 +52,35 @@ object Dimens {
     val avatar = 52.dp
     val messageStrip = 72.dp
     val starSmall = 16.dp
+
+    /** La page de journal : filets fin et gras, cadre des encadrés. */
+    val rule = 1.dp
+    val ruleThick = 3.dp
+    val frame = 2.dp
+
+    /** Pointillés des coupons à découper. */
+    val dash = 6.dp
+    val dashGap = 4.dp
+    val dashWidth = 1.5.dp
+    val couponInset = 5.dp
+    val couponBand = 5.dp
+    val scissors = 18.dp
+
+    /** Décalage du bleu sur le rouge (repérage de la bichromie) : au repos, puis au départ de l'impression. */
+    val plateRest = 1.5.dp
+    val plateStart = 7.dp
+
+    /** Le jeu des erreurs de l'accueil : deux vignettes côte à côte. */
+    val puzzle = 112.dp
+    val puzzleLandscape = 84.dp
+    val mascotHome = 72.dp
+
+    /** Une page du prochain numéro (le compte vers le coffre). */
+    val pageWidth = 11.dp
+    val pageHeight = 15.dp
+    val pageGap = 4.dp
+
+    /** Le filet de couleur d'une brève (le bandeau de Jaco). */
+    val briefBar = 5.dp
+    val avatarSmall = 44.dp
 }

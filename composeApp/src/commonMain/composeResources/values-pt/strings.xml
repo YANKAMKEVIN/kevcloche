@@ -12,8 +12,8 @@
         <item quantity="other">%1$d estrelas</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Baú em %1$d cena</item>
-        <item quantity="other">Baú em %1$d cenas</item>
+        <item quantity="one">Próxima edição em %1$d página</item>
+        <item quantity="other">Próxima edição em %1$d páginas</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d dia seguido</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">Sem lupa nem recomeço: até o Jaco ficou de boca aberta.</string>
     <string name="win_praise_2">Quase sem ajuda: bem jogado.</string>
     <string name="win_praise_1">Cena concluída, com uma ajudinha.</string>
-    <string name="win_chest_open">Baú aberto! O carimbo «%1$s» junta-se ao teu caderno.</string>
+    <string name="win_chest_open">Nova edição! O carimbo «%1$s» junta-se ao teu caderno.</string>
     <string name="win_unlock">Na próxima cena: %1$s.</string>
     <string name="win_seed">Semente do dia: %1$d</string>
     <string name="win_continue">Continuar</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">Sombras mentirosas</string>
     <string name="settings_language">Idioma</string>
     <string name="language_device">Idioma do telefone</string>
+    <string name="home_play">Procurar o erro</string>
+    <string name="home_issue">N.º %1$d · %2$s</string>
+    <string name="home_games">Jogo dos erros</string>
+    <string name="win_kicker">Edição especial</string>
 </resources>

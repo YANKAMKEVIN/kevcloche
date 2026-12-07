@@ -43,7 +43,7 @@ import dev.kevin.kevcloche.ui.theme.Dimens
 import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : la scène reste visible dessous, à sa place. */
+/** Voile d'encre qui arrête les touchers : la scène reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -53,7 +53,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(ClocheColors.Scrim)
+            .background(ClocheColors.PressScrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
