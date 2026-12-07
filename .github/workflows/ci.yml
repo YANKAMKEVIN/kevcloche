@@ -36,9 +36,6 @@ jobs:
         run: ./gradlew --no-daemon :kit:core:jvmTest :core:jvmTest :kit:core:koverVerify :core:koverVerify :kit:core:koverLog :core:koverLog
       - name: Tests de présentation, palette et parcours d'interface (bureau)
         run: ./gradlew --no-daemon :composeApp:desktopTest
-      - name: TEMPORAIRE captures en base64
-        if: always()
-        run: for f in composeApp/build/reports/captures/*.png; do echo "==CAPTURE $(basename $f)"; base64 -w0 "$f"; echo; done
       - name: Rapports
         if: always()
         uses: actions/upload-artifact@v4
