@@ -12,8 +12,8 @@
         <item quantity="other">%1$d stars</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Chest in %1$d scene</item>
-        <item quantity="other">Chest in %1$d scenes</item>
+        <item quantity="one">Next issue in %1$d page</item>
+        <item quantity="other">Next issue in %1$d pages</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d day in a row</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">No magnifier, no retry: even Jaco is impressed.</string>
     <string name="win_praise_2">Almost no help: well played.</string>
     <string name="win_praise_1">Scene complete, with a little help.</string>
-    <string name="win_chest_open">Chest open! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_chest_open">New issue! The “%1$s” stamp joins your notebook.</string>
     <string name="win_unlock">In the next scene: %1$s.</string>
     <string name="win_seed">Seed of the day: %1$d</string>
     <string name="win_continue">Continue</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">Lying shadows</string>
     <string name="settings_language">Language</string>
     <string name="language_device">Phone language</string>
+    <string name="home_play">Find the mistake</string>
+    <string name="home_issue">No. %1$d · %2$s</string>
+    <string name="home_games">Spot the difference</string>
+    <string name="win_kicker">Special edition</string>
 </resources>

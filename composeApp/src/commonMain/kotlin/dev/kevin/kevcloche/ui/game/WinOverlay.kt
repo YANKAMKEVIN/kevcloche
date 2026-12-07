@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +45,7 @@ import dev.kevin.kevcloche.resources.stars
 import dev.kevin.kevcloche.resources.streak
 import dev.kevin.kevcloche.resources.win_chest_open
 import dev.kevin.kevcloche.resources.win_continue
+import dev.kevin.kevcloche.resources.win_kicker
 import dev.kevin.kevcloche.resources.win_praise_1
 import dev.kevin.kevcloche.resources.win_praise_2
 import dev.kevin.kevcloche.resources.win_praise_3
@@ -57,9 +58,10 @@ import dev.kevin.kevcloche.ui.components.LocalAnimated
 import dev.kevin.kevcloche.ui.components.MAX_STARS
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
-import dev.kevin.kevcloche.ui.components.OutlinedText
+import dev.kevin.kevcloche.ui.components.PageTally
 import dev.kevin.kevcloche.ui.components.Panel
-import dev.kevin.kevcloche.ui.components.ProgressPill
+import dev.kevin.kevcloche.ui.components.Rule
+import dev.kevin.kevcloche.ui.text.keepPunctuation
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.text.stageName
@@ -112,18 +114,7 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
-                    stringResource(victoryTitle(overlay.title)),
-                    ClocheTheme.type.display,
-                    ClocheColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(ClocheColors.White, ClocheColors.Gold)),
-                    outlineWidth = Dimens.titleOutline,
-                )
-                val mood = if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER
-                Mascot(mood, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
-                Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
+                FrontPage(overlay, shown, min(Dimens.mascotSmall, screen * MASCOT_SHARE))
             }
             Column(
                 Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
@@ -153,6 +144,47 @@ fun WinOverlay(
     }
 }
 
+/** La une de la victoire : le gros titre, Jaco et les étoiles, puis les récompenses, sur une coupure de presse. */
+@Composable
+private fun FrontPage(
+    overlay: Overlay.Won,
+    shown: Int,
+    mascot: Dp,
+) {
+    Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth().testTag("une")) {
+        Headline(overlay)
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val mood = if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER
+            Mascot(mood, Modifier.size(mascot))
+            Stars(overlay.stars, shown)
+        }
+        Rule()
+        Rewards(overlay)
+    }
+}
+
+/** Le gros titre de la victoire : surtitre « Édition spéciale » en bleu, titre en Abril Fatface. */
+@Composable
+private fun Headline(overlay: Overlay.Won) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            stringResource(Res.string.win_kicker).uppercase(),
+            style = ClocheTheme.type.kicker.copy(color = ClocheColors.PressBlue),
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(victoryTitle(overlay.title)).keepPunctuation(),
+            style = ClocheTheme.type.display,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().semantics { heading() },
+        )
+    }
+}
+
 /** Les étoiles gagnées tombent une à une, avec un rebond ; les autres restent creuses. */
 @Composable
 private fun Stars(
@@ -173,7 +205,7 @@ private fun Stars(
             Icon(
                 ClocheIcons.Star,
                 contentDescription = null,
-                tint = if (lit) ClocheColors.Gold else ClocheColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) ClocheColors.PressRed else ClocheColors.PressFaint,
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -216,7 +248,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            PageTally(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.fillMaxWidth().wrapContentWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = ClocheTheme.type.label,
@@ -255,5 +287,4 @@ private const val STAGGER_MS = 300L
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
-private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f

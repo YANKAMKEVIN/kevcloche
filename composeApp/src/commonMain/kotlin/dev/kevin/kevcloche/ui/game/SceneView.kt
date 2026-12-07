@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
@@ -38,7 +36,6 @@ import dev.kevin.kevcloche.resources.prop_found
 import dev.kevin.kevcloche.resources.prop_hinted
 import dev.kevin.kevcloche.scene.SceneGeometry
 import dev.kevin.kevcloche.scene.VillageScene
-import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.LocalAnimated
 import dev.kevin.kevcloche.ui.scene.Pen
 import dev.kevin.kevcloche.ui.scene.drawBackdrop
@@ -94,17 +91,16 @@ fun SceneView(
         if (pointed != null) {
             val box = village.props[pointed].box
             val bob = if (animated) sin(frame % BOB_MS / BOB_MS.toFloat() * 2 * PI.toFloat()) else 0f
-            val hand = with(density) { Dimens.hand.toPx() }
-            Icon(
-                ClocheIcons.Hand,
-                contentDescription = null,
-                tint = ClocheColors.Ink,
-                modifier =
-                    Modifier
-                        .offset {
-                            IntOffset((g.x(box.x) - hand * HAND_TIP_X).roundToInt(), (g.y(box.y) - hand * HAND_TIP_Y).roundToInt())
-                        }.size(Dimens.hand)
-                        .graphicsLayer { translationY = bob * hand * BOB_AMOUNT },
+            val cursor = with(density) { Dimens.hand.toPx() }
+            LoupeCursor(
+                Modifier
+                    .offset {
+                        IntOffset(
+                            (g.x(box.x) - cursor * LoupeCursorLens.X).roundToInt(),
+                            (g.y(box.y) - cursor * LoupeCursorLens.Y).roundToInt(),
+                        )
+                    }.size(Dimens.hand)
+                    .graphicsLayer { translationY = bob * cursor * BOB_AMOUNT },
             )
         }
     }
@@ -167,10 +163,10 @@ private fun DrawScope.drawVillage(
             if (pose.miss >= 0f) cross(pen, village.props[i], pose.miss)
         }
     }
-    val r = CornerRadius(FRAME_RADIUS * g.unit)
+    // Le cadre d'une photo de journal : une marge de papier, puis un filet noir à angles vifs.
     val size = Size(g.sceneWidth, g.sceneHeight)
-    drawRoundRect(ClocheColors.Paper, Offset(g.left, g.top), size, r, style = Stroke(FRAME_BORDER * g.unit))
-    drawRoundRect(ClocheColors.Line, Offset(g.left, g.top), size, r, style = Stroke(FRAME_LINE * g.unit))
+    drawRect(ClocheColors.Newsprint, Offset(g.left, g.top), size, style = Stroke(FRAME_BORDER * g.unit))
+    drawRect(ClocheColors.PressBlack, Offset(g.left, g.top), size, style = Stroke(FRAME_LINE * g.unit))
 }
 
 /** Le cercle d'or autour de l'anomalie trouvée ; il se trace en [progress] (0..1). */
@@ -202,7 +198,7 @@ private fun cross(
     }
 }
 
-/** La loupe de l'indice : un cercle clair cerclé d'encre, avec son manche. */
+/** La loupe de l'indice : un cercle clair cerclé d'encre et de bleu, avec son manche. */
 private fun DrawScope.loupe(
     g: SceneGeometry,
     circle: dev.kevin.kevcloche.domain.model.Circle,
@@ -211,7 +207,7 @@ private fun DrawScope.loupe(
     val center = Offset(c.x, c.y)
     drawCircle(ClocheColors.White.copy(alpha = LOUPE_FILL), c.radius, center)
     drawCircle(ClocheColors.Ink, c.radius, center, style = Stroke(LOUPE_EDGE * g.unit))
-    drawCircle(ClocheColors.Gold, c.radius, center, style = Stroke(LOUPE_EDGE * g.unit / 2))
+    drawCircle(ClocheColors.PressBlue, c.radius, center, style = Stroke(LOUPE_EDGE * g.unit / 2))
     val d = c.radius * LOUPE_DIAG
     val end = Offset(c.x + d * LOUPE_HANDLE, c.y + d * LOUPE_HANDLE)
     drawLine(ClocheColors.Ink, Offset(c.x + d, c.y + d), end, LOUPE_EDGE * 2 * g.unit, StrokeCap.Round)
@@ -256,12 +252,9 @@ private const val LOUPE_FILL = 0.16f
 private const val LOUPE_EDGE = 0.9f
 private const val LOUPE_DIAG = 0.7071f
 private const val LOUPE_HANDLE = 1.4f
-private const val FRAME_RADIUS = 2f
 private const val FRAME_BORDER = 1.6f
 private const val FRAME_LINE = 0.4f
 private const val BOB_MS = 900L
 private const val BOB_AMOUNT = 0.14f
-private const val HAND_TIP_X = 0.38f
-private const val HAND_TIP_Y = 0.12f
 private const val BELL_FROM = 0.5f
 private const val BELL_TO = 0.3f

@@ -62,7 +62,7 @@ fun BellPanel(
                 Icon(
                     if (pose.lit) ClocheIcons.BellFull else ClocheIcons.Bell,
                     contentDescription = null,
-                    tint = if (pose.lit) ClocheColors.GoldDeep else ClocheColors.InkFaint,
+                    tint = if (pose.lit) ClocheColors.GoldDeep else ClocheColors.PressFaint,
                     modifier =
                         Modifier.size(Dimens.bell).graphicsLayer {
                             transformOrigin = TransformOrigin(0.5f, 0f)
@@ -82,7 +82,7 @@ fun BellPanel(
                     Icon(
                         if (spent) ClocheIcons.Alert else ClocheIcons.Slot,
                         contentDescription = null,
-                        tint = if (spent) ClocheColors.Danger else ClocheColors.InkFaint,
+                        tint = if (spent) ClocheColors.Danger else ClocheColors.PressFaint,
                         modifier = Modifier.size(Dimens.alert),
                     )
                 }

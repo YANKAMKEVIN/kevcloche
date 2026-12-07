@@ -5,18 +5,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -33,6 +33,7 @@ import dev.kevin.kevcloche.resources.upcoming
 import dev.kevin.kevcloche.ui.components.ClocheIcons
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
+import dev.kevin.kevcloche.ui.components.PrintedIcon
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.text.text
@@ -52,10 +53,11 @@ private class Message(
 )
 
 /**
- * Le bandeau de Jaco, de hauteur fixe pour que la scène ne bouge jamais : une seule phrase à la fois,
- * la plus utile sur le moment (l'indice demandé, l'explication de ce qu'on vient de toucher, la leçon
- * de la scène, la nouveauté qui approche). Jaco change de tête selon le ton ; le bord et l'icône le
- * disent aussi : jamais la couleur seule.
+ * Le bandeau de Jaco, de hauteur fixe pour que la scène ne bouge jamais : une brève du journal, une
+ * seule phrase à la fois, la plus utile sur le moment (l'indice demandé, l'explication de ce qu'on vient
+ * de toucher, la leçon de la scène, la nouveauté qui approche). Encadré de papier à angles vifs, filet de
+ * couleur à gauche (bleu pour la loupe, rouge pour une fausse alerte, noir sinon) ; Jaco change de tête
+ * selon le ton, et l'icône le dit aussi : jamais la couleur seule.
  */
 @Composable
 fun MessageStrip(
@@ -65,33 +67,33 @@ fun MessageStrip(
 ) {
     val message = messageFor(state)
     Box(
-        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
+        modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xs),
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
-            val shape = RoundedCornerShape(Dimens.cardRadius)
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(shape)
-                    .background(ClocheColors.Paper)
-                    .border(Dimens.border, message.border, shape)
+                    .height(IntrinsicSize.Min)
+                    .background(ClocheColors.Newsprint)
+                    .border(Dimens.rule, ClocheColors.PressBlack)
                     .then(if (message.dismiss) Modifier.clickable { onEvent(GameEvent.HintDismissed) } else Modifier)
-                    .padding(start = Spacing.xs, end = Spacing.m, top = Spacing.xxs, bottom = Spacing.xxs)
                     .testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Mascot(message.mood, Modifier.size(Dimens.avatar))
+                Box(Modifier.fillMaxHeight().width(Dimens.briefBar).background(message.border))
+                Mascot(message.mood, Modifier.size(Dimens.avatarSmall))
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = ClocheColors.Ink, modifier = Modifier.size(Dimens.star))
+                    PrintedIcon(message.icon, size = Dimens.star, plate = message.border)
                 }
                 Text(
                     message.text,
                     style = ClocheTheme.type.bodyStrong.copy(fontSize = NOTE_SIZE.sp, lineHeight = NOTE_LINE.sp),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = Spacing.s, top = Spacing.xxs, bottom = Spacing.xxs),
                 )
             }
         }
@@ -105,18 +107,18 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        hint != null -> Message(hint.line.spoken(), ClocheColors.Gold, ClocheIcons.Hint, Mood.THINK, dismiss = true)
+        hint != null -> Message(hint.line.spoken(), ClocheColors.PressBlue, ClocheIcons.Hint, Mood.THINK, dismiss = true)
         note != null ->
             when (note.tone) {
-                Tone.GOOD -> Message(note.line.spoken(), ClocheColors.Gold, ClocheIcons.BellFull, Mood.CHEER)
-                Tone.WARN -> Message(note.line.spoken(), ClocheColors.Danger, ClocheIcons.Alert, Mood.MOCK)
-                Tone.INFO -> Message(note.line.spoken(), ClocheColors.Line, null, Mood.HAPPY)
+                Tone.GOOD -> Message(note.line.spoken(), ClocheColors.GoldDeep, ClocheIcons.BellFull, Mood.CHEER)
+                Tone.WARN -> Message(note.line.spoken(), ClocheColors.PressRed, ClocheIcons.Alert, Mood.MOCK)
+                Tone.INFO -> Message(note.line.spoken(), ClocheColors.PressBlack, null, Mood.HAPPY)
             }
-        lesson != null -> Message(stringResource(lesson.text), ClocheColors.Gold, null, Mood.HAPPY)
+        lesson != null -> Message(stringResource(lesson.text), ClocheColors.PressRed, null, Mood.HAPPY)
         upcoming != null ->
             Message(
                 stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)),
-                ClocheColors.Line,
+                ClocheColors.PressBlack,
                 ClocheIcons.Lock,
                 Mood.THINK,
             )

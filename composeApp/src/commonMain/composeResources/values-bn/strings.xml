@@ -12,8 +12,8 @@
         <item quantity="other">%1$dটি তারা</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">আর %1$dটি দৃশ্য পরে সিন্দুক</item>
-        <item quantity="other">আর %1$dটি দৃশ্য পরে সিন্দুক</item>
+        <item quantity="one">আর %1$dটি পাতা পরে পরের সংখ্যা</item>
+        <item quantity="other">আর %1$dটি পাতা পরে পরের সংখ্যা</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">টানা %1$d দিন</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">লেন্স নেই, আবার চেষ্টাও নেই: জাকোও তাক লেগে গেছে।</string>
     <string name="win_praise_2">প্রায় কোনো সাহায্য ছাড়াই: দারুণ খেলেছেন।</string>
     <string name="win_praise_1">দৃশ্য সম্পূর্ণ, একটু সাহায্য নিয়ে।</string>
-    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিলমোহর আপনার খাতায় যোগ হলো।</string>
+    <string name="win_chest_open">নতুন সংখ্যা! “%1$s” সিলমোহর আপনার খাতায় যোগ হলো।</string>
     <string name="win_unlock">পরের দৃশ্যে: %1$s।</string>
     <string name="win_seed">আজকের বীজ: %1$d</string>
     <string name="win_continue">এগিয়ে চলুন</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">মিথ্যুক ছায়া</string>
     <string name="settings_language">ভাষা</string>
     <string name="language_device">ফোনের ভাষা</string>
+    <string name="home_play">ভুল খুঁজুন</string>
+    <string name="home_issue">সংখ্যা %1$d · %2$s</string>
+    <string name="home_games">পার্থক্য খুঁজুন</string>
+    <string name="win_kicker">বিশেষ সংখ্যা</string>
 </resources>

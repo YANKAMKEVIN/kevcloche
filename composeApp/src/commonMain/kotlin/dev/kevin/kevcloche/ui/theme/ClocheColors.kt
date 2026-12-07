@@ -4,9 +4,10 @@ import androidx.compose.ui.graphics.Color
 import dev.kevin.kevcloche.scene.Palette
 
 /**
- * Palette de l'interface, tirée de [Palette] (vérifiée par les tests du moteur) : fond crème, encre
- * brune, une seule couleur d'action (le vert perroquet), l'or pour ce qui est trouvé (cercle, cloche), le
- * rouge pour les fausses alertes (croix) : la forme double toujours la couleur.
+ * Palette de l'interface. Le village, Jaco et les signes des règles gardent la palette du moteur
+ * ([Palette], vérifiée par ses tests : or pour ce qui est trouvé, rouge brique pour les fausses alertes,
+ * la forme doublant toujours la couleur). Tout l'habillage, lui, est imprimé comme une page de journal
+ * en deux couleurs : papier journal, encre noire, un rouge et un bleu d'imprimerie.
  */
 object ClocheColors {
     val Cream = Color(Palette.CREAM)
@@ -25,4 +26,31 @@ object ClocheColors {
     val White = Color(Palette.WHITE)
     val Shadow = Color(Palette.SHADOW)
     val Scrim = Color(Palette.SCRIM)
+
+    /** Le papier journal : fond de toutes les pages et des coupures. */
+    val Newsprint = Color(0xFFF3EEE2)
+
+    /** Papier journal resté à l'ombre (pages encore fermées du carnet). */
+    val NewsprintDeep = Color(0xFFE4DCCB)
+
+    /** L'encre noire du texte et des filets. */
+    val PressBlack = Color(0xFF1A1A1A)
+
+    /** Encre grise des légendes (noir tramé). */
+    val PressGrey = Color(0xFF4F4A42)
+
+    /** Encre tramée claire : cases vides, étoiles à gagner (jamais pour un texte). */
+    val PressFaint = Color(0x521A1A1A)
+
+    /** Première couleur d'imprimerie : l'action, l'alerte, le titre d'une rubrique. */
+    val PressRed = Color(0xFFD23B2E)
+
+    /** Deuxième couleur d'imprimerie : la loupe, les indices, ce qu'on règle. */
+    val PressBlue = Color(0xFF1F4E8C)
+
+    /** Voile d'encre posé sur la page sous une fenêtre. */
+    val PressScrim = Color(0xC71A1A1A)
+
+    /** Le voile au plus clair (sur un ciel blanc) : sert à mesurer le contraste du texte posé dessus. */
+    val PressScrimSolid = Color(0xFF4C4B48)
 }

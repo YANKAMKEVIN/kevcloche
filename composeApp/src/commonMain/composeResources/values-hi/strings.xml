@@ -12,8 +12,8 @@
         <item quantity="other">%1$d सितारे</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">%1$d दृश्य बाद संदूक</item>
-        <item quantity="other">%1$d दृश्यों बाद संदूक</item>
+        <item quantity="one">अगला अंक %1$d पन्ने बाद</item>
+        <item quantity="other">अगला अंक %1$d पन्नों बाद</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">लगातार %1$d दिन</item>
@@ -127,7 +127,7 @@
     <string name="win_praise_3">न लेंस, न दोबारा: जाको भी दंग रह गया।</string>
     <string name="win_praise_2">लगभग बिना मदद के: शानदार।</string>
     <string name="win_praise_1">दृश्य पूरा, थोड़ी-सी मदद के साथ।</string>
-    <string name="win_chest_open">संदूक खुल गया! “%1$s” की मुहर आपकी डायरी में जुड़ गई।</string>
+    <string name="win_chest_open">नया अंक! “%1$s” की मुहर आपकी डायरी में जुड़ गई।</string>
     <string name="win_unlock">अगले दृश्य में: %1$s।</string>
     <string name="win_seed">आज का बीज: %1$d</string>
     <string name="win_continue">आगे बढ़ें</string>
@@ -179,4 +179,8 @@
     <string name="family_ombre">झूठी परछाइयाँ</string>
     <string name="settings_language">भाषा</string>
     <string name="language_device">फ़ोन की भाषा</string>
+    <string name="home_play">ग़लती ढूँढें</string>
+    <string name="home_issue">अंक %1$d · %2$s</string>
+    <string name="home_games">अंतर ढूँढें</string>
+    <string name="win_kicker">विशेष अंक</string>
 </resources>

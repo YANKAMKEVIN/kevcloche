@@ -36,6 +36,7 @@ import dev.kevin.kevcloche.ui.components.ButtonStyle
 import dev.kevin.kevcloche.ui.components.Mascot
 import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.components.Panel
+import dev.kevin.kevcloche.ui.text.keepPunctuation
 import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.theme.ClocheColors
 import dev.kevin.kevcloche.ui.theme.ClocheTheme
@@ -43,7 +44,7 @@ import dev.kevin.kevcloche.ui.theme.Dimens
 import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : la scène reste visible dessous, à sa place. */
+/** Voile d'encre qui arrête les touchers : la scène reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -53,7 +54,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(ClocheColors.Scrim)
+            .background(ClocheColors.PressScrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -126,7 +127,7 @@ fun LostOverlay(
             Mascot(Mood.MOCK, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(Res.string.lost_title),
+                    stringResource(Res.string.lost_title).keepPunctuation(),
                     style = ClocheTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },

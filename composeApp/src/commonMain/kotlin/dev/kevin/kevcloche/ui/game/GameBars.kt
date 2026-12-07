@@ -1,6 +1,7 @@
 package dev.kevin.kevcloche.ui.game
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -40,7 +39,8 @@ import dev.kevin.kevcloche.resources.game_stars_left
 import dev.kevin.kevcloche.resources.tool_hint
 import dev.kevin.kevcloche.resources.tool_restart
 import dev.kevin.kevcloche.ui.components.ClocheIcons
-import dev.kevin.kevcloche.ui.components.RoundIconButton
+import dev.kevin.kevcloche.ui.components.DoubleRule
+import dev.kevin.kevcloche.ui.components.FramedIconButton
 import dev.kevin.kevcloche.ui.components.StarRow
 import dev.kevin.kevcloche.ui.components.pulse
 import dev.kevin.kevcloche.ui.text.stageName
@@ -51,15 +51,30 @@ import dev.kevin.kevcloche.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, la scène et son coin du village au centre, les étoiles encore possibles à droite. */
+/**
+ * L'en-tête de la page de jeu : pause en encadré à gauche, la scène et son coin du village au centre
+ * (titre en Abril Fatface), les étoiles encore possibles dans un encadré à droite, puis le double filet.
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
     val starsLabel = pluralStringResource(Res.plurals.game_stars_left, state.stars, state.stars)
-    Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
-        RoundIconButton(
+    Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.m)) {
+        GameHeader(state, onEvent, starsLabel)
+        DoubleRule()
+    }
+}
+
+@Composable
+private fun GameHeader(
+    state: GameUiState,
+    onEvent: (GameEvent) -> Unit,
+    starsLabel: String,
+) {
+    Box(Modifier.fillMaxWidth().height(Dimens.topBar)) {
+        FramedIconButton(
             ClocheIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
@@ -94,8 +109,8 @@ fun GameTopBar(
             state.stars,
             Modifier
                 .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .background(ClocheColors.Paper)
+                .background(ClocheColors.Newsprint)
+                .border(Dimens.frame, ClocheColors.PressBlack)
                 .padding(horizontal = Spacing.s, vertical = Spacing.xs)
                 .semantics { contentDescription = starsLabel }
                 .testTag("etoiles"),
@@ -104,7 +119,10 @@ fun GameTopBar(
     }
 }
 
-/** Les deux outils, gratuits et sans limite : la loupe d'indice et rejouer la scène depuis le début. */
+/**
+ * Les objets de la rubrique jeux, gratuits et sans limite : la loupe (l'indice) et la gomme (rejouer la
+ * scène depuis le début), chacun dans son encadré, le nom imprimé dessous.
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -129,7 +147,7 @@ fun GameToolBar(
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en or (la leçon de l'indice). */
+/** Un outil : un encadré et son nom dessous. [urgent] l'imprime en rouge et le fait battre (la leçon de la loupe). */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -145,13 +163,13 @@ private fun Tool(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
-        RoundIconButton(
+        FramedIconButton(
             icon = icon,
             contentDescription = label,
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) ClocheColors.Gold else ClocheColors.Paper,
+            highlighted = urgent,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -160,7 +178,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = ClocheTheme.type.label.copy(color = if (enabled) ClocheColors.Ink else ClocheColors.InkSoft),
+            style = ClocheTheme.type.label.copy(color = if (enabled) ClocheColors.PressBlack else ClocheColors.PressGrey),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

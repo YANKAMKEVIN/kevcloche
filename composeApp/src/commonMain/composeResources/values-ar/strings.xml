@@ -16,12 +16,12 @@
         <item quantity="other">%1$d نجمة</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="zero">صندوق بعد %1$d مشهد</item>
-        <item quantity="one">صندوق بعد مشهد واحد</item>
-        <item quantity="two">صندوق بعد مشهدين</item>
-        <item quantity="few">صندوق بعد %1$d مشاهد</item>
-        <item quantity="many">صندوق بعد %1$d مشهدًا</item>
-        <item quantity="other">صندوق بعد %1$d مشهد</item>
+        <item quantity="zero">العدد القادم بعد %1$d صفحة</item>
+        <item quantity="one">العدد القادم بعد صفحة واحدة</item>
+        <item quantity="two">العدد القادم بعد صفحتين</item>
+        <item quantity="few">العدد القادم بعد %1$d صفحات</item>
+        <item quantity="many">العدد القادم بعد %1$d صفحة</item>
+        <item quantity="other">العدد القادم بعد %1$d صفحة</item>
     </plurals>
     <plurals name="streak">
         <item quantity="zero">%1$d يوم متتالٍ</item>
@@ -163,7 +163,7 @@
     <string name="win_praise_3">بلا عدسة ولا إعادة: حتى جاكو انبهر.</string>
     <string name="win_praise_2">تقريبًا بلا مساعدة: أحسنت.</string>
     <string name="win_praise_1">نجحت في المشهد، مع قليل من المساعدة.</string>
-    <string name="win_chest_open">انفتح الصندوق! ختم «%1$s» ينضم إلى دفترك.</string>
+    <string name="win_chest_open">عدد جديد! ختم «%1$s» ينضم إلى دفترك.</string>
     <string name="win_unlock">في المشهد التالي: %1$s.</string>
     <string name="win_seed">بذرة اليوم: %1$d</string>
     <string name="win_continue">متابعة</string>
@@ -223,4 +223,8 @@
     <string name="family_ombre">ظلال كاذبة</string>
     <string name="settings_language">اللغة</string>
     <string name="language_device">لغة الهاتف</string>
+    <string name="home_play">ابحث عن الخطأ</string>
+    <string name="home_issue">العدد %1$d · %2$s</string>
+    <string name="home_games">لعبة الفروق</string>
+    <string name="win_kicker">عدد خاص</string>
 </resources>

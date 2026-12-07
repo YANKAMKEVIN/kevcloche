@@ -86,7 +86,11 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = ClocheColors.Action, checkedThumbColor = ClocheColors.White),
+                        colors =
+                            SwitchDefaults.colors(
+                                checkedTrackColor = ClocheColors.PressBlue,
+                                checkedThumbColor = ClocheColors.Newsprint,
+                            ),
                     )
                 }
             }
@@ -96,7 +100,7 @@ fun SettingsScreenContent(
                     style = ClocheTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), ClocheTheme.type.bodyStrong, ClocheColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), ClocheTheme.type.bodyStrong, ClocheColors.PressBlue)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = ClocheTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -136,9 +140,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = ClocheColors.Action,
-                activeTrackColor = ClocheColors.Action,
-                inactiveTrackColor = ClocheColors.Line,
+                thumbColor = ClocheColors.PressBlue,
+                activeTrackColor = ClocheColors.PressBlue,
+                inactiveTrackColor = ClocheColors.PressFaint,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

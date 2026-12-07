@@ -11,7 +11,7 @@
         <item quantity="other">%1$d bintang</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="other">Peti dalam %1$d adegan lagi</item>
+        <item quantity="other">Edisi berikutnya %1$d halaman lagi</item>
     </plurals>
     <plurals name="streak">
         <item quantity="other">%1$d hari berturut-turut</item>
@@ -118,7 +118,7 @@
     <string name="win_praise_3">Tanpa kaca pembesar, tanpa ulang: Jaco pun terpukau.</string>
     <string name="win_praise_2">Hampir tanpa bantuan: hebat.</string>
     <string name="win_praise_1">Adegan selesai, dengan sedikit bantuan.</string>
-    <string name="win_chest_open">Peti terbuka! Stempel “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_chest_open">Edisi baru! Stempel “%1$s” masuk ke buku catatanmu.</string>
     <string name="win_unlock">Di adegan berikutnya: %1$s.</string>
     <string name="win_seed">Kode hari ini: %1$d</string>
     <string name="win_continue">Lanjut</string>
@@ -168,4 +168,8 @@
     <string name="family_ombre">Bayangan pembohong</string>
     <string name="settings_language">Bahasa</string>
     <string name="language_device">Bahasa ponsel</string>
+    <string name="home_play">Cari kesalahan</string>
+    <string name="home_issue">No. %1$d · %2$s</string>
+    <string name="home_games">Cari perbedaan</string>
+    <string name="win_kicker">Edisi khusus</string>
 </resources>

@@ -34,6 +34,29 @@ anomalie déjà trouvée.
 Étoiles : trois sans loupe ni reprise et au plus une fausse alerte ; deux avec une loupe au plus et
 sans reprise ; une sinon.
 
+## L'identité : une page de journal en deux couleurs
+
+L'interface est la page « jeux » du journal du village, imprimée en bichromie : on ne pose plus des
+pilules sur un fond crème, on ouvre le journal.
+
+- **Matière** : papier journal #F3EEE2, encre noire #1A1A1A, un rouge #D23B2E et un bleu #1F4E8C
+  d'imprimerie, légèrement mal repérés (le bleu déborde de 1,5 dp sous le rouge et le noir). Filets
+  fins et doubles filets, coupures de presse à angles vifs, encadrés. Le décalage est décoratif : les
+  textes restent en noir, gris ou bleu sur le papier (AA), le rouge ne porte que des signes.
+- **Lettrage** : Abril Fatface (OFL, `composeResources/files/licences/OFL-AbrilFatface.txt`) pour le
+  bandeau « Ça cloche », les titres, les coupons et les chiffres ; Nunito pour le texte courant ; la
+  police du système prend le relais hors écriture latine (`scriptAware`).
+- **Bouton** : le coupon à découper, bordé de pointillés, ses ciseaux sur le trait de coupe ; le coupon
+  d'action a un épais cadre rouge sur sa plaque bleue. Les boutons à icône sont des encadrés.
+- **Verbe** : « Chercher l'erreur » (traduit dans les 12 langues), avec « Scène N » dessous.
+- **Mouvement** : à l'ouverture, les plaques rouge et bleue se recalent puis la cloche du jeu des
+  erreurs tinte une fois ; ensuite rien ne bouge ni ne se redessine (coupé quand `LocalAnimated` est faux).
+
+La une montre le bandeau et son numéro (« N° 12 · Le Marché »), la rubrique « Le jeu des erreurs »
+(deux vignettes, la loupe posée en curseur sur l'erreur) avec Jaco, et les pages jusqu'au « prochain
+numéro » (le coffre). En jeu, Jaco parle dans une brève encadrée ; la loupe et la gomme sont les objets
+de la rubrique ; la loupe sert aussi de curseur dans les leçons.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -68,7 +91,7 @@ animation. Le village lui-même est dessiné en code (`composeApp/.../ui/scene`)
 ./gradlew ktlintCheck detekt                       # style et analyse
 ./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (générateur, règles, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
-./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
+./gradlew :composeApp:desktopTest                  # présentation, palette, identité, parcours, captures (build/reports/captures)
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau
 ./gradlew :androidApp:assembleDebug                # APK de développement
 KEV_SCENES=1 ./gradlew :core:jvmTest               # imprime la campagne (relecture de la difficulté)

@@ -13,8 +13,8 @@
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d scène</item>
-        <item quantity="other">Coffre dans %1$d scènes</item>
+        <item quantity="one">Prochain numéro dans %1$d page</item>
+        <item quantity="other">Prochain numéro dans %1$d pages</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
@@ -128,7 +128,7 @@
     <string name="win_praise_3">Sans loupe ni reprise : même Jaco est bluffé.</string>
     <string name="win_praise_2">Presque sans aide : bien joué.</string>
     <string name="win_praise_1">Scène réussie, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_chest_open">Nouveau numéro ! Le tampon « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">À la scène suivante : %1$s.</string>
     <string name="win_seed">Graine du jour : %1$d</string>
     <string name="win_continue">Continuer</string>
@@ -180,4 +180,8 @@
     <string name="family_ombre">Ombres menteuses</string>
     <string name="settings_language">Langue</string>
     <string name="language_device">Langue du téléphone</string>
+    <string name="home_play">Chercher l’erreur</string>
+    <string name="home_issue">N° %1$d · %2$s</string>
+    <string name="home_games">Le jeu des erreurs</string>
+    <string name="win_kicker">Édition spéciale</string>
 </resources>
