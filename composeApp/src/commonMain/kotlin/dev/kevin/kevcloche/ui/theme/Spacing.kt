@@ -71,7 +71,7 @@ object Dimens {
     val plateStart = 7.dp
 
     /** Le jeu des erreurs de l'accueil : deux vignettes côte à côte. */
-    val puzzle = 112.dp
+    val puzzle = 136.dp
     val puzzleLandscape = 84.dp
     val mascotHome = 72.dp
 

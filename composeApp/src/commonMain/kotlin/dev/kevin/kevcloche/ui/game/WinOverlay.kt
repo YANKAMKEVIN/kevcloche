@@ -61,6 +61,7 @@ import dev.kevin.kevcloche.ui.components.Mood
 import dev.kevin.kevcloche.ui.components.PageTally
 import dev.kevin.kevcloche.ui.components.Panel
 import dev.kevin.kevcloche.ui.components.Rule
+import dev.kevin.kevcloche.ui.text.keepPunctuation
 import dev.kevin.kevcloche.ui.text.label
 import dev.kevin.kevcloche.ui.text.spoken
 import dev.kevin.kevcloche.ui.text.stageName
@@ -176,7 +177,7 @@ private fun Headline(overlay: Overlay.Won) {
             textAlign = TextAlign.Center,
         )
         Text(
-            stringResource(victoryTitle(overlay.title)),
+            stringResource(victoryTitle(overlay.title)).keepPunctuation(),
             style = ClocheTheme.type.display,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().semantics { heading() },

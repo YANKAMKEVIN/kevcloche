@@ -86,7 +86,7 @@ fun AppButton(
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.xs + Dimens.couponInset + Dimens.couponBand),
+            Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.s + Dimens.couponInset + Dimens.couponBand),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val type = ClocheTheme.type.button
